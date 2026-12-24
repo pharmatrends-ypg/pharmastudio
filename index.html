@@ -1,1 +1,240 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PharmaForm AI | Pharmaceutical Research</title>
+
+    <meta name="description"
+          content="AI-powered pharmaceutical formulation research and development platform">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>⚕ PharmaForm AI</h2>
+    <p class="tagline">GLOBAL RESEARCH PLATFORM</p>
+
+    <nav>
+        <a href="#" class="active" data-page="dashboard">Dashboard</a>
+        <a href="#" data-page="drug">Drug Research</a>
+        <a href="#" data-page="literature">Literature Review</a>
+        <a href="#" data-page="formulation">Formulation Development</a>
+        <a href="#" data-page="optimization">Optimization</a>
+        <a href="#" data-page="evaluation">Evaluation</a>
+        <a href="#" data-page="projects">My Projects</a>
+    </nav>
+
+    <p class="sidebar-footer">Phase 1 | Research Workspace</p>
+</div>
+
+<main class="main">
+
+<header>
+    <h3 id="pageTitle">Research Dashboard</h3>
+    <span>Researcher Account</span>
+</header>
+
+<section id="dashboard" class="page active">
+    <h1>Welcome to PharmaForm AI</h1>
+    <p>From drug discovery research to optimized pharmaceutical formulations.</p>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="projectCount">0</h3>
+            <p>Research Projects</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>6</h3>
+            <p>Research Modules</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Phase 1</h3>
+            <p>Development Status</p>
+        </div>
+    </div>
+
+    <h2>Research Modules</h2>
+
+    <div class="module-grid">
+        <button onclick="openPage('drug')">Drug Research</button>
+        <button onclick="openPage('literature')">Literature Review</button>
+        <button onclick="openPage('formulation')">Formulation Development</button>
+        <button onclick="openPage('optimization')">Formulation Optimization</button>
+        <button onclick="openPage('evaluation')">Evaluation Studies</button>
+        <button onclick="openPage('projects')">Research Projects</button>
+    </div>
+</section>
+
+<section id="drug" class="page">
+    <h1>Drug Research</h1>
+    <p>Start a new pharmaceutical research project.</p>
+
+    <form id="drugForm">
+        <label>Project Title</label>
+        <input id="projectTitle" required
+               placeholder="Enter research project title">
+
+        <label>Drug Name / Drug Combination</label>
+        <input id="drugName" required
+               placeholder="Example: Dolutegravir + Darunavir">
+
+        <label>Drug Category</label>
+        <input id="drugCategory"
+               placeholder="Example: Antiretroviral">
+
+        <label>Target Dosage Form</label>
+        <select id="dosageForm">
+            <option>Nanoparticles</option>
+            <option>Solid Lipid Nanoparticles</option>
+            <option>Nanostructured Lipid Carriers</option>
+            <option>Liposomes</option>
+            <option>Tablets</option>
+            <option>Capsules</option>
+            <option>Transdermal Patches</option>
+            <option>Microspheres</option>
+            <option>Other</option>
+        </select>
+
+        <label>Research Objective</label>
+        <textarea id="researchObjective"
+                  placeholder="Describe your research objective"></textarea>
+
+        <button type="submit">Create Research Project</button>
+    </form>
+</section>
+
+<section id="literature" class="page">
+    <h1>AI Literature Review</h1>
+
+    <p>Prepare a scientific literature search.</p>
+
+    <label>Enter Drug / Research Topic</label>
+    <input id="literatureDrug"
+           placeholder="Enter drug name">
+
+    <button onclick="searchLiterature()">Search Literature</button>
+
+    <div id="literatureResults"></div>
+</section>
+
+<section id="formulation" class="page">
+    <h1>Formulation Development</h1>
+
+    <label>Select Research Project</label>
+    <select id="formulationProject"></select>
+
+    <label>Formulation Type</label>
+    <select id="formulationType">
+        <option>Solid Lipid Nanoparticles</option>
+        <option>Nanostructured Lipid Carriers</option>
+        <option>Liposomes</option>
+        <option>Tablets</option>
+        <option>Capsules</option>
+        <option>Transdermal Patches</option>
+    </select>
+
+    <label>Candidate Excipients</label>
+    <textarea id="excipients"
+              placeholder="Enter lipids, surfactants, polymers etc."></textarea>
+
+    <label>Preparation Method</label>
+    <textarea id="preparationMethod"
+              placeholder="Describe proposed preparation method"></textarea>
+
+    <button onclick="saveFormulation()">Save Formulation</button>
+
+    <div id="formulationResults"></div>
+</section>
+
+<section id="optimization" class="page">
+    <h1>Formulation Optimization</h1>
+
+    <label>Select Research Project</label>
+    <select id="optimizationProject"></select>
+
+    <label>Experimental Design</label>
+    <select id="designType">
+        <option>3² Factorial Design</option>
+        <option>2-Level Factorial Design</option>
+        <option>Box-Behnken Design</option>
+        <option>Central Composite Design</option>
+        <option>Mixture Design</option>
+    </select>
+
+    <label>Independent Variables</label>
+    <textarea id="independentVariables"
+              placeholder="Factor A, Factor B, Factor C and their levels"></textarea>
+
+    <label>Dependent Variables / Responses</label>
+    <textarea id="dependentVariables"
+              placeholder="Particle size, PDI, entrapment efficiency etc."></textarea>
+
+    <button onclick="saveOptimization()">Save Optimization Plan</button>
+
+    <div id="optimizationResults"></div>
+</section>
+
+<section id="evaluation" class="page">
+    <h1>Evaluation Studies</h1>
+
+    <label>Select Research Project</label>
+    <select id="evaluationProject"></select>
+
+    <label>Evaluation Parameter</label>
+    <select id="parameter">
+        <option>Particle Size</option>
+        <option>Polydispersity Index</option>
+        <option>Zeta Potential</option>
+        <option>Entrapment Efficiency</option>
+        <option>Drug Content</option>
+        <option>In-vitro Drug Release</option>
+        <option>Stability</option>
+    </select>
+
+    <label>Experimental Result</label>
+    <input type="number" step="any" id="experimentalResult">
+
+    <label>Unit</label>
+    <input id="resultUnit" placeholder="Enter unit">
+
+    <button onclick="saveEvaluation()">Save Evaluation Result</button>
+
+    <div id="evaluationResults"></div>
+</section>
+
+<section id="projects" class="page">
+    <h1>My Research Projects</h1>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Drug</th>
+                    <th>Dosage Form</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="projectTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+    PharmaForm AI | Pharmaceutical Formulation Research Platform
+</footer>
+
+</main>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
+
