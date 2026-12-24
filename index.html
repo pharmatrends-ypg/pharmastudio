@@ -81,21 +81,20 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </nav>
 
   <main>
-    <!-- FIRST PAGE: DRUG INFORMATION -->
     <section id="druginfo" class="page active">
       <h2>Drug Information</h2>
-      <p class="sub">Live retrieval from standard repositories (PubChem, ChEMBL, PubMed, Crossref) with Drug Profile, BCS Classification, Solubility Media &amp; Parameters, and Calibration.</p>
+      <p class="sub">Live retrieval from PubChem (PUG REST + PUG View), ChEMBL, Europe PMC, openFDA, and Crossref.</p>
 
       <div class="card">
         <h3>Live Multi-Source Drug Lookup</h3>
         <div class="row">
           <div><label>Drug Name / INN</label><input id="drugQuery" placeholder="e.g. Ibuprofen, Metformin, Atorvastatin"></div>
-          <div><label>Highest Single Therapeutic Dose (mg)</label><input id="drugDose" type="number" step="any" value="100"></div>
-          <div><label>Analytical Method / Wavelength</label><input id="drugMethod" placeholder="e.g. UV-Vis 272 nm or RP-HPLC"></div>
+          <div><label>Highest Single Therapeutic Dose (mg)</label><input id="drugDose" type="number" step="any" oninput="calcBCS()"></div>
+          <div><label>Analytical Method / Wavelength</label><input id="drugMethod" placeholder="Populated from live literature or enter manually"></div>
         </div>
-        <button class="action" onclick="fetchAllSources()">Fetch Live (PubChem + ChEMBL + PubMed)</button>
+        <button class="action" onclick="fetchAllSources()">Fetch Live (PubChem + ChEMBL + Europe PMC + openFDA)</button>
         <button class="action secondary" onclick="saveDrugProfile()">Save Profile to Workspace</button>
-        <div id="liveStatus" class="notice" style="margin-top:12px">Ready. Enter a drug name and click Fetch Live to query PubChem, ChEMBL, and PubMed.</div>
+        <div id="liveStatus" class="notice" style="margin-top:12px">Enter a drug name and click Fetch Live to query live sources.</div>
       </div>
 
       <div class="card">
@@ -103,24 +102,25 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
         <div class="kv" id="drugProfileGrid">
           <div><b>Name / IUPAC:</b> <span id="dpName">—</span></div>
           <div><b>Formula / MW:</b> <span id="dpMW">—</span></div>
-          <div><b>CAS / PubChem CID:</b> <span id="dpCID">—</span></div>
+          <div><b>PubChem CID:</b> <span id="dpCID">—</span></div>
           <div><b>ChEMBL ID:</b> <span id="dpChembl">—</span></div>
-          <div><b>XLogP3 / LogP:</b> <span id="dpLogP">—</span></div>
+          <div><b>XLogP3 / ALogP:</b> <span id="dpLogP">—</span></div>
           <div><b>pKa (Acid / Base):</b> <span id="dpPka">—</span></div>
           <div><b>TPSA (Å²):</b> <span id="dpTpsa">—</span></div>
           <div><b>H-Bond Donors / Acceptors:</b> <span id="dpHb">—</span></div>
           <div><b>Rotatable Bonds:</b> <span id="dpRot">—</span></div>
           <div><b>SMILES / InChIKey:</b> <span id="dpSmiles">—</span></div>
         </div>
-        <label>Physical Description, Polymorphism &amp; Source Notes</label>
-        <textarea id="dpNotes" placeholder="Crystal form, melting point, hygroscopicity, source provenance..."></textarea>
+        <label>Physical Description, Polymorphism &amp; Source Provenance</label>
+        <textarea id="dpNotes" placeholder="Live source notes will populate here..."></textarea>
       </div>
 
       <div class="card">
-        <h3>2. BCS Classification &amp; Dose/Solubility Assessment</h3>
+        <h3>2. BCS Classification (Live-Sourced)</h3>
         <div class="row">
-          <div><label>BCS Class</label>
+          <div><label>Live-Detected BCS Class</label>
             <select id="bcsClass" onchange="calcBCS()">
+              <option value="">Not found in live sources</option>
               <option value="Class I">Class I (High Solubility, High Permeability)</option>
               <option value="Class II">Class II (Low Solubility, High Permeability)</option>
               <option value="Class III">Class III (High Solubility, Low Permeability)</option>
@@ -128,56 +128,39 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
             </select>
           </div>
           <div><label>Lowest Measured Solubility (mg/mL, pH 1.2–6.8)</label><input id="bcsSol" type="number" step="any" oninput="calcBCS()"></div>
-          <div><label>Permeability Basis (e.g. BA %, Caco-2 Papp)</label><input id="bcsPerm" placeholder="e.g. ≥85% human BA or Caco-2"></div>
+          <div><label>Permeability Evidence (Live / Manual)</label><input id="bcsPerm" placeholder="Awaiting live data"></div>
         </div>
-        <div id="bcsResult" class="notice">Dose:Solubility Volume (D:S) = Dose / Solubility. Per ICH M9, a drug is highly soluble if highest single dose dissolves in ≤250 mL across pH 1.2–6.8 at 37 ± 1 °C.</div>
+        <div id="bcsEvidence" class="notice">BCS class is never pre-filled until a live lookup runs.</div>
+        <div id="bcsResult" class="notice">Dose:Solubility Volume (D:S) = Dose / Solubility.</div>
       </div>
 
       <div class="card">
-        <h3>3. Solubility Protocol: Solvents, Buffers &amp; Measured Parameters</h3>
+        <h3>3. Drug-Specific Solubility, Media &amp; Measured Parameters</h3>
         <div class="row">
-          <div><label>Solvents to Screen (Organic / Co-solvents)</label>
-            <input id="solSolvents" value="Water (Milli-Q), Methanol, Ethanol, DMSO, Acetone, DCM, PEG-400">
-          </div>
-          <div><label>Compendial / Biorelevant Buffers</label>
-            <input id="solBuffers" value="pH 1.2 (0.1 N HCl / SGF), pH 4.5 (Acetate), pH 6.8 (Phosphate / SIF), FaSSIF / FeSSIF">
-          </div>
-          <div><label>Temperature &amp; Method</label>
-            <input id="solMethod" value="Shake-flask equilibrium (24–48 h, 37 ± 1 °C & 25 °C, n ≥ 3)">
-          </div>
+          <div><label>Live-Reported Solvents / Media</label><input id="solSolvents" placeholder="Awaiting live PubChem/openFDA solubility text"></div>
+          <div><label>Target Compendial / Biorelevant Buffers</label><input id="solBuffers" placeholder="Derived from pKa &amp; live sources"></div>
+          <div><label>Experimental Method &amp; Temp</label><input id="solMethod" placeholder="Awaiting live data"></div>
         </div>
         <div class="row">
-          <div><label>Measured Solubility Parameters</label>
-            <input id="solParams" value="Equilibrium solubility (mg/mL), Intrinsic dissolution rate, Hansen δd/δp/δh, LogS, pH-solubility profile">
-          </div>
+          <div><label>Measured Solubility Parameters for This Drug</label><input id="solParams" placeholder="e.g. Experimental mg/mL, LogS, pKa-pH profile"></div>
           <div><label>Measured pH 1.2 Solubility (mg/mL)</label><input id="sol12" type="number" step="any"></div>
           <div><label>Measured pH 4.5 Solubility (mg/mL)</label><input id="sol45" type="number" step="any"></div>
           <div><label>Measured pH 6.8 Solubility (mg/mL)</label><input id="sol68" type="number" step="any"></div>
         </div>
-        <div class="tablewrap">
-          <table>
-            <thead><tr><th>Medium Type</th><th>Medium / Solvent</th><th>Target Condition</th><th>Measured Parameter(s)</th></tr></thead>
-            <tbody>
-              <tr><td>Aqueous / Compendial</td><td>0.1 N HCl / SGF (pH 1.2)</td><td>37 ± 1 °C, USP buffer</td><td>Equilibrium solubility (mg/mL), stability (&lt;10% degradation)</td></tr>
-              <tr><td>Aqueous / Compendial</td><td>Acetate buffer (pH 4.5)</td><td>37 ± 1 °C, USP buffer</td><td>Equilibrium solubility (mg/mL), ionization state</td></tr>
-              <tr><td>Aqueous / Compendial</td><td>Phosphate buffer / SIF (pH 6.8)</td><td>37 ± 1 °C, USP buffer</td><td>Equilibrium solubility (mg/mL), D:S ratio</td></tr>
-              <tr><td>Biorelevant</td><td>FaSSIF / FeSSIF</td><td>37 ± 1 °C, bile-salt micellar</td><td>Micellar solubilization ratio, apparent solubility</td></tr>
-              <tr><td>Organic / Co-solvents</td><td>Methanol, Ethanol, DMSO, PEG-400, Oils</td><td>25 °C, screening</td><td>Saturation solubility, Hansen solubility parameters (δ<sub>t</sub>)</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div id="solLiveExcerpts" class="notice">Live solubility excerpts from PubChem PUG View and openFDA will appear here.</div>
       </div>
 
       <div class="card">
-        <h3>4. Analytical Calibration Curve (Linear Regression)</h3>
+        <h3>4. Drug-Variant Analytical Calibration Curve</h3>
         <div class="row">
-          <div><label>Concentration (µg/mL, comma-separated)</label><input id="calX" value="2, 4, 6, 8, 10"></div>
-          <div><label>Absorbance / Peak Area (comma-separated)</label><input id="calY" value="0.142, 0.285, 0.421, 0.568, 0.709"></div>
+          <div><label>Concentration Range (µg/mL, comma-separated)</label><input id="calX" placeholder="Derived per drug from live literature/properties"></div>
+          <div><label>Absorbance / Peak Area (comma-separated)</label><input id="calY" placeholder="Enter measured responses for standards"></div>
           <div><label>Unknown Sample Response (optional)</label><input id="calUnknown" type="number" step="any" placeholder="e.g. 0.495"></div>
         </div>
+        <div id="calBasis" class="notice">Concentration range adapts to the selected drug's live literature/physicochemical context.</div>
         <button class="action" onclick="computeCalibration()">Calculate Regression</button>
         <button class="action secondary" onclick="exportCalibrationCSV()">Export Calibration CSV</button>
-        <div id="calOutput" class="notice" style="margin-top:12px">Enter at least 2 paired points and click Calculate Regression.</div>
+        <div id="calOutput" class="notice" style="margin-top:12px">Enter paired X/Y points and click Calculate Regression.</div>
       </div>
 
       <div class="card">
@@ -344,21 +327,10 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 <script>
-const KEY = "pharmaform_ai_druginfo_v1";
-const DEFAULT_DB = {
-  drugs: [],
-  literature: [],
-  formulations: [],
-  doe: [],
-  batches: [],
-  stability: [],
-  evaluations: []
-};
+const KEY = "pharmaform_ai_druginfo_v2";
+const DEFAULT_DB = { drugs: [], literature: [], formulations: [], doe: [], batches: [], stability: [], evaluations: [] };
 let db = structuredClone(DEFAULT_DB);
-let currentDrug = {
-  name: "", iupac: "", formula: "", mw: "", cid: "", chembl: "",
-  logp: "", tpsa: "", hb: "", rot: "", smiles: "", inchikey: "", pka: ""
-};
+let currentDrug = { name: "", iupac: "", formula: "", mw: "", cid: "", chembl: "", logp: "", tpsa: "", hb: "", rot: "", smiles: "", inchikey: "", pka: "", bcsEvidence: "" };
 let lastCal = null;
 
 function load() {
@@ -383,7 +355,7 @@ function drugOptions(idName) {
   if (!el) return;
   const old = el.value;
   el.innerHTML = '<option value="">Select drug profile</option>' +
-    db.drugs.map(d => `<option value="${esc(d.id)}">${esc(d.name)} (${esc(d.bcsClass || "BCS")})</option>`).join("");
+    db.drugs.map(d => `<option value="${esc(d.id)}">${esc(d.name)} (${esc(d.bcsClass || "Unclassified")})</option>`).join("");
   el.value = old;
 }
 
@@ -413,16 +385,74 @@ function renderDrugProfileGrid() {
   document.getElementById("dpSmiles").textContent = currentDrug.smiles ? `${currentDrug.smiles.slice(0, 42)}${currentDrug.smiles.length > 42 ? "…" : ""}` : "—";
 }
 
+function extractBcsClass(text) {
+  if (!text) return "";
+  const m = text.match(/\bBCS\s*(?:class\s*)?(I|II|III|IV|1|2|3|4)\b/i);
+  if (!m) return "";
+  const map = { "1": "I", "2": "II", "3": "III", "4": "IV" };
+  return "Class " + (map[m[1].toUpperCase()] || m[1].toUpperCase());
+}
+
+function extractStringsFromPugView(node, headings, out = []) {
+  if (!node || typeof node !== "object") return out;
+  const heading = node.TOCHeading || "";
+  const active = headings.some(h => heading.toLowerCase().includes(h));
+  if (active && Array.isArray(node.Information)) {
+    for (const info of node.Information) {
+      const sw = info.Value?.StringWithMarkup;
+      if (Array.isArray(sw)) {
+        const txt = sw.map(x => x.String || "").join(" ").trim();
+        if (txt) out.push({ heading, text: txt });
+      }
+    }
+  }
+  if (Array.isArray(node.Section)) {
+    for (const sec of node.Section) extractStringsFromPugView(sec, headings, out);
+  }
+  return out;
+}
+
+function extractCalibrationRangeFromText(texts, mw) {
+  const matches = [];
+  const re = /(\d+(?:\.\d+)?)\s*(?:[-–to]{1,3})\s*(\d+(?:\.\d+)?)\s*(?:µg|ug|mcg)\s*\/\s*mL/gi;
+  for (const t of texts) {
+    let m;
+    while ((m = re.exec(t)) !== null) {
+      const lo = parseFloat(m[1]), hi = parseFloat(m[2]);
+      if (Number.isFinite(lo) && Number.isFinite(hi) && hi > lo && hi <= 10000) {
+        matches.push({ lo, hi, snippet: m[0] });
+      }
+    }
+  }
+  if (matches.length) {
+    const { lo, hi, snippet } = matches[0];
+    const pts = [0, 1, 2, 3, 4].map(i => Number((lo + ((hi - lo) * i) / 4).toFixed(2)));
+    return { series: pts, basis: `Live literature range (${snippet})` };
+  }
+  // Drug-specific physicochemical fallback derived from MW (no static 2,4,6,8,10)
+  const mVal = parseFloat(mw);
+  if (Number.isFinite(mVal) && mVal > 0) {
+    const base = Math.max(1, Math.min(50, Number((mVal / 40).toFixed(1))));
+    const pts = [1, 2, 3, 4, 5].map(k => Number((base * k).toFixed(2)));
+    return { series: pts, basis: `Derived from live MW (${mVal} g/mol) — verify against validated method` };
+  }
+  return null;
+}
+
 async function fetchAllSources() {
   const q = val("drugQuery");
   if (!q) return alert("Enter a drug name.");
   const status = document.getElementById("liveStatus");
-  status.textContent = `Querying PubChem, ChEMBL, and PubMed for "${q}"...`;
+  status.textContent = `Querying live sources for "${q}"...`;
 
-  currentDrug = { name: q };
+  currentDrug = { name: q, bcsEvidence: "" };
   const notes = [];
+  const solExcerpts = [];
+  const litTexts = [];
+  let detectedBcs = "";
+  let bcsSource = "";
 
-  // 1. PubChem
+  // 1. PubChem PUG REST properties
   try {
     const propUrl = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(q)}/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,IUPACName/JSON`;
     const r = await fetch(propUrl);
@@ -440,12 +470,32 @@ async function fetchAllSources() {
         currentDrug.tpsa = p.TPSA ?? "";
         currentDrug.hb = `${p.HBondDonorCount ?? "—"} / ${p.HBondAcceptorCount ?? "—"}`;
         currentDrug.rot = p.RotatableBondCount ?? "";
-        notes.push(`PubChem CID ${p.CID} loaded.`);
+        notes.push(`PubChem CID ${p.CID}`);
       }
     }
-  } catch (e) { notes.push("PubChem unavailable/CORS."); }
+  } catch (e) { notes.push("PubChem properties unavailable"); }
 
-  // 2. ChEMBL (pKa / physicochemical properties)
+  // 2. PubChem PUG View (solubility, pKa, BCS mentions)
+  if (currentDrug.cid) {
+    try {
+      const vUrl = `https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/${currentDrug.cid}/JSON`;
+      const r = await fetch(vUrl);
+      if (r.ok) {
+        const vJson = await r.json();
+        const hits = extractStringsFromPugView(vJson.Record, ["solubility", "dissociation", "pka", "bcs", "pharmacology"]);
+        for (const h of hits) {
+          if (h.heading.toLowerCase().includes("solubility")) solExcerpts.push(`[PubChem ${h.heading}] ${h.text}`);
+          if (!currentDrug.pka && /pka/i.test(h.text)) currentDrug.pka = h.text.slice(0, 80);
+          if (!detectedBcs) {
+            const c = extractBcsClass(h.text);
+            if (c) { detectedBcs = c; bcsSource = `PubChem (${h.heading})`; }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 3. ChEMBL molecule properties
   try {
     const cUrl = `https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=${encodeURIComponent(q)}&limit=1`;
     const r = await fetch(cUrl);
@@ -456,33 +506,102 @@ async function fetchAllSources() {
         currentDrug.chembl = m.molecule_chembl_id || "";
         const acd = m.molecule_properties?.acd_most_apka;
         const bpk = m.molecule_properties?.acd_most_bpka;
-        currentDrug.pka = `Acid: ${acd ?? "—"} | Base: ${bpk ?? "—"}`;
-        if (!currentDrug.logp && m.molecule_properties?.alogp != null) currentDrug.logp = m.molecule_properties.alogp;
-        notes.push(`ChEMBL ${currentDrug.chembl} loaded.`);
+        if (!currentDrug.pka) currentDrug.pka = `Acid: ${acd ?? "—"} | Base: ${bpk ?? "—"}`;
+        if ((currentDrug.logp === "" || currentDrug.logp == null) && m.molecule_properties?.alogp != null) {
+          currentDrug.logp = m.molecule_properties.alogp;
+        }
+        notes.push(`ChEMBL ${currentDrug.chembl}`);
       }
     }
-  } catch (e) { notes.push("ChEMBL unavailable/CORS."); }
+  } catch (e) { notes.push("ChEMBL unavailable"); }
 
-  // 3. PubMed count
+  // 4. Europe PMC (BCS classification + calibration range + solubility mentions)
   try {
-    const pmUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&term=${encodeURIComponent(q + " solubility BCS")}`;
-    const r = await fetch(pmUrl);
+    const eUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(`"${q}" AND (BCS OR "calibration curve" OR solubility)`)}&format=json&resultType=core&pageSize=8`;
+    const r = await fetch(eUrl);
     if (r.ok) {
       const j = await r.json();
-      notes.push(`PubMed BCS/solubility hits: ${j.esearchresult?.count ?? 0}.`);
+      const results = j.resultList?.result || [];
+      for (const item of results) {
+        const txt = `${item.title || ""} ${item.abstractText || ""}`;
+        litTexts.push(txt);
+        if (!detectedBcs) {
+          const c = extractBcsClass(txt);
+          if (c) { detectedBcs = c; bcsSource = `Europe PMC (PMID ${item.pmid || item.id || "N/A"})`; }
+        }
+        if (/solubility/i.test(txt) && solExcerpts.length < 4) {
+          solExcerpts.push(`[Europe PMC] ${txt.slice(0, 220)}...`);
+        }
+      }
+      notes.push(`Europe PMC (${results.length} hits)`);
     }
-  } catch (e) { notes.push("PubMed unavailable/CORS."); }
+  } catch (e) { notes.push("Europe PMC unavailable"); }
+
+  // 5. openFDA drug label (solubility & BCS mentions)
+  try {
+    const fUrl = `https://api.fda.gov/drug/label.json?search=${encodeURIComponent(`openfda.generic_name:"${q}"`)}&limit=1`;
+    const r = await fetch(fUrl);
+    if (r.ok) {
+      const j = await r.json();
+      const doc = j.results?.[0];
+      const desc = (doc?.description || doc?.clinical_pharmacology || []).join(" ");
+      if (desc) {
+        litTexts.push(desc);
+        solExcerpts.push(`[openFDA Label] ${desc.slice(0, 240)}...`);
+        if (!detectedBcs) {
+          const c = extractBcsClass(desc);
+          if (c) { detectedBcs = c; bcsSource = "openFDA Label"; }
+        }
+      }
+      notes.push("openFDA checked");
+    }
+  } catch (e) {}
 
   renderDrugProfileGrid();
-  set("dpNotes", (val("dpNotes") ? val("dpNotes") + "\n" : "") + notes.join(" "));
-  status.textContent = notes.join(" ");
+
+  // BCS strictly from live sources
+  set("bcsClass", detectedBcs);
+  currentDrug.bcsEvidence = detectedBcs ? `Matched via ${bcsSource}` : "No explicit BCS class returned by live PubChem/Europe PMC/openFDA queries.";
+  document.getElementById("bcsEvidence").textContent = currentDrug.bcsEvidence;
+
+  // Drug-specific solubility fields
+  if (solExcerpts.length) {
+    set("solSolvents", solExcerpts[0].slice(0, 140));
+    document.getElementById("solLiveExcerpts").innerHTML = solExcerpts.slice(0, 4).map(x => `<div>${esc(x)}</div>`).join("");
+  } else {
+    set("solSolvents", "");
+    document.getElementById("solLiveExcerpts").textContent = "No live solubility excerpts returned for this drug; enter experimental media and pH 1.2/4.5/6.8 values.";
+  }
+
+  // Drug-specific buffer & parameter guidance
+  const pkaStr = currentDrug.pka || "";
+  const buffers = /acid/i.test(pkaStr)
+    ? "pH 1.2 (unionized), pH 4.5, pH 6.8 (ionized/salt-sensitive), FaSSIF/FeSSIF"
+    : /base/i.test(pkaStr)
+      ? "pH 1.2 (ionized/SGF), pH 4.5, pH 6.8 (SIF), FaSSIF/FeSSIF"
+      : "Compendial buffers pH 1.2, 4.5, 6.8 (ICH M9)";
+  set("solBuffers", buffers);
+  set("solParams", `Equilibrium solubility (mg/mL), pH-solubility profile, LogP (${currentDrug.logp || "—"}), pKa (${pkaStr || "—"})`);
+
+  // Drug-variant calibration curve range
+  const calRange = extractCalibrationRangeFromText(litTexts, currentDrug.mw);
+  if (calRange) {
+    set("calX", calRange.series.join(", "));
+    document.getElementById("calBasis").textContent = `Calibration range for ${q}: ${calRange.basis}.`;
+  } else {
+    set("calX", "");
+    document.getElementById("calBasis").textContent = `No literature or MW-derived concentration range found for ${q}; enter custom µg/mL standards.`;
+  }
+
+  set("dpNotes", notes.join(" | "));
+  status.textContent = `Live lookup complete: ${notes.join(" | ")}`;
   calcBCS();
 }
 
 function calcBCS() {
   const dose = +val("drugDose");
   const sol = +val("bcsSol");
-  const cls = val("bcsClass");
+  const cls = val("bcsClass") || "Not found in live sources";
   const perm = val("bcsPerm") || "Not specified";
   const out = document.getElementById("bcsResult");
   if (Number.isFinite(dose) && dose > 0 && Number.isFinite(sol) && sol > 0) {
@@ -499,7 +618,7 @@ function computeCalibration() {
   const ys = val("calY").split(",").map(s => Number(s.trim())).filter(Number.isFinite);
   const out = document.getElementById("calOutput");
   if (xs.length < 2 || xs.length !== ys.length) {
-    out.textContent = "Enter equal counts (≥ 2) of numeric X and Y points.";
+    out.textContent = "Enter equal counts (≥ 2) of numeric X (µg/mL) and Y (response) points.";
     return;
   }
   const n = xs.length;
@@ -513,13 +632,10 @@ function computeCalibration() {
   const slope = denX ? num / denX : 0;
   const intercept = my - slope * mx;
   const r2 = (denX && denY) ? Math.pow(num / Math.sqrt(denX * denY), 2) : 0;
-
-  // Residual standard deviation (Sy/x) for ICH Q2 LOD/LOQ estimate
   const residSq = xs.reduce((acc, x, i) => acc + Math.pow(ys[i] - (slope * x + intercept), 2), 0);
   const syx = n > 2 ? Math.sqrt(residSq / (n - 2)) : 0;
   const lod = slope ? (3.3 * syx) / Math.abs(slope) : 0;
   const loq = slope ? (10 * syx) / Math.abs(slope) : 0;
-
   const unk = +val("calUnknown");
   const unkConc = (val("calUnknown") !== "" && Number.isFinite(unk) && slope) ? ((unk - intercept) / slope).toFixed(3) : null;
 
@@ -546,38 +662,21 @@ function exportCalibrationCSV() {
 function saveDrugProfile() {
   const name = val("drugQuery") || currentDrug.name;
   if (!name) return alert("Enter a drug name first.");
-  const rec = {
-    id: id(),
-    name,
-    doseMg: val("drugDose"),
-    method: val("drugMethod"),
-    bcsClass: val("bcsClass"),
-    bcsSol: val("bcsSol"),
-    bcsPerm: val("bcsPerm"),
-    solSolvents: val("solSolvents"),
-    solBuffers: val("solBuffers"),
-    solMethod: val("solMethod"),
-    solParams: val("solParams"),
-    sol12: val("sol12"),
-    sol45: val("sol45"),
-    sol68: val("sol68"),
-    notes: val("dpNotes"),
-    profile: { ...currentDrug },
-    calibration: lastCal ? { ...lastCal } : null
-  };
-  db.drugs.push(rec);
+  db.drugs.push({
+    id: id(), name, doseMg: val("drugDose"), method: val("drugMethod"),
+    bcsClass: val("bcsClass"), bcsEvidence: currentDrug.bcsEvidence,
+    bcsSol: val("bcsSol"), bcsPerm: val("bcsPerm"),
+    solSolvents: val("solSolvents"), solBuffers: val("solBuffers"),
+    solMethod: val("solMethod"), solParams: val("solParams"),
+    sol12: val("sol12"), sol45: val("sol45"), sol68: val("sol68"),
+    notes: val("dpNotes"), profile: { ...currentDrug }, calibration: lastCal ? { ...lastCal } : null
+  });
   save();
   alert("Drug profile saved.");
 }
 
-function removeItem(arr, key) {
-  if (confirm("Delete this record?")) { db[arr] = db[arr].filter(x => x.id !== key); save(); }
-}
-function addFormulation() {
-  if (!val("fCode")) return alert("Enter formulation code.");
-  db.formulations.push({ id: id(), drugId: val("fDrug"), code: val("fCode"), type: val("fType"), composition: val("fComposition"), method: val("fMethod") });
-  ["fCode", "fType", "fComposition", "fMethod"].forEach(x => set(x, "")); save();
-}
+function removeItem(arr, key) { if (confirm("Delete this record?")) { db[arr] = db[arr].filter(x => x.id !== key); save(); } }
+function addFormulation() { if (!val("fCode")) return alert("Enter formulation code."); db.formulations.push({ id: id(), drugId: val("fDrug"), code: val("fCode"), type: val("fType"), composition: val("fComposition"), method: val("fMethod") }); ["fCode","fType","fComposition","fMethod"].forEach(x=>set(x,"")); save(); }
 async function searchPubMed() {
   const q = val("litQuery"); if (!q) return alert("Enter a search topic.");
   const out = document.getElementById("litResults"); out.innerHTML = "Searching PubMed...";
@@ -587,8 +686,7 @@ async function searchPubMed() {
     if (!ids.length) { out.innerHTML = "No results found."; return; }
     const s = await (await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=" + ids.join(","))).json();
     out.innerHTML = ids.map(i => {
-      const a = s.result[i];
-      const titleArg = JSON.stringify(a.title || "Untitled").replace(/</g, "\\u003c");
+      const a = s.result[i]; const titleArg = JSON.stringify(a.title || "Untitled").replace(/</g, "\\u003c");
       return `<div class="card"><b>${esc(a.title)}</b><p>${esc(a.fulljournalname || "")} | ${esc(a.pubdate || "")}</p><button class="action" onclick='saveLiterature(${JSON.stringify(i)},${titleArg},"PubMed")'>Save Reference</button></div>`;
     }).join("");
   } catch (e) { out.innerHTML = "PubMed search unavailable."; }
@@ -599,62 +697,32 @@ async function searchCrossref() {
   try {
     const d = await (await fetch("https://api.crossref.org/works?query=" + encodeURIComponent(q) + "&rows=8")).json();
     out.innerHTML = d.message.items.map(a => {
-      const title = a.title?.[0] || "Untitled"; const doi = a.DOI || "";
-      const titleArg = JSON.stringify(title).replace(/</g, "\\u003c");
+      const title = a.title?.[0] || "Untitled"; const doi = a.DOI || ""; const titleArg = JSON.stringify(title).replace(/</g, "\\u003c");
       return `<div class="card"><b>${esc(title)}</b><p>${esc(a.publisher || "")} | DOI: ${esc(doi)}</p><button class="action" onclick='saveLiterature(${JSON.stringify(doi)},${titleArg},"Crossref")'>Save Reference</button></div>`;
     }).join("");
   } catch (e) { out.innerHTML = "Crossref search unavailable."; }
 }
 function saveLiterature(ref, title, source) { db.literature.push({ id: id(), ref, title, source }); save(); alert("Reference saved."); }
-
 function generateDoe() {
   const type = val("dType");
-  const factors = [
-    { n: val("fa"), l: +val("al"), h: +val("ah") },
-    { n: val("fb"), l: +val("bl"), h: +val("bh") },
-    { n: val("fc"), l: +val("cl"), h: +val("ch") }
-  ];
+  const factors = [{ n: val("fa"), l: +val("al"), h: +val("ah") }, { n: val("fb"), l: +val("bl"), h: +val("bh") }, { n: val("fc"), l: +val("cl"), h: +val("ch") }];
   if (factors.some(f => !f.n || !Number.isFinite(f.l) || !Number.isFinite(f.h) || f.l >= f.h)) return alert("Enter valid factor names and ranges.");
   let runs = [];
   if (type.includes("Box-Behnken")) runs = [[-1,-1,0],[-1,1,0],[1,-1,0],[1,1,0],[-1,0,-1],[-1,0,1],[1,0,-1],[1,0,1],[0,-1,-1],[0,-1,1],[0,1,-1],[0,1,1],[0,0,0],[0,0,0],[0,0,0]];
   else if (type.includes("Central")) runs = [[-1,-1,-1],[-1,-1,1],[-1,1,-1],[-1,1,1],[1,-1,-1],[1,-1,1],[1,1,-1],[1,1,1],[-1,0,0],[1,0,0],[0,-1,0],[0,1,0],[0,0,-1],[0,0,1],[0,0,0],[0,0,0],[0,0,0]];
   else if (type.includes("3²")) { for (const a of [-1,0,1]) for (const b of [-1,0,1]) for (const c of [-1,0,1]) runs.push([a,b,c]); }
   else { for (const a of [-1,1]) for (const b of [-1,1]) for (const c of [-1,1]) runs.push([a,b,c]); }
-  db.doe.push({
-    id: id(), drugId: val("dDrug"), type, response: val("dResponse") || "Response", goal: val("dGoal"),
-    factors: factors.map(f => ({ name: f.n, low: f.l, high: f.h })),
-    runs: runs.map((r, i) => ({ no: i + 1, x: r.map((v, j) => v === 0 ? (factors[j].l + factors[j].h) / 2 : (v === -1 ? factors[j].l : factors[j].h)), response: "" }))
-  });
+  db.doe.push({ id: id(), drugId: val("dDrug"), type, response: val("dResponse") || "Response", goal: val("dGoal"), factors: factors.map(f => ({ name: f.n, low: f.l, high: f.h })), runs: runs.map((r, i) => ({ no: i + 1, x: r.map((v, j) => v === 0 ? (factors[j].l + factors[j].h) / 2 : (v === -1 ? factors[j].l : factors[j].h)), response: "" })) });
   save();
 }
 function updateRun(designId, index, value) { const d = db.doe.find(x => x.id === designId); if (d) { d.runs[index].response = value; save(); } }
-function exportDoeCSV() {
-  const d = db.doe[db.doe.length - 1]; if (!d) return alert("Generate a design first.");
-  const header = ["Run", ...d.factors.map(f => f.name), d.response].map(csvCell).join(",");
-  const rows = d.runs.map(r => [r.no, ...r.x, r.response].map(csvCell).join(","));
-  download([header, ...rows].join("\n"), "pharmaform_doe.csv", "text/csv");
-}
+function exportDoeCSV() { const d = db.doe[db.doe.length - 1]; if (!d) return alert("Generate a design first."); const header = ["Run", ...d.factors.map(f => f.name), d.response].map(csvCell).join(","); const rows = d.runs.map(r => [r.no, ...r.x, r.response].map(csvCell).join(",")); download([header, ...rows].join("\n"), "pharmaform_doe.csv", "text/csv"); }
 function addBatch() { if (!val("bID")) return alert("Enter batch ID."); db.batches.push({ id: id(), drugId: val("bDrug"), code: val("bID"), formula: val("bFormula"), date: val("bDate"), process: val("bProcess") }); ["bID","bFormula","bDate","bProcess"].forEach(x=>set(x,"")); save(); }
 function addStability() { db.stability.push({ id: id(), drugId: val("sDrug"), batch: val("sBatch"), condition: val("sCondition"), temp: val("sTemp"), rh: val("sRH"), time: val("sTime"), parameter: val("sParameter"), value: val("sValue"), unit: val("sUnit"), note: val("sNote") }); ["sParameter","sValue","sUnit","sNote"].forEach(x=>set(x,"")); save(); }
 function addEvaluation() { db.evaluations.push({ id: id(), drugId: val("eDrug"), batch: val("eBatch"), parameter: val("eParameter"), result: val("eResult"), unit: val("eUnit"), remarks: val("eRemarks") }); ["eParameter","eResult","eUnit","eRemarks"].forEach(x=>set(x,"")); save(); }
-
-function download(content, name, type) {
-  const a = document.createElement("a"); const url = URL.createObjectURL(new Blob([content], { type }));
-  a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
-}
+function download(content, name, type) { const a = document.createElement("a"); const url = URL.createObjectURL(new Blob([content], { type })); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url); }
 function exportData() { download(JSON.stringify(db, null, 2), "pharmaform_ai_druginfo_backup.json", "application/json"); }
-function importData(e) {
-  const f = e.target.files[0]; if (!f) return; const r = new FileReader();
-  r.onload = () => {
-    try {
-      const incoming = JSON.parse(r.result);
-      Object.keys(DEFAULT_DB).forEach(k => { if (Array.isArray(incoming[k])) db[k] = incoming[k]; });
-      save(); alert("Data imported.");
-    } catch (err) { alert("Invalid JSON file."); }
-    e.target.value = "";
-  };
-  r.readAsText(f);
-}
+function importData(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const incoming = JSON.parse(r.result); Object.keys(DEFAULT_DB).forEach(k => { if (Array.isArray(incoming[k])) db[k] = incoming[k]; }); save(); alert("Data imported."); } catch (err) { alert("Invalid JSON file."); } e.target.value = ""; }; r.readAsText(f); }
 
 function generateReport() {
   const did = val("reportDrug"); if (!did) return alert("Select a saved drug profile.");
@@ -663,7 +731,7 @@ function generateReport() {
   document.getElementById("reportOutput").innerHTML = `<article style="font-family:Arial;line-height:1.6;padding:20px">
     <h1>${esc(val("reportTitle"))}</h1>
     <h2>Drug Profile &amp; BCS</h2>
-    <p><b>Drug:</b> ${esc(d.name)} | <b>BCS:</b> ${esc(d.bcsClass)} | <b>Dose:</b> ${esc(d.doseMg)} mg | <b>PubChem CID:</b> ${esc(d.profile?.cid || "—")} | <b>ChEMBL:</b> ${esc(d.profile?.chembl || "—")}</p>
+    <p><b>Drug:</b> ${esc(d.name)} | <b>BCS:</b> ${esc(d.bcsClass || "Unclassified")} (${esc(d.bcsEvidence || "")}) | <b>Dose:</b> ${esc(d.doseMg)} mg</p>
     <p><b>Solubility Media:</b> Solvents: ${esc(d.solSolvents)} | Buffers: ${esc(d.solBuffers)} | Measured (pH 1.2 / 4.5 / 6.8): ${esc(d.sol12)} / ${esc(d.sol45)} / ${esc(d.sol68)} mg/mL</p>
     <p><b>Calibration:</b> ${esc(calTxt)}</p>
     <h2>Formulations</h2>${db.formulations.filter(x=>x.drugId===did).map(x=>`<p><b>${esc(x.code)}</b> – ${esc(x.type)}<br>${esc(x.composition).replace(/\n/g,"<br>")}</p>`).join("") || "<p>No records.</p>"}
@@ -680,11 +748,7 @@ function refresh() {
   document.getElementById("mDoe").textContent = db.doe.reduce((a, d) => a + d.runs.length, 0);
   document.getElementById("mBatches").textContent = db.batches.length;
   document.getElementById("mStability").textContent = db.stability.length;
-
-  document.getElementById("drugProfilesTable").innerHTML = table(
-    ["Drug","BCS","Dose (mg)","pH 1.2 / 4.5 / 6.8","Calibration","Action"],
-    db.drugs.map(d => `<tr><td>${esc(d.name)}</td><td><span class="tag">${esc(d.bcsClass)}</span></td><td>${esc(d.doseMg)}</td><td>${esc(d.sol12||"—")} / ${esc(d.sol45||"—")} / ${esc(d.sol68||"—")}</td><td>${d.calibration ? "R²="+d.calibration.r2.toFixed(4) : "—"}</td><td><button class="action danger" onclick="removeItem('drugs','${esc(d.id)}')">Delete</button></td></tr>`)
-  );
+  document.getElementById("drugProfilesTable").innerHTML = table(["Drug","BCS","Dose (mg)","pH 1.2 / 4.5 / 6.8","Calibration","Action"], db.drugs.map(d => `<tr><td>${esc(d.name)}</td><td><span class="tag">${esc(d.bcsClass || "—")}</span></td><td>${esc(d.doseMg)}</td><td>${esc(d.sol12||"—")} / ${esc(d.sol45||"—")} / ${esc(d.sol68||"—")}</td><td>${d.calibration ? "R²="+d.calibration.r2.toFixed(4) : "—"}</td><td><button class="action danger" onclick="removeItem('drugs','${esc(d.id)}')">Delete</button></td></tr>`));
   document.getElementById("literatureTable").innerHTML = table(["Title","Source","Reference","Action"], db.literature.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.source)}</td><td>${esc(x.ref)}</td><td><button class="action danger" onclick="removeItem('literature','${esc(x.id)}')">Delete</button></td></tr>`));
   document.getElementById("formulationTable").innerHTML = table(["Drug","Code","Type","Composition","Action"], db.formulations.map(x=>`<tr><td>${esc(drugName(x.drugId))}</td><td>${esc(x.code)}</td><td>${esc(x.type)}</td><td>${esc(x.composition).replace(/\n/g,"<br>")}</td><td><button class="action danger" onclick="removeItem('formulations','${esc(x.id)}')">Delete</button></td></tr>`));
   document.getElementById("doeTable").innerHTML = db.doe.length ? db.doe.map(d=>`<h3>${esc(d.type)} – ${esc(d.response)} (${esc(drugName(d.drugId))})</h3><div class="tablewrap"><table><thead><tr><th>Run</th>${d.factors.map(f=>`<th>${esc(f.name)}</th>`).join("")}<th>${esc(d.response)}</th></tr></thead><tbody>${d.runs.map((r,i)=>`<tr><td>${r.no}</td>${r.x.map(v=>`<td>${v}</td>`).join("")}<td><input type="number" step="any" value="${esc(r.response)}" onchange="updateRun('${esc(d.id)}',${i},this.value)"></td></tr>`).join("")}</tbody></table></div>`).join("") : '<div class="empty">No experimental design created.</div>';
