@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PharmaForm AI | Formulation Research</title>
+<title>PharmaForm AI | Drug Information</title>
 <style>
 :root{--bg:#f4f7fb;--panel:#fff;--ink:#17243b;--muted:#718096;--primary:#2457d6;--line:#e3e9f2;--green:#16845b;--red:#c0392b;--amber:#b7791f}
 *{box-sizing:border-box}
@@ -33,8 +33,11 @@ table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px;min-wid
 th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:#f0f4fa}
 .tablewrap{overflow-x:auto}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#e9efff;color:#2457d6;font-size:11px;font-weight:bold}
 .notice{padding:12px;background:#fff8e8;border-left:4px solid #e2a33b;border-radius:5px;font-size:13px;margin:15px 0}
 .empty{color:var(--muted);font-size:13px;padding:15px;text-align:center}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.kv div{background:#f8fafe;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:760px){
   .layout{display:block}
@@ -55,7 +58,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <header>
   <div>
     <h1>PharmaForm AI</h1>
-    <small>Pharmaceutical Formulation Research & Development</small>
+    <small>Pharmaceutical Formulation Research &amp; Live Drug Intelligence</small>
   </div>
   <div>
     <button class="action secondary" onclick="exportData()">Export Data</button>
@@ -66,11 +69,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 <div class="layout">
   <nav>
-    <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
-    <button onclick="showPage('projects',this)">Projects</button>
+    <button class="active" onclick="showPage('druginfo',this)">Drug Information</button>
+    <button onclick="showPage('dashboard',this)">Dashboard</button>
     <button onclick="showPage('literature',this)">Literature Research</button>
     <button onclick="showPage('formulations',this)">Formulations</button>
-    <button onclick="showPage('doe',this)">DoE & Optimization</button>
+    <button onclick="showPage('doe',this)">DoE &amp; Optimization</button>
     <button onclick="showPage('batches',this)">Batch Register</button>
     <button onclick="showPage('stability',this)">Stability Studies</button>
     <button onclick="showPage('evaluation',this)">Evaluation</button>
@@ -78,11 +81,116 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </nav>
 
   <main>
-    <section id="dashboard" class="page active">
+    <!-- FIRST PAGE: DRUG INFORMATION -->
+    <section id="druginfo" class="page active">
+      <h2>Drug Information</h2>
+      <p class="sub">Live retrieval from standard repositories (PubChem, ChEMBL, PubMed, Crossref) with Drug Profile, BCS Classification, Solubility Media &amp; Parameters, and Calibration.</p>
+
+      <div class="card">
+        <h3>Live Multi-Source Drug Lookup</h3>
+        <div class="row">
+          <div><label>Drug Name / INN</label><input id="drugQuery" placeholder="e.g. Ibuprofen, Metformin, Atorvastatin"></div>
+          <div><label>Highest Single Therapeutic Dose (mg)</label><input id="drugDose" type="number" step="any" value="100"></div>
+          <div><label>Analytical Method / Wavelength</label><input id="drugMethod" placeholder="e.g. UV-Vis 272 nm or RP-HPLC"></div>
+        </div>
+        <button class="action" onclick="fetchAllSources()">Fetch Live (PubChem + ChEMBL + PubMed)</button>
+        <button class="action secondary" onclick="saveDrugProfile()">Save Profile to Workspace</button>
+        <div id="liveStatus" class="notice" style="margin-top:12px">Ready. Enter a drug name and click Fetch Live to query PubChem, ChEMBL, and PubMed.</div>
+      </div>
+
+      <div class="card">
+        <h3>1. Drug Profile Characteristics</h3>
+        <div class="kv" id="drugProfileGrid">
+          <div><b>Name / IUPAC:</b> <span id="dpName">—</span></div>
+          <div><b>Formula / MW:</b> <span id="dpMW">—</span></div>
+          <div><b>CAS / PubChem CID:</b> <span id="dpCID">—</span></div>
+          <div><b>ChEMBL ID:</b> <span id="dpChembl">—</span></div>
+          <div><b>XLogP3 / LogP:</b> <span id="dpLogP">—</span></div>
+          <div><b>pKa (Acid / Base):</b> <span id="dpPka">—</span></div>
+          <div><b>TPSA (Å²):</b> <span id="dpTpsa">—</span></div>
+          <div><b>H-Bond Donors / Acceptors:</b> <span id="dpHb">—</span></div>
+          <div><b>Rotatable Bonds:</b> <span id="dpRot">—</span></div>
+          <div><b>SMILES / InChIKey:</b> <span id="dpSmiles">—</span></div>
+        </div>
+        <label>Physical Description, Polymorphism &amp; Source Notes</label>
+        <textarea id="dpNotes" placeholder="Crystal form, melting point, hygroscopicity, source provenance..."></textarea>
+      </div>
+
+      <div class="card">
+        <h3>2. BCS Classification &amp; Dose/Solubility Assessment</h3>
+        <div class="row">
+          <div><label>BCS Class</label>
+            <select id="bcsClass" onchange="calcBCS()">
+              <option value="Class I">Class I (High Solubility, High Permeability)</option>
+              <option value="Class II">Class II (Low Solubility, High Permeability)</option>
+              <option value="Class III">Class III (High Solubility, Low Permeability)</option>
+              <option value="Class IV">Class IV (Low Solubility, Low Permeability)</option>
+            </select>
+          </div>
+          <div><label>Lowest Measured Solubility (mg/mL, pH 1.2–6.8)</label><input id="bcsSol" type="number" step="any" oninput="calcBCS()"></div>
+          <div><label>Permeability Basis (e.g. BA %, Caco-2 Papp)</label><input id="bcsPerm" placeholder="e.g. ≥85% human BA or Caco-2"></div>
+        </div>
+        <div id="bcsResult" class="notice">Dose:Solubility Volume (D:S) = Dose / Solubility. Per ICH M9, a drug is highly soluble if highest single dose dissolves in ≤250 mL across pH 1.2–6.8 at 37 ± 1 °C.</div>
+      </div>
+
+      <div class="card">
+        <h3>3. Solubility Protocol: Solvents, Buffers &amp; Measured Parameters</h3>
+        <div class="row">
+          <div><label>Solvents to Screen (Organic / Co-solvents)</label>
+            <input id="solSolvents" value="Water (Milli-Q), Methanol, Ethanol, DMSO, Acetone, DCM, PEG-400">
+          </div>
+          <div><label>Compendial / Biorelevant Buffers</label>
+            <input id="solBuffers" value="pH 1.2 (0.1 N HCl / SGF), pH 4.5 (Acetate), pH 6.8 (Phosphate / SIF), FaSSIF / FeSSIF">
+          </div>
+          <div><label>Temperature &amp; Method</label>
+            <input id="solMethod" value="Shake-flask equilibrium (24–48 h, 37 ± 1 °C & 25 °C, n ≥ 3)">
+          </div>
+        </div>
+        <div class="row">
+          <div><label>Measured Solubility Parameters</label>
+            <input id="solParams" value="Equilibrium solubility (mg/mL), Intrinsic dissolution rate, Hansen δd/δp/δh, LogS, pH-solubility profile">
+          </div>
+          <div><label>Measured pH 1.2 Solubility (mg/mL)</label><input id="sol12" type="number" step="any"></div>
+          <div><label>Measured pH 4.5 Solubility (mg/mL)</label><input id="sol45" type="number" step="any"></div>
+          <div><label>Measured pH 6.8 Solubility (mg/mL)</label><input id="sol68" type="number" step="any"></div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Medium Type</th><th>Medium / Solvent</th><th>Target Condition</th><th>Measured Parameter(s)</th></tr></thead>
+            <tbody>
+              <tr><td>Aqueous / Compendial</td><td>0.1 N HCl / SGF (pH 1.2)</td><td>37 ± 1 °C, USP buffer</td><td>Equilibrium solubility (mg/mL), stability (&lt;10% degradation)</td></tr>
+              <tr><td>Aqueous / Compendial</td><td>Acetate buffer (pH 4.5)</td><td>37 ± 1 °C, USP buffer</td><td>Equilibrium solubility (mg/mL), ionization state</td></tr>
+              <tr><td>Aqueous / Compendial</td><td>Phosphate buffer / SIF (pH 6.8)</td><td>37 ± 1 °C, USP buffer</td><td>Equilibrium solubility (mg/mL), D:S ratio</td></tr>
+              <tr><td>Biorelevant</td><td>FaSSIF / FeSSIF</td><td>37 ± 1 °C, bile-salt micellar</td><td>Micellar solubilization ratio, apparent solubility</td></tr>
+              <tr><td>Organic / Co-solvents</td><td>Methanol, Ethanol, DMSO, PEG-400, Oils</td><td>25 °C, screening</td><td>Saturation solubility, Hansen solubility parameters (δ<sub>t</sub>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. Analytical Calibration Curve (Linear Regression)</h3>
+        <div class="row">
+          <div><label>Concentration (µg/mL, comma-separated)</label><input id="calX" value="2, 4, 6, 8, 10"></div>
+          <div><label>Absorbance / Peak Area (comma-separated)</label><input id="calY" value="0.142, 0.285, 0.421, 0.568, 0.709"></div>
+          <div><label>Unknown Sample Response (optional)</label><input id="calUnknown" type="number" step="any" placeholder="e.g. 0.495"></div>
+        </div>
+        <button class="action" onclick="computeCalibration()">Calculate Regression</button>
+        <button class="action secondary" onclick="exportCalibrationCSV()">Export Calibration CSV</button>
+        <div id="calOutput" class="notice" style="margin-top:12px">Enter at least 2 paired points and click Calculate Regression.</div>
+      </div>
+
+      <div class="card">
+        <h3>Saved Drug Profiles</h3>
+        <div id="drugProfilesTable"></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="page">
       <h2>Research Dashboard</h2>
       <p class="sub">Integrated pharmaceutical formulation research workspace.</p>
       <div class="grid">
-        <div class="card">Research Projects<div class="metric" id="mProjects">0</div></div>
+        <div class="card">Saved Drug Profiles<div class="metric" id="mDrugs">0</div></div>
         <div class="card">Literature Saved<div class="metric" id="mLiterature">0</div></div>
         <div class="card">Formulations<div class="metric" id="mFormulations">0</div></div>
         <div class="card">DoE Runs<div class="metric" id="mDoe">0</div></div>
@@ -91,52 +199,22 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
       </div>
       <div class="card">
         <h3>Research Workflow</h3>
-        Literature Review → Formulation Development → DoE Optimization → Batch Register → Evaluation → Stability Studies → Research Report
+        Drug Information (Live APIs + BCS + Solubility + Calibration) → Literature Review → Formulation Development → DoE Optimization → Batch Register → Evaluation → Stability Studies → Research Report
       </div>
-      <div class="notice">This application is a research-planning prototype. It does not replace validated statistical software, regulatory review, laboratory experiments, or qualified scientific judgment.</div>
-    </section>
-
-    <section id="projects" class="page">
-      <h2>Research Projects</h2>
-      <p class="sub">Create and manage formulation research projects.</p>
-      <div class="card">
-        <h3>New Project</h3>
-        <div class="row">
-          <div><label>Project Name</label><input id="pName" placeholder="e.g. Nanoparticle formulation"></div>
-          <div><label>Drug / Drug Combination</label><input id="pDrug" placeholder="Drug name"></div>
-          <div><label>Dosage Form</label>
-            <select id="pForm">
-              <option>Tablet</option><option>Capsule</option><option>Oral liquid</option>
-              <option>Suspension</option><option>Emulsion</option><option>SLN</option>
-              <option>NLC</option><option>Liposome</option><option>Nanoparticle</option>
-              <option>Microsphere</option><option>Transdermal patch</option><option>Other</option>
-            </select>
-          </div>
-        </div>
-        <label>Research Objective</label>
-        <textarea id="pObjective"></textarea>
-        <button class="action" onclick="addProject()">Save Project</button>
-      </div>
-      <div class="card">
-        <h3>Project List</h3>
-        <div id="projectTable"></div>
-      </div>
+      <div class="notice">Research-planning prototype. Verify all live API values, BCS assignments, solubility assays, and calibration curves against validated pharmacopoeial methods.</div>
     </section>
 
     <section id="literature" class="page">
       <h2>Literature Research</h2>
-      <p class="sub">Search public scientific databases and maintain references.</p>
+      <p class="sub">Search PubMed and Crossref and maintain references.</p>
       <div class="card">
         <label>Search Topic</label>
-        <input id="litQuery" placeholder="Drug, dosage form, polymer or research topic">
+        <input id="litQuery" placeholder="Drug, dosage form, polymer, solubility or calibration">
         <button class="action" onclick="searchPubMed()">Search PubMed</button>
         <button class="action secondary" onclick="searchCrossref()">Search Crossref</button>
         <div id="litResults" style="margin-top:14px"></div>
       </div>
-      <div class="card">
-        <h3>Saved Literature</h3>
-        <div id="literatureTable"></div>
-      </div>
+      <div class="card"><h3>Saved Literature</h3><div id="literatureTable"></div></div>
     </section>
 
     <section id="formulations" class="page">
@@ -144,7 +222,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
       <p class="sub">Record composition and manufacturing information.</p>
       <div class="card">
         <div class="row">
-          <div><label>Project</label><select id="fProject"></select></div>
+          <div><label>Drug / Active</label><select id="fDrug"></select></div>
           <div><label>Formulation Code</label><input id="fCode" placeholder="F1"></div>
           <div><label>Dosage Form</label><input id="fType" placeholder="SLN / Tablet / Capsule"></div>
         </div>
@@ -154,18 +232,15 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
         <textarea id="fMethod"></textarea>
         <button class="action" onclick="addFormulation()">Save Formulation</button>
       </div>
-      <div class="card">
-        <h3>Formulation Records</h3>
-        <div id="formulationTable"></div>
-      </div>
+      <div class="card"><h3>Formulation Records</h3><div id="formulationTable"></div></div>
     </section>
 
     <section id="doe" class="page">
-      <h2>Design of Experiments & Optimization</h2>
+      <h2>Design of Experiments &amp; Optimization</h2>
       <p class="sub">Create exploratory experimental designs and record observations.</p>
       <div class="card">
         <div class="row">
-          <div><label>Project</label><select id="dProject"></select></div>
+          <div><label>Drug / Active</label><select id="dDrug"></select></div>
           <div><label>Design Type</label>
             <select id="dType">
               <option>2-Level Full Factorial</option>
@@ -190,15 +265,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
         </div>
         <button class="action" onclick="generateDoe()">Generate Design</button>
       </div>
-      <div class="card">
-        <h3>Experimental Runs</h3>
-        <div id="doeTable"></div>
-        <button class="action secondary" onclick="exportDoeCSV()">Export Latest CSV</button>
-      </div>
-      <div class="card">
-        <h3>Exploratory Response Summary</h3>
-        <div id="doeSummary"></div>
-      </div>
+      <div class="card"><h3>Experimental Runs</h3><div id="doeTable"></div><button class="action secondary" onclick="exportDoeCSV()">Export Latest CSV</button></div>
+      <div class="card"><h3>Exploratory Response Summary</h3><div id="doeSummary"></div></div>
     </section>
 
     <section id="batches" class="page">
@@ -206,19 +274,15 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
       <p class="sub">Track laboratory batches and manufacturing process details.</p>
       <div class="card">
         <div class="row">
-          <div><label>Project</label><select id="bProject"></select></div>
+          <div><label>Drug / Active</label><select id="bDrug"></select></div>
           <div><label>Batch ID</label><input id="bID" placeholder="B001"></div>
           <div><label>Formulation Code</label><input id="bFormula"></div>
           <div><label>Manufacturing Date</label><input id="bDate" type="date"></div>
         </div>
-        <label>Process Details</label>
-        <textarea id="bProcess"></textarea>
+        <label>Process Details</label><textarea id="bProcess"></textarea>
         <button class="action" onclick="addBatch()">Save Batch</button>
       </div>
-      <div class="card">
-        <h3>Batch Records</h3>
-        <div id="batchTable"></div>
-      </div>
+      <div class="card"><h3>Batch Records</h3><div id="batchTable"></div></div>
     </section>
 
     <section id="stability" class="page">
@@ -226,30 +290,22 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
       <p class="sub">Record observations against defined storage conditions and time points.</p>
       <div class="card">
         <div class="row">
-          <div><label>Project</label><select id="sProject"></select></div>
+          <div><label>Drug / Active</label><select id="sDrug"></select></div>
           <div><label>Batch ID</label><input id="sBatch"></div>
-          <div><label>Storage Condition</label>
-            <select id="sCondition"><option>Long-term</option><option>Accelerated</option><option>Intermediate</option><option>Custom</option></select>
-          </div>
+          <div><label>Storage Condition</label><select id="sCondition"><option>Long-term</option><option>Accelerated</option><option>Intermediate</option><option>Custom</option></select></div>
           <div><label>Temperature (°C)</label><input id="sTemp" type="number" value="25"></div>
           <div><label>Relative Humidity (%)</label><input id="sRH" type="number" value="60"></div>
-          <div><label>Time Point</label>
-            <select id="sTime"><option>Initial</option><option>1 Month</option><option>2 Months</option><option>3 Months</option><option>6 Months</option><option>9 Months</option><option>12 Months</option></select>
-          </div>
+          <div><label>Time Point</label><select id="sTime"><option>Initial</option><option>1 Month</option><option>2 Months</option><option>3 Months</option><option>6 Months</option><option>9 Months</option><option>12 Months</option></select></div>
         </div>
         <div class="row">
           <div><label>Parameter</label><input id="sParameter" placeholder="Assay / Particle size / PDI"></div>
           <div><label>Observed Value</label><input id="sValue"></div>
           <div><label>Unit</label><input id="sUnit"></div>
         </div>
-        <label>Observation</label>
-        <textarea id="sNote"></textarea>
+        <label>Observation</label><textarea id="sNote"></textarea>
         <button class="action" onclick="addStability()">Save Observation</button>
       </div>
-      <div class="card">
-        <h3>Stability Records</h3>
-        <div id="stabilityTable"></div>
-      </div>
+      <div class="card"><h3>Stability Records</h3><div id="stabilityTable"></div></div>
     </section>
 
     <section id="evaluation" class="page">
@@ -257,29 +313,25 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
       <p class="sub">Record in-vitro and physicochemical evaluation findings.</p>
       <div class="card">
         <div class="row">
-          <div><label>Project</label><select id="eProject"></select></div>
+          <div><label>Drug / Active</label><select id="eDrug"></select></div>
           <div><label>Batch / Formulation ID</label><input id="eBatch"></div>
           <div><label>Test Parameter</label><input id="eParameter" placeholder="Entrapment efficiency"></div>
           <div><label>Observed Result</label><input id="eResult"></div>
           <div><label>Unit</label><input id="eUnit"></div>
         </div>
-        <label>Method and Remarks</label>
-        <textarea id="eRemarks"></textarea>
+        <label>Method and Remarks</label><textarea id="eRemarks"></textarea>
         <button class="action" onclick="addEvaluation()">Save Evaluation</button>
       </div>
-      <div class="card">
-        <h3>Evaluation Records</h3>
-        <div id="evaluationTable"></div>
-      </div>
+      <div class="card"><h3>Evaluation Records</h3><div id="evaluationTable"></div></div>
     </section>
 
     <section id="reports" class="page">
       <h2>Research Report Generator</h2>
-      <p class="sub">Compile research records into a printable report.</p>
+      <p class="sub">Compile drug profile, BCS/solubility, calibration, and lab records into a printable report.</p>
       <div class="card">
         <div class="row">
-          <div><label>Select Project</label><select id="reportProject"></select></div>
-          <div><label>Report Title</label><input id="reportTitle" value="Pharmaceutical Formulation Research Report"></div>
+          <div><label>Select Saved Drug Profile</label><select id="reportDrug"></select></div>
+          <div><label>Report Title</label><input id="reportTitle" value="Drug Information & Formulation Research Report"></div>
         </div>
         <button class="action" onclick="generateReport()">Generate Report</button>
         <button class="action secondary" onclick="window.print()">Print / Save as PDF</button>
@@ -287,14 +339,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
       </div>
     </section>
 
-    <footer>PharmaForm AI | Research Planning Prototype</footer>
+    <footer>PharmaForm AI | Live Drug Information &amp; Formulation Workspace</footer>
   </main>
 </div>
 
 <script>
-const KEY = "pharmaform_ai_core";
+const KEY = "pharmaform_ai_druginfo_v1";
 const DEFAULT_DB = {
-  projects: [],
+  drugs: [],
   literature: [],
   formulations: [],
   doe: [],
@@ -303,67 +355,41 @@ const DEFAULT_DB = {
   evaluations: []
 };
 let db = structuredClone(DEFAULT_DB);
+let currentDrug = {
+  name: "", iupac: "", formula: "", mw: "", cid: "", chembl: "",
+  logp: "", tpsa: "", hb: "", rot: "", smiles: "", inchikey: "", pka: ""
+};
+let lastCal = null;
 
 function load() {
   try {
-    let saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
     if (saved && typeof saved === "object") {
-      Object.keys(DEFAULT_DB).forEach(k => {
-        if (Array.isArray(saved[k])) db[k] = saved[k];
-      });
-    } else {
-      for (let k of ["pharmaform_ai_phase7", "pharmaform_ai_phase6", "pharmaform_ai_phase5", "pharmaform_ai_phase4", "pharmaform_ai"]) {
-        try {
-          let old = JSON.parse(localStorage.getItem(k) || "null");
-          if (old && typeof old === "object") {
-            Object.keys(DEFAULT_DB).forEach(key => {
-              if (Array.isArray(old[key])) db[key] = old[key];
-            });
-            break;
-          }
-        } catch (e) {}
-      }
+      Object.keys(DEFAULT_DB).forEach(k => { if (Array.isArray(saved[k])) db[k] = saved[k]; });
     }
   } catch (e) {}
   save();
 }
-
-function save() {
-  localStorage.setItem(KEY, JSON.stringify(db));
-  refresh();
-}
-
-function id() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-}
-
-function esc(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-function csvCell(v) {
-  const s = String(v ?? "");
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
-
+function save() { localStorage.setItem(KEY, JSON.stringify(db)); refresh(); }
+function id() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function csvCell(v) { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
 function val(x) { return document.getElementById(x).value.trim(); }
 function set(x, v) { document.getElementById(x).value = v ?? ""; }
-function projectName(pid) { return db.projects.find(p => p.id === pid)?.name || "—"; }
+function drugName(did) { return db.drugs.find(d => d.id === did)?.name || "—"; }
 
-function options(idName) {
-  let el = document.getElementById(idName);
+function drugOptions(idName) {
+  const el = document.getElementById(idName);
   if (!el) return;
-  let old = el.value;
-  el.innerHTML = '<option value="">Select project</option>' +
-    db.projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+  const old = el.value;
+  el.innerHTML = '<option value="">Select drug profile</option>' +
+    db.drugs.map(d => `<option value="${esc(d.id)}">${esc(d.name)} (${esc(d.bcsClass || "BCS")})</option>`).join("");
   el.value = old;
 }
 
 function table(headers, rows) {
   if (!rows.length) return '<div class="empty">No records available.</div>';
-  return '<div class="tablewrap"><table><thead><tr>' +
-    headers.map(h => `<th>${h}</th>`).join("") +
-    '</tr></thead><tbody>' + rows.join("") + '</tbody></table></div>';
+  return '<div class="tablewrap"><table><thead><tr>' + headers.map(h => `<th>${h}</th>`).join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table></div>';
 }
 
 function showPage(pageId, btn) {
@@ -374,301 +400,302 @@ function showPage(pageId, btn) {
   refresh();
 }
 
-function removeItem(arr, key) {
-  if (confirm("Delete this record?")) {
-    db[arr] = db[arr].filter(x => x.id !== key);
-    save();
+function renderDrugProfileGrid() {
+  document.getElementById("dpName").textContent = currentDrug.name ? `${currentDrug.name}${currentDrug.iupac ? " (" + currentDrug.iupac + ")" : ""}` : "—";
+  document.getElementById("dpMW").textContent = currentDrug.formula ? `${currentDrug.formula} | MW: ${currentDrug.mw || "—"}` : "—";
+  document.getElementById("dpCID").textContent = currentDrug.cid || "—";
+  document.getElementById("dpChembl").textContent = currentDrug.chembl || "—";
+  document.getElementById("dpLogP").textContent = currentDrug.logp || "—";
+  document.getElementById("dpPka").textContent = currentDrug.pka || "—";
+  document.getElementById("dpTpsa").textContent = currentDrug.tpsa || "—";
+  document.getElementById("dpHb").textContent = currentDrug.hb || "—";
+  document.getElementById("dpRot").textContent = currentDrug.rot || "—";
+  document.getElementById("dpSmiles").textContent = currentDrug.smiles ? `${currentDrug.smiles.slice(0, 42)}${currentDrug.smiles.length > 42 ? "…" : ""}` : "—";
+}
+
+async function fetchAllSources() {
+  const q = val("drugQuery");
+  if (!q) return alert("Enter a drug name.");
+  const status = document.getElementById("liveStatus");
+  status.textContent = `Querying PubChem, ChEMBL, and PubMed for "${q}"...`;
+
+  currentDrug = { name: q };
+  const notes = [];
+
+  // 1. PubChem
+  try {
+    const propUrl = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(q)}/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,IUPACName/JSON`;
+    const r = await fetch(propUrl);
+    if (r.ok) {
+      const j = await r.json();
+      const p = j.PropertyTable?.Properties?.[0];
+      if (p) {
+        currentDrug.cid = p.CID || "";
+        currentDrug.iupac = p.IUPACName || "";
+        currentDrug.formula = p.MolecularFormula || "";
+        currentDrug.mw = p.MolecularWeight || "";
+        currentDrug.smiles = p.IsomericSMILES || p.CanonicalSMILES || "";
+        currentDrug.inchikey = p.InChIKey || "";
+        currentDrug.logp = p.XLogP ?? "";
+        currentDrug.tpsa = p.TPSA ?? "";
+        currentDrug.hb = `${p.HBondDonorCount ?? "—"} / ${p.HBondAcceptorCount ?? "—"}`;
+        currentDrug.rot = p.RotatableBondCount ?? "";
+        notes.push(`PubChem CID ${p.CID} loaded.`);
+      }
+    }
+  } catch (e) { notes.push("PubChem unavailable/CORS."); }
+
+  // 2. ChEMBL (pKa / physicochemical properties)
+  try {
+    const cUrl = `https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=${encodeURIComponent(q)}&limit=1`;
+    const r = await fetch(cUrl);
+    if (r.ok) {
+      const j = await r.json();
+      const m = j.molecules?.[0];
+      if (m) {
+        currentDrug.chembl = m.molecule_chembl_id || "";
+        const acd = m.molecule_properties?.acd_most_apka;
+        const bpk = m.molecule_properties?.acd_most_bpka;
+        currentDrug.pka = `Acid: ${acd ?? "—"} | Base: ${bpk ?? "—"}`;
+        if (!currentDrug.logp && m.molecule_properties?.alogp != null) currentDrug.logp = m.molecule_properties.alogp;
+        notes.push(`ChEMBL ${currentDrug.chembl} loaded.`);
+      }
+    }
+  } catch (e) { notes.push("ChEMBL unavailable/CORS."); }
+
+  // 3. PubMed count
+  try {
+    const pmUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&term=${encodeURIComponent(q + " solubility BCS")}`;
+    const r = await fetch(pmUrl);
+    if (r.ok) {
+      const j = await r.json();
+      notes.push(`PubMed BCS/solubility hits: ${j.esearchresult?.count ?? 0}.`);
+    }
+  } catch (e) { notes.push("PubMed unavailable/CORS."); }
+
+  renderDrugProfileGrid();
+  set("dpNotes", (val("dpNotes") ? val("dpNotes") + "\n" : "") + notes.join(" "));
+  status.textContent = notes.join(" ");
+  calcBCS();
+}
+
+function calcBCS() {
+  const dose = +val("drugDose");
+  const sol = +val("bcsSol");
+  const cls = val("bcsClass");
+  const perm = val("bcsPerm") || "Not specified";
+  const out = document.getElementById("bcsResult");
+  if (Number.isFinite(dose) && dose > 0 && Number.isFinite(sol) && sol > 0) {
+    const dsVol = dose / sol;
+    const solFlag = dsVol <= 250 ? "High Solubility (D:S ≤ 250 mL)" : "Low Solubility (D:S > 250 mL)";
+    out.innerHTML = `<b>${esc(cls)}</b> | Dose:Solubility Ratio = <b>${dsVol.toFixed(1)} mL</b> → <b>${solFlag}</b> | Permeability: ${esc(perm)}`;
+  } else {
+    out.innerHTML = `<b>${esc(cls)}</b> | Enter Highest Dose (mg) and Lowest Measured Solubility (mg/mL, pH 1.2–6.8) to compute D:S volume (ICH M9 threshold: ≤ 250 mL).`;
   }
 }
 
-function addProject() {
-  if (!val("pName")) return alert("Enter project name.");
-  db.projects.push({ id: id(), name: val("pName"), drug: val("pDrug"), form: val("pForm"), objective: val("pObjective") });
-  ["pName", "pDrug", "pObjective"].forEach(x => set(x, ""));
-  save();
+function computeCalibration() {
+  const xs = val("calX").split(",").map(s => Number(s.trim())).filter(Number.isFinite);
+  const ys = val("calY").split(",").map(s => Number(s.trim())).filter(Number.isFinite);
+  const out = document.getElementById("calOutput");
+  if (xs.length < 2 || xs.length !== ys.length) {
+    out.textContent = "Enter equal counts (≥ 2) of numeric X and Y points.";
+    return;
+  }
+  const n = xs.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let num = 0, denX = 0, denY = 0;
+  for (let i = 0; i < n; i++) {
+    const dx = xs[i] - mx, dy = ys[i] - my;
+    num += dx * dy; denX += dx * dx; denY += dy * dy;
+  }
+  const slope = denX ? num / denX : 0;
+  const intercept = my - slope * mx;
+  const r2 = (denX && denY) ? Math.pow(num / Math.sqrt(denX * denY), 2) : 0;
+
+  // Residual standard deviation (Sy/x) for ICH Q2 LOD/LOQ estimate
+  const residSq = xs.reduce((acc, x, i) => acc + Math.pow(ys[i] - (slope * x + intercept), 2), 0);
+  const syx = n > 2 ? Math.sqrt(residSq / (n - 2)) : 0;
+  const lod = slope ? (3.3 * syx) / Math.abs(slope) : 0;
+  const loq = slope ? (10 * syx) / Math.abs(slope) : 0;
+
+  const unk = +val("calUnknown");
+  const unkConc = (val("calUnknown") !== "" && Number.isFinite(unk) && slope) ? ((unk - intercept) / slope).toFixed(3) : null;
+
+  lastCal = { method: val("drugMethod") || "Calibration", n, slope, intercept, r2, lod, loq, xs, ys, unkConc };
+  out.innerHTML = `Equation: <b>y = ${slope.toFixed(5)}x ${intercept >= 0 ? "+" : "-"} ${Math.abs(intercept).toFixed(5)}</b> | <b>R² = ${r2.toFixed(5)}</b> | Est. LOD = ${lod.toFixed(3)} µg/mL | Est. LOQ = ${loq.toFixed(3)} µg/mL` +
+    (unkConc !== null ? ` | Back-calculated Concentration = <b>${unkConc} µg/mL</b>` : "");
 }
 
+function exportCalibrationCSV() {
+  if (!lastCal) return alert("Calculate regression first.");
+  const lines = [
+    `Method,${csvCell(lastCal.method)}`,
+    `Slope,${lastCal.slope}`,
+    `Intercept,${lastCal.intercept}`,
+    `R2,${lastCal.r2}`,
+    `LOD_ug_mL,${lastCal.lod}`,
+    `LOQ_ug_mL,${lastCal.loq}`,
+    "Conc_ug_mL,Response",
+    ...lastCal.xs.map((x, i) => `${x},${lastCal.ys[i]}`)
+  ];
+  download(lines.join("\n"), "pharmaform_calibration.csv", "text/csv");
+}
+
+function saveDrugProfile() {
+  const name = val("drugQuery") || currentDrug.name;
+  if (!name) return alert("Enter a drug name first.");
+  const rec = {
+    id: id(),
+    name,
+    doseMg: val("drugDose"),
+    method: val("drugMethod"),
+    bcsClass: val("bcsClass"),
+    bcsSol: val("bcsSol"),
+    bcsPerm: val("bcsPerm"),
+    solSolvents: val("solSolvents"),
+    solBuffers: val("solBuffers"),
+    solMethod: val("solMethod"),
+    solParams: val("solParams"),
+    sol12: val("sol12"),
+    sol45: val("sol45"),
+    sol68: val("sol68"),
+    notes: val("dpNotes"),
+    profile: { ...currentDrug },
+    calibration: lastCal ? { ...lastCal } : null
+  };
+  db.drugs.push(rec);
+  save();
+  alert("Drug profile saved.");
+}
+
+function removeItem(arr, key) {
+  if (confirm("Delete this record?")) { db[arr] = db[arr].filter(x => x.id !== key); save(); }
+}
 function addFormulation() {
-  if (!val("fProject") || !val("fCode")) return alert("Select project and enter formulation code.");
-  db.formulations.push({ id: id(), project: val("fProject"), code: val("fCode"), type: val("fType"), composition: val("fComposition"), method: val("fMethod") });
-  ["fCode", "fType", "fComposition", "fMethod"].forEach(x => set(x, ""));
-  save();
+  if (!val("fCode")) return alert("Enter formulation code.");
+  db.formulations.push({ id: id(), drugId: val("fDrug"), code: val("fCode"), type: val("fType"), composition: val("fComposition"), method: val("fMethod") });
+  ["fCode", "fType", "fComposition", "fMethod"].forEach(x => set(x, "")); save();
 }
-
 async function searchPubMed() {
-  let q = val("litQuery");
-  if (!q) return alert("Enter a search topic.");
-  let out = document.getElementById("litResults");
-  out.innerHTML = "Searching PubMed...";
+  const q = val("litQuery"); if (!q) return alert("Enter a search topic.");
+  const out = document.getElementById("litResults"); out.innerHTML = "Searching PubMed...";
   try {
-    let u = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=8&term=" + encodeURIComponent(q);
-    let d = await (await fetch(u)).json();
-    let ids = d.esearchresult.idlist;
+    const d = await (await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=8&term=" + encodeURIComponent(q))).json();
+    const ids = d.esearchresult.idlist;
     if (!ids.length) { out.innerHTML = "No results found."; return; }
-    let s = await (await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=" + ids.join(","))).json();
+    const s = await (await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=" + ids.join(","))).json();
     out.innerHTML = ids.map(i => {
-      let a = s.result[i];
-      let titleArg = JSON.stringify(a.title || "Untitled").replace(/</g, "\\u003c");
+      const a = s.result[i];
+      const titleArg = JSON.stringify(a.title || "Untitled").replace(/</g, "\\u003c");
       return `<div class="card"><b>${esc(a.title)}</b><p>${esc(a.fulljournalname || "")} | ${esc(a.pubdate || "")}</p><button class="action" onclick='saveLiterature(${JSON.stringify(i)},${titleArg},"PubMed")'>Save Reference</button></div>`;
     }).join("");
-  } catch (e) {
-    out.innerHTML = "PubMed search unavailable. Check internet connection.";
-  }
+  } catch (e) { out.innerHTML = "PubMed search unavailable."; }
 }
-
 async function searchCrossref() {
-  let q = val("litQuery");
-  if (!q) return alert("Enter a search topic.");
-  let out = document.getElementById("litResults");
-  out.innerHTML = "Searching Crossref...";
+  const q = val("litQuery"); if (!q) return alert("Enter a search topic.");
+  const out = document.getElementById("litResults"); out.innerHTML = "Searching Crossref...";
   try {
-    let d = await (await fetch("https://api.crossref.org/works?query=" + encodeURIComponent(q) + "&rows=8")).json();
+    const d = await (await fetch("https://api.crossref.org/works?query=" + encodeURIComponent(q) + "&rows=8")).json();
     out.innerHTML = d.message.items.map(a => {
-      let title = a.title?.[0] || "Untitled";
-      let doi = a.DOI || "";
-      let titleArg = JSON.stringify(title).replace(/</g, "\\u003c");
+      const title = a.title?.[0] || "Untitled"; const doi = a.DOI || "";
+      const titleArg = JSON.stringify(title).replace(/</g, "\\u003c");
       return `<div class="card"><b>${esc(title)}</b><p>${esc(a.publisher || "")} | DOI: ${esc(doi)}</p><button class="action" onclick='saveLiterature(${JSON.stringify(doi)},${titleArg},"Crossref")'>Save Reference</button></div>`;
     }).join("");
-  } catch (e) {
-    out.innerHTML = "Crossref search unavailable.";
-  }
+  } catch (e) { out.innerHTML = "Crossref search unavailable."; }
 }
-
-function saveLiterature(ref, title, source) {
-  db.literature.push({ id: id(), ref, title, source });
-  save();
-  alert("Reference saved.");
-}
+function saveLiterature(ref, title, source) { db.literature.push({ id: id(), ref, title, source }); save(); alert("Reference saved."); }
 
 function generateDoe() {
-  let type = val("dType");
-  let factors = [
+  const type = val("dType");
+  const factors = [
     { n: val("fa"), l: +val("al"), h: +val("ah") },
     { n: val("fb"), l: +val("bl"), h: +val("bh") },
     { n: val("fc"), l: +val("cl"), h: +val("ch") }
   ];
-  if (factors.some(f => !f.n || !Number.isFinite(f.l) || !Number.isFinite(f.h) || f.l >= f.h)) {
-    return alert("Enter valid factor names and ranges (Low must be less than High).");
-  }
-
+  if (factors.some(f => !f.n || !Number.isFinite(f.l) || !Number.isFinite(f.h) || f.l >= f.h)) return alert("Enter valid factor names and ranges.");
   let runs = [];
-  if (type.includes("Box-Behnken")) {
-    runs = [
-      [-1,-1,0],[-1,1,0],[1,-1,0],[1,1,0],
-      [-1,0,-1],[-1,0,1],[1,0,-1],[1,0,1],
-      [0,-1,-1],[0,-1,1],[0,1,-1],[0,1,1],
-      [0,0,0],[0,0,0],[0,0,0]
-    ];
-  } else if (type.includes("Central")) {
-    runs = [
-      [-1,-1,-1],[-1,-1,1],[-1,1,-1],[-1,1,1],
-      [1,-1,-1],[1,-1,1],[1,1,-1],[1,1,1],
-      [-1,0,0],[1,0,0],[0,-1,0],[0,1,0],
-      [0,0,-1],[0,0,1],[0,0,0],[0,0,0],[0,0,0]
-    ];
-  } else if (type.includes("3²")) {
-    let levels = [-1, 0, 1];
-    for (let a of levels) for (let b of levels) for (let c of levels) runs.push([a, b, c]);
-  } else {
-    let levels = [-1, 1];
-    for (let a of levels) for (let b of levels) for (let c of levels) runs.push([a, b, c]);
-  }
-
+  if (type.includes("Box-Behnken")) runs = [[-1,-1,0],[-1,1,0],[1,-1,0],[1,1,0],[-1,0,-1],[-1,0,1],[1,0,-1],[1,0,1],[0,-1,-1],[0,-1,1],[0,1,-1],[0,1,1],[0,0,0],[0,0,0],[0,0,0]];
+  else if (type.includes("Central")) runs = [[-1,-1,-1],[-1,-1,1],[-1,1,-1],[-1,1,1],[1,-1,-1],[1,-1,1],[1,1,-1],[1,1,1],[-1,0,0],[1,0,0],[0,-1,0],[0,1,0],[0,0,-1],[0,0,1],[0,0,0],[0,0,0],[0,0,0]];
+  else if (type.includes("3²")) { for (const a of [-1,0,1]) for (const b of [-1,0,1]) for (const c of [-1,0,1]) runs.push([a,b,c]); }
+  else { for (const a of [-1,1]) for (const b of [-1,1]) for (const c of [-1,1]) runs.push([a,b,c]); }
   db.doe.push({
-    id: id(),
-    project: val("dProject"),
-    type,
-    response: val("dResponse") || "Response",
-    goal: val("dGoal"),
+    id: id(), drugId: val("dDrug"), type, response: val("dResponse") || "Response", goal: val("dGoal"),
     factors: factors.map(f => ({ name: f.n, low: f.l, high: f.h })),
-    runs: runs.map((r, i) => ({
-      no: i + 1,
-      x: r.map((v, j) => v === 0 ? (factors[j].l + factors[j].h) / 2 : (v === -1 ? factors[j].l : factors[j].h)),
-      coded: r,
-      response: ""
-    }))
+    runs: runs.map((r, i) => ({ no: i + 1, x: r.map((v, j) => v === 0 ? (factors[j].l + factors[j].h) / 2 : (v === -1 ? factors[j].l : factors[j].h)), response: "" }))
   });
   save();
 }
-
-function deleteDoe(designId) {
-  if (confirm("Delete this DoE design and all its runs?")) {
-    db.doe = db.doe.filter(d => d.id !== designId);
-    save();
-  }
-}
-
-function updateRun(designId, index, value) {
-  let d = db.doe.find(x => x.id === designId);
-  if (d) { d.runs[index].response = value; save(); }
-}
-
+function updateRun(designId, index, value) { const d = db.doe.find(x => x.id === designId); if (d) { d.runs[index].response = value; save(); } }
 function exportDoeCSV() {
-  let d = db.doe[db.doe.length - 1];
-  if (!d) return alert("Generate a design first.");
-  let header = ["Run", ...d.factors.map(f => f.name), d.response].map(csvCell).join(",");
-  let rows = d.runs.map(r => [r.no, ...r.x, r.response].map(csvCell).join(","));
+  const d = db.doe[db.doe.length - 1]; if (!d) return alert("Generate a design first.");
+  const header = ["Run", ...d.factors.map(f => f.name), d.response].map(csvCell).join(",");
+  const rows = d.runs.map(r => [r.no, ...r.x, r.response].map(csvCell).join(","));
   download([header, ...rows].join("\n"), "pharmaform_doe.csv", "text/csv");
 }
-
-function addBatch() {
-  if (!val("bID")) return alert("Enter batch ID.");
-  db.batches.push({ id: id(), project: val("bProject"), code: val("bID"), formula: val("bFormula"), date: val("bDate"), process: val("bProcess") });
-  ["bID", "bFormula", "bDate", "bProcess"].forEach(x => set(x, ""));
-  save();
-}
-
-function addStability() {
-  db.stability.push({
-    id: id(), project: val("sProject"), batch: val("sBatch"), condition: val("sCondition"),
-    temp: val("sTemp"), rh: val("sRH"), time: val("sTime"),
-    parameter: val("sParameter"), value: val("sValue"), unit: val("sUnit"), note: val("sNote")
-  });
-  ["sParameter", "sValue", "sUnit", "sNote"].forEach(x => set(x, ""));
-  save();
-}
-
-function addEvaluation() {
-  db.evaluations.push({
-    id: id(), project: val("eProject"), batch: val("eBatch"),
-    parameter: val("eParameter"), result: val("eResult"), unit: val("eUnit"), remarks: val("eRemarks")
-  });
-  ["eParameter", "eResult", "eUnit", "eRemarks"].forEach(x => set(x, ""));
-  save();
-}
+function addBatch() { if (!val("bID")) return alert("Enter batch ID."); db.batches.push({ id: id(), drugId: val("bDrug"), code: val("bID"), formula: val("bFormula"), date: val("bDate"), process: val("bProcess") }); ["bID","bFormula","bDate","bProcess"].forEach(x=>set(x,"")); save(); }
+function addStability() { db.stability.push({ id: id(), drugId: val("sDrug"), batch: val("sBatch"), condition: val("sCondition"), temp: val("sTemp"), rh: val("sRH"), time: val("sTime"), parameter: val("sParameter"), value: val("sValue"), unit: val("sUnit"), note: val("sNote") }); ["sParameter","sValue","sUnit","sNote"].forEach(x=>set(x,"")); save(); }
+function addEvaluation() { db.evaluations.push({ id: id(), drugId: val("eDrug"), batch: val("eBatch"), parameter: val("eParameter"), result: val("eResult"), unit: val("eUnit"), remarks: val("eRemarks") }); ["eParameter","eResult","eUnit","eRemarks"].forEach(x=>set(x,"")); save(); }
 
 function download(content, name, type) {
-  let a = document.createElement("a");
-  let url = URL.createObjectURL(new Blob([content], { type }));
-  a.href = url; a.download = name; a.click();
-  URL.revokeObjectURL(url);
+  const a = document.createElement("a"); const url = URL.createObjectURL(new Blob([content], { type }));
+  a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
 }
-
-function exportData() {
-  download(JSON.stringify(db, null, 2), "pharmaform_ai_backup.json", "application/json");
-}
-
+function exportData() { download(JSON.stringify(db, null, 2), "pharmaform_ai_druginfo_backup.json", "application/json"); }
 function importData(e) {
-  let f = e.target.files[0];
-  if (!f) return;
-  let r = new FileReader();
+  const f = e.target.files[0]; if (!f) return; const r = new FileReader();
   r.onload = () => {
     try {
-      let incoming = JSON.parse(r.result);
-      if (!incoming || typeof incoming !== "object") throw new Error("Invalid format");
-      Object.keys(DEFAULT_DB).forEach(k => {
-        if (Array.isArray(incoming[k])) db[k] = incoming[k];
-      });
-      save();
-      alert("Data imported successfully.");
-    } catch (err) {
-      alert("Invalid JSON file.");
-    }
+      const incoming = JSON.parse(r.result);
+      Object.keys(DEFAULT_DB).forEach(k => { if (Array.isArray(incoming[k])) db[k] = incoming[k]; });
+      save(); alert("Data imported.");
+    } catch (err) { alert("Invalid JSON file."); }
     e.target.value = "";
   };
   r.readAsText(f);
 }
 
 function generateReport() {
-  let pid = val("reportProject");
-  if (!pid) return alert("Select a project.");
-  let p = db.projects.find(x => x.id === pid);
-  if (!p) return alert("Project not found.");
-  let section = (title, items, fn) => `<h2>${title}</h2>${items.length ? items.map(fn).join("") : "<p>No records.</p>"}`;
-
-  let html = `<article style="font-family:Arial;line-height:1.6;padding:20px">
+  const did = val("reportDrug"); if (!did) return alert("Select a saved drug profile.");
+  const d = db.drugs.find(x => x.id === did); if (!d) return;
+  const calTxt = d.calibration ? `y = ${d.calibration.slope.toFixed(5)}x + ${d.calibration.intercept.toFixed(5)}, R² = ${d.calibration.r2.toFixed(5)}, LOD = ${d.calibration.lod.toFixed(3)}, LOQ = ${d.calibration.loq.toFixed(3)}` : "Not recorded";
+  document.getElementById("reportOutput").innerHTML = `<article style="font-family:Arial;line-height:1.6;padding:20px">
     <h1>${esc(val("reportTitle"))}</h1>
-    <h2>Project Details</h2>
-    <p><b>Project:</b> ${esc(p.name)}<br>
-       <b>Drug:</b> ${esc(p.drug)}<br>
-       <b>Dosage Form:</b> ${esc(p.form)}<br>
-       <b>Objective:</b> ${esc(p.objective)}</p>`;
-
-  html += section("Formulations", db.formulations.filter(x => x.project === pid),
-    x => `<p><b>${esc(x.code)}</b> – ${esc(x.type)}<br>${esc(x.composition).replace(/\n/g, "<br>")}<br>${esc(x.method)}</p>`);
-  html += section("Literature", db.literature,
-    x => `<p>${esc(x.title)} (${esc(x.source)}: ${esc(x.ref)})</p>`);
-  html += section("Batches", db.batches.filter(x => x.project === pid),
-    x => `<p><b>${esc(x.code)}</b> (${esc(x.formula)}) – ${esc(x.date)}<br>${esc(x.process)}</p>`);
-  html += section("DoE Studies", db.doe.filter(x => x.project === pid),
-    d => `<p><b>${esc(d.type)}</b> – ${esc(d.response)} (${esc(d.goal)}, ${d.runs.length} runs)</p>`);
-  html += section("Stability Observations", db.stability.filter(x => x.project === pid),
-    x => `<p>${esc(x.batch)} | ${esc(x.condition)} (${esc(x.temp)}°C/${esc(x.rh)}%) | ${esc(x.time)} | ${esc(x.parameter)}: ${esc(x.value)} ${esc(x.unit)}</p>`);
-  html += section("Evaluation", db.evaluations.filter(x => x.project === pid),
-    x => `<p>${esc(x.batch)} | ${esc(x.parameter)}: ${esc(x.result)} ${esc(x.unit)} – ${esc(x.remarks)}</p>`);
-  html += `<hr><p><i>Research planning report. All experimental findings require scientific review and verification.</i></p></article>`;
-
-  document.getElementById("reportOutput").innerHTML = html;
+    <h2>Drug Profile &amp; BCS</h2>
+    <p><b>Drug:</b> ${esc(d.name)} | <b>BCS:</b> ${esc(d.bcsClass)} | <b>Dose:</b> ${esc(d.doseMg)} mg | <b>PubChem CID:</b> ${esc(d.profile?.cid || "—")} | <b>ChEMBL:</b> ${esc(d.profile?.chembl || "—")}</p>
+    <p><b>Solubility Media:</b> Solvents: ${esc(d.solSolvents)} | Buffers: ${esc(d.solBuffers)} | Measured (pH 1.2 / 4.5 / 6.8): ${esc(d.sol12)} / ${esc(d.sol45)} / ${esc(d.sol68)} mg/mL</p>
+    <p><b>Calibration:</b> ${esc(calTxt)}</p>
+    <h2>Formulations</h2>${db.formulations.filter(x=>x.drugId===did).map(x=>`<p><b>${esc(x.code)}</b> – ${esc(x.type)}<br>${esc(x.composition).replace(/\n/g,"<br>")}</p>`).join("") || "<p>No records.</p>"}
+    <h2>Evaluation</h2>${db.evaluations.filter(x=>x.drugId===did).map(x=>`<p>${esc(x.batch)} | ${esc(x.parameter)}: ${esc(x.result)} ${esc(x.unit)} – ${esc(x.remarks)}</p>`).join("") || "<p>No records.</p>"}
+    <h2>Stability</h2>${db.stability.filter(x=>x.drugId===did).map(x=>`<p>${esc(x.batch)} | ${esc(x.time)} | ${esc(x.parameter)}: ${esc(x.value)} ${esc(x.unit)}</p>`).join("") || "<p>No records.</p>"}
+  </article>`;
 }
 
 function refresh() {
-  ["fProject", "dProject", "bProject", "sProject", "eProject", "reportProject"].forEach(options);
-
-  document.getElementById("mProjects").textContent = db.projects.length;
+  ["fDrug","dDrug","bDrug","sDrug","eDrug","reportDrug"].forEach(drugOptions);
+  document.getElementById("mDrugs").textContent = db.drugs.length;
   document.getElementById("mLiterature").textContent = db.literature.length;
   document.getElementById("mFormulations").textContent = db.formulations.length;
   document.getElementById("mDoe").textContent = db.doe.reduce((a, d) => a + d.runs.length, 0);
   document.getElementById("mBatches").textContent = db.batches.length;
   document.getElementById("mStability").textContent = db.stability.length;
 
-  document.getElementById("projectTable").innerHTML = table(
-    ["Project", "Drug", "Dosage Form", "Objective", "Action"],
-    db.projects.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.drug)}</td><td>${esc(p.form)}</td><td>${esc(p.objective)}</td><td><button class="action danger" onclick="removeItem('projects','${esc(p.id)}')">Delete</button></td></tr>`)
+  document.getElementById("drugProfilesTable").innerHTML = table(
+    ["Drug","BCS","Dose (mg)","pH 1.2 / 4.5 / 6.8","Calibration","Action"],
+    db.drugs.map(d => `<tr><td>${esc(d.name)}</td><td><span class="tag">${esc(d.bcsClass)}</span></td><td>${esc(d.doseMg)}</td><td>${esc(d.sol12||"—")} / ${esc(d.sol45||"—")} / ${esc(d.sol68||"—")}</td><td>${d.calibration ? "R²="+d.calibration.r2.toFixed(4) : "—"}</td><td><button class="action danger" onclick="removeItem('drugs','${esc(d.id)}')">Delete</button></td></tr>`)
   );
-
-  document.getElementById("literatureTable").innerHTML = table(
-    ["Title", "Source", "Reference", "Action"],
-    db.literature.map(x => `<tr><td>${esc(x.title)}</td><td>${esc(x.source)}</td><td>${esc(x.ref)}</td><td><button class="action danger" onclick="removeItem('literature','${esc(x.id)}')">Delete</button></td></tr>`)
-  );
-
-  document.getElementById("formulationTable").innerHTML = table(
-    ["Project", "Code", "Type", "Composition", "Method", "Action"],
-    db.formulations.map(x => `<tr><td>${esc(projectName(x.project))}</td><td>${esc(x.code)}</td><td>${esc(x.type)}</td><td>${esc(x.composition).replace(/\n/g, "<br>")}</td><td>${esc(x.method)}</td><td><button class="action danger" onclick="removeItem('formulations','${esc(x.id)}')">Delete</button></td></tr>`)
-  );
-
-  document.getElementById("doeTable").innerHTML = db.doe.length
-    ? db.doe.map(d =>
-        `<div style="margin-bottom:20px">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-            <h3 style="margin:0">${esc(d.type)} – ${esc(d.response)} (${esc(projectName(d.project))})</h3>
-            <button class="action danger" onclick="deleteDoe('${esc(d.id)}')">Delete Design</button>
-          </div>
-          <div class="tablewrap"><table>
-            <thead><tr><th>Run</th>${d.factors.map(f => `<th>${esc(f.name)}</th>`).join("")}<th>${esc(d.response)}</th></tr></thead>
-            <tbody>${d.runs.map((r, i) => `<tr><td>${r.no}</td>${r.x.map(v => `<td>${v}</td>`).join("")}<td><input type="number" step="any" value="${esc(r.response)}" onchange="updateRun('${esc(d.id)}',${i},this.value)"></td></tr>`).join("")}</tbody>
-          </table></div>
-        </div>`
-      ).join("")
-    : '<div class="empty">No experimental design created.</div>';
-
-  document.getElementById("doeSummary").innerHTML = db.doe.length
-    ? db.doe.map(d => {
-        let v = d.runs.map(r => r.response === "" ? NaN : Number(r.response)).filter(Number.isFinite);
-        if (!v.length) return `<div class="card"><b>${esc(d.type)} – ${esc(d.response)}</b>: Enter observed values in the table above to view summary statistics.</div>`;
-        let min = Math.min(...v), max = Math.max(...v), mean = v.reduce((a, b) => a + b, 0) / v.length;
-        let best = d.goal === "Maximum" ? max : min;
-        let bestRuns = d.runs.filter(r => r.response !== "" && Number(r.response) === best).map(r => `Run ${r.no}`).join(", ");
-        return `<div class="card"><b>${esc(d.type)} – ${esc(d.response)}</b> (Goal: ${esc(d.goal)})<br>Completed Runs: ${v.length} / ${d.runs.length} | Min: <b>${min.toFixed(2)}</b> | Max: <b>${max.toFixed(2)}</b> | Mean: <b>${mean.toFixed(2)}</b> | Optimal: <b>${best}</b> (${bestRuns})</div>`;
-      }).join("")
-    : '<div class="empty">No DoE summary available.</div>';
-
-  document.getElementById("batchTable").innerHTML = table(
-    ["Project", "Batch ID", "Formulation", "Date", "Process Details", "Action"],
-    db.batches.map(x => `<tr><td>${esc(projectName(x.project))}</td><td>${esc(x.code)}</td><td>${esc(x.formula)}</td><td>${esc(x.date)}</td><td>${esc(x.process)}</td><td><button class="action danger" onclick="removeItem('batches','${esc(x.id)}')">Delete</button></td></tr>`)
-  );
-
-  document.getElementById("stabilityTable").innerHTML = table(
-    ["Project", "Batch", "Condition", "Temp/RH", "Time", "Parameter", "Value", "Note", "Action"],
-    db.stability.map(x => `<tr><td>${esc(projectName(x.project))}</td><td>${esc(x.batch)}</td><td>${esc(x.condition)}</td><td>${esc(x.temp)}°C / ${esc(x.rh)}%</td><td>${esc(x.time)}</td><td>${esc(x.parameter)}</td><td>${esc(x.value)} ${esc(x.unit)}</td><td>${esc(x.note)}</td><td><button class="action danger" onclick="removeItem('stability','${esc(x.id)}')">Delete</button></td></tr>`)
-  );
-
-  document.getElementById("evaluationTable").innerHTML = table(
-    ["Project", "Batch/Formulation", "Parameter", "Result", "Remarks", "Action"],
-    db.evaluations.map(x => `<tr><td>${esc(projectName(x.project))}</td><td>${esc(x.batch)}</td><td>${esc(x.parameter)}</td><td>${esc(x.result)} ${esc(x.unit)}</td><td>${esc(x.remarks)}</td><td><button class="action danger" onclick="removeItem('evaluations','${esc(x.id)}')">Delete</button></td></tr>`)
-  );
+  document.getElementById("literatureTable").innerHTML = table(["Title","Source","Reference","Action"], db.literature.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.source)}</td><td>${esc(x.ref)}</td><td><button class="action danger" onclick="removeItem('literature','${esc(x.id)}')">Delete</button></td></tr>`));
+  document.getElementById("formulationTable").innerHTML = table(["Drug","Code","Type","Composition","Action"], db.formulations.map(x=>`<tr><td>${esc(drugName(x.drugId))}</td><td>${esc(x.code)}</td><td>${esc(x.type)}</td><td>${esc(x.composition).replace(/\n/g,"<br>")}</td><td><button class="action danger" onclick="removeItem('formulations','${esc(x.id)}')">Delete</button></td></tr>`));
+  document.getElementById("doeTable").innerHTML = db.doe.length ? db.doe.map(d=>`<h3>${esc(d.type)} – ${esc(d.response)} (${esc(drugName(d.drugId))})</h3><div class="tablewrap"><table><thead><tr><th>Run</th>${d.factors.map(f=>`<th>${esc(f.name)}</th>`).join("")}<th>${esc(d.response)}</th></tr></thead><tbody>${d.runs.map((r,i)=>`<tr><td>${r.no}</td>${r.x.map(v=>`<td>${v}</td>`).join("")}<td><input type="number" step="any" value="${esc(r.response)}" onchange="updateRun('${esc(d.id)}',${i},this.value)"></td></tr>`).join("")}</tbody></table></div>`).join("") : '<div class="empty">No experimental design created.</div>';
+  document.getElementById("doeSummary").innerHTML = db.doe.length ? db.doe.map(d=>{const v=d.runs.map(r=>r.response===""?NaN:Number(r.response)).filter(Number.isFinite);if(!v.length)return `<div class="card"><b>${esc(d.type)} – ${esc(d.response)}</b>: Enter observed values.</div>`;const min=Math.min(...v),max=Math.max(...v),mean=v.reduce((a,b)=>a+b,0)/v.length;return `<div class="card"><b>${esc(d.type)} – ${esc(d.response)}</b> | Min: ${min.toFixed(2)} | Max: ${max.toFixed(2)} | Mean: ${mean.toFixed(2)}</div>`;}).join("") : '<div class="empty">No DoE summary available.</div>';
+  document.getElementById("batchTable").innerHTML = table(["Drug","Batch ID","Formulation","Date","Process","Action"], db.batches.map(x=>`<tr><td>${esc(drugName(x.drugId))}</td><td>${esc(x.code)}</td><td>${esc(x.formula)}</td><td>${esc(x.date)}</td><td>${esc(x.process)}</td><td><button class="action danger" onclick="removeItem('batches','${esc(x.id)}')">Delete</button></td></tr>`));
+  document.getElementById("stabilityTable").innerHTML = table(["Drug","Batch","Condition","Temp/RH","Time","Parameter","Value","Action"], db.stability.map(x=>`<tr><td>${esc(drugName(x.drugId))}</td><td>${esc(x.batch)}</td><td>${esc(x.condition)}</td><td>${esc(x.temp)}°C / ${esc(x.rh)}%</td><td>${esc(x.time)}</td><td>${esc(x.parameter)}</td><td>${esc(x.value)} ${esc(x.unit)}</td><td><button class="action danger" onclick="removeItem('stability','${esc(x.id)}')">Delete</button></td></tr>`));
+  document.getElementById("evaluationTable").innerHTML = table(["Drug","Batch","Parameter","Result","Remarks","Action"], db.evaluations.map(x=>`<tr><td>${esc(drugName(x.drugId))}</td><td>${esc(x.batch)}</td><td>${esc(x.parameter)}</td><td>${esc(x.result)} ${esc(x.unit)}</td><td>${esc(x.remarks)}</td><td><button class="action danger" onclick="removeItem('evaluations','${esc(x.id)}')">Delete</button></td></tr>`));
 }
 
 load();
+calcBCS();
 </script>
 </body>
 </html>
