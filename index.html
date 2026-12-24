@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PharmaForm AI - Phase 3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PharmaForm AI - Phase 4</title>
 <style>
 :root{--navy:#102b46;--teal:#078b8c;--bg:#f3f6fa;--white:#fff;--text:#263849;--muted:#718096;--border:#e1e8ef}
 *{box-sizing:border-box}
@@ -12,47 +12,47 @@ header{background:var(--navy);color:white;padding:18px 24px;display:flex;justify
 header h1{margin:0 0 5px;font-size:22px}
 header span{font-size:12px;color:#b8dada}
 .layout{display:flex;min-height:calc(100vh - 65px)}
-aside{width:240px;background:white;border-right:1px solid var(--border);padding:18px 12px}
-nav button{display:block;width:100%;padding:13px;margin-bottom:5px;border:0;background:transparent;text-align:left;border-radius:7px;cursor:pointer;color:var(--text)}
+aside{width:235px;background:white;border-right:1px solid var(--border);padding:18px 12px}
+nav button{display:block;width:100%;padding:12px;margin-bottom:5px;border:0;background:transparent;text-align:left;border-radius:7px;cursor:pointer;color:var(--text)}
 nav button.active,nav button:hover{background:#e5f5f4;color:var(--teal);font-weight:bold}
-main{flex:1;padding:25px;max-width:1500px;margin:auto;width:100%}
+main{flex:1;padding:24px;max-width:1500px;margin:auto;width:100%}
 .page{display:none}.page.active{display:block}
-h2{color:var(--navy);margin:0 0 8px}
+h2{margin:0 0 8px;color:var(--navy)}
 h3{color:var(--navy)}
-.subtitle{color:var(--muted);font-size:14px;margin:0 0 22px}
-.panel,.card{background:white;border:1px solid var(--border);border-radius:10px;padding:19px;margin-bottom:18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-bottom:20px}
+.subtitle{color:var(--muted);font-size:14px;margin:0 0 20px}
+.panel,.card{background:white;border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
 .card small{color:var(--muted)}
-.card strong{display:block;font-size:28px;color:var(--teal);margin-top:9px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card strong{display:block;color:var(--teal);font-size:28px;margin-top:8px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .field{display:flex;flex-direction:column;gap:7px}
 .field.full,.actions{grid-column:1/-1}
 label{font-size:13px;font-weight:bold}
 input,select,textarea{width:100%;padding:11px;border:1px solid #ccd6e0;border-radius:6px;font:14px Arial;color:var(--text);background:white}
-textarea{min-height:85px;resize:vertical}
-button.btn{border:0;border-radius:6px;padding:11px 16px;background:var(--teal);color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#e7eef4;color:var(--navy)}
-button.danger{background:#d9534f;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.notice{background:#fff8e7;border:1px solid #f0dfaa;color:#765c17;padding:13px;border-radius:7px;font-size:13px;margin-bottom:18px;line-height:1.5}
+textarea{min-height:80px;resize:vertical}
+.btn{border:0;border-radius:6px;padding:11px 16px;background:var(--teal);color:white;cursor:pointer;font-weight:bold}
+.btn.secondary{background:#e7eef4;color:var(--navy)}
+.btn.danger{background:#d9534f}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.notice{background:#fff8e7;border:1px solid #f0dfaa;color:#765c17;padding:13px;border-radius:7px;font-size:13px;line-height:1.5;margin-bottom:17px}
 .status{font-size:13px;color:var(--muted);margin:10px 0}
-.results{display:grid;gap:12px;margin-top:15px}
-.result{background:white;border:1px solid var(--border);padding:15px;border-radius:8px}
-.result h4{margin:0 0 8px;color:var(--navy)}
-.result p{font-size:13px;line-height:1.5}
-.result a{color:var(--teal)}
-.tag{display:inline-block;background:#e5f5f4;color:#087778;padding:4px 8px;border-radius:20px;font-size:11px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
-th,td{padding:11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
 th{background:#f5f8fb;color:var(--navy)}
 .empty{text-align:center;color:var(--muted);padding:20px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.tag{display:inline-block;background:#e5f5f4;color:#087778;padding:4px 8px;border-radius:20px;font-size:11px}
+.results{display:grid;gap:10px;margin-top:12px}
+.result{background:white;border:1px solid var(--border);padding:13px;border-radius:8px}
+.result h4{margin:0 0 8px;color:var(--navy)}
+.result p{font-size:13px;line-height:1.5}
+canvas{width:100%;max-width:100%;height:300px;border:1px solid var(--border);border-radius:7px;background:white}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:750px){
-.layout{display:block}aside{width:100%;padding:8px}nav{display:flex;overflow-x:auto}
-nav button{white-space:nowrap;width:auto}main{padding:14px}
-form{grid-template-columns:1fr}.field.full,.actions{grid-column:1}
+.layout{display:block}aside{width:100%;padding:8px}
+nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;width:auto}
+main{padding:14px}form{grid-template-columns:1fr}
+.field.full,.actions{grid-column:1}
 header{padding:14px}
 }
 </style>
@@ -64,7 +64,7 @@ header{padding:14px}
 <h1>PharmaForm AI</h1>
 <span>Global Pharmaceutical Formulation Research Platform</span>
 </div>
-<span>PHASE 3 · INTELLIGENT FORMULATION DESIGN</span>
+<span>PHASE 4 · DOE OPTIMIZATION</span>
 </header>
 
 <div class="layout">
@@ -76,7 +76,7 @@ header{padding:14px}
 <button onclick="showPage('literature',this)">Literature Review</button>
 <button onclick="showPage('assistant',this)">Formulation Assistant</button>
 <button onclick="showPage('formulation',this)">Formulation Records</button>
-<button onclick="showPage('optimization',this)">Optimization</button>
+<button onclick="showPage('optimization',this)">DoE Optimization</button>
 <button onclick="showPage('evaluation',this)">Evaluation</button>
 <button onclick="showPage('projects',this)">My Projects</button>
 </nav>
@@ -86,64 +86,61 @@ header{padding:14px}
 
 <section id="dashboard" class="page active">
 <h2>Research Dashboard</h2>
-<p class="subtitle">Your integrated pharmaceutical formulation research workspace.</p>
+<p class="subtitle">Integrated pharmaceutical research and optimization.</p>
 <div class="cards">
 <div class="card"><small>Research Projects</small><strong id="projectCount">0</strong></div>
 <div class="card"><small>Literature Records</small><strong id="literatureCount">0</strong></div>
-<div class="card"><small>Formulation Records</small><strong id="formulationCount">0</strong></div>
+<div class="card"><small>Formulations</small><strong id="formulationCount">0</strong></div>
 <div class="card"><small>Evaluation Records</small><strong id="evaluationCount">0</strong></div>
+<div class="card"><small>DoE Experiments</small><strong id="doeCount">0</strong></div>
 </div>
 <div class="panel">
-<h3>Phase 3 Capabilities</h3>
-<p><span class="tag">Drug profiling</span> Organize drug characteristics and research objectives.</p>
-<p><span class="tag">Excipient selection</span> Explore potential excipients based on formulation type.</p>
-<p><span class="tag">Composition planning</span> Prepare a preliminary formulation composition.</p>
-<p><span class="tag">Scientific rationale</span> Document the reason for each formulation choice.</p>
-<p><span class="tag">Research integration</span> Connect formulation plans with your saved projects.</p>
+<h3>Phase 4 Features</h3>
+<p><span class="tag">Experimental design</span> Create structured experimental runs.</p>
+<p><span class="tag">Factor analysis</span> Study independent variables and responses.</p>
+<p><span class="tag">Response analysis</span> Fit preliminary regression models.</p>
+<p><span class="tag">Optimization</span> Compare experimental results against research objectives.</p>
 </div>
-<div class="notice">Important: This assistant uses a basic rule-based selection guide. It does not establish drug-excipient compatibility, stability, safety, bioavailability or clinical suitability. Verify every proposed ingredient and quantity through literature, compatibility studies and laboratory experiments.</div>
+<div class="notice">Statistical outputs are exploratory. The generated designs and simple regression models are not a substitute for validated statistical software, model diagnostics or experimental confirmation.</div>
 </section>
 
 <section id="research" class="page">
 <h2>Drug Research</h2>
-<p class="subtitle">Create a pharmaceutical research project.</p>
+<p class="subtitle">Create a research project.</p>
 <div class="panel">
 <form id="researchForm">
-<div class="field"><label>Project Title *</label><input name="title" required placeholder="Development of drug-loaded nanoparticles"></div>
-<div class="field"><label>Drug / Drug Combination *</label><input name="drug" required placeholder="Enter drug name"></div>
+<div class="field"><label>Project Title *</label><input name="title" required></div>
+<div class="field"><label>Drug / Drug Combination *</label><input name="drug" required></div>
 <div class="field"><label>Therapeutic Category</label><input name="category"></div>
-<div class="field"><label>Dosage Form</label>
-<select name="dosage">
-<option>Solid Lipid Nanoparticles (SLNs)</option><option>Nanostructured Lipid Carriers (NLCs)</option><option>Polymeric Nanoparticles</option><option>Liposomes</option><option>Microspheres</option><option>Tablets</option><option>Capsules</option><option>Oral Liquids</option><option>Transdermal Patches</option><option>Other</option>
-</select></div>
+<div class="field"><label>Dosage Form</label><select name="dosage"><option>SLNs</option><option>NLCs</option><option>Polymeric Nanoparticles</option><option>Liposomes</option><option>Microspheres</option><option>Tablets</option><option>Capsules</option><option>Transdermal Patches</option><option>Other</option></select></div>
 <div class="field full"><label>Research Objective</label><textarea name="objective"></textarea></div>
-<div class="field full"><label>Research Hypothesis / Notes</label><textarea name="notes"></textarea></div>
-<div class="actions"><button class="btn">Save Research Project</button><button class="btn secondary" type="reset">Clear</button></div>
+<div class="field full"><label>Research Notes</label><textarea name="notes"></textarea></div>
+<div class="actions"><button class="btn">Save Project</button></div>
 </form>
 </div>
 </section>
 
 <section id="database" class="page">
-<h2>Scientific Database Search</h2>
-<p class="subtitle">Search external scientific databases.</p>
+<h2>Scientific Database</h2>
+<p class="subtitle">Search scientific databases.</p>
 <div class="panel">
-<h3>PubMed – Biomedical Literature</h3>
-<div class="field"><label>Search topic</label><input id="pubmedQuery" placeholder="e.g. Dolutegravir solid lipid nanoparticles"></div><br>
-<button class="btn" onclick="searchPubMed()">Search PubMed</button>
+<h3>PubMed</h3>
+<input id="pubmedQuery" placeholder="Enter drug or research topic">
+<br><br><button class="btn" onclick="searchPubMed()">Search PubMed</button>
 <div id="pubmedStatus" class="status"></div>
 <div id="pubmedResults" class="results"></div>
 </div>
 <div class="panel">
-<h3>PubChem – Chemical Information</h3>
-<div class="field"><label>Compound name</label><input id="pubchemQuery" placeholder="e.g. Dolutegravir"></div><br>
-<button class="btn" onclick="searchPubChem()">Search PubChem</button>
+<h3>PubChem</h3>
+<input id="pubchemQuery" placeholder="Enter compound name">
+<br><br><button class="btn" onclick="searchPubChem()">Search PubChem</button>
 <div id="pubchemStatus" class="status"></div>
 <div id="pubchemResults" class="results"></div>
 </div>
 <div class="panel">
-<h3>Crossref – Publication Metadata</h3>
-<div class="field"><label>Research keywords</label><input id="crossrefQuery" placeholder="e.g. lipid nanoparticles drug delivery"></div><br>
-<button class="btn" onclick="searchCrossref()">Search Crossref</button>
+<h3>Crossref</h3>
+<input id="crossrefQuery" placeholder="Enter publication keywords">
+<br><br><button class="btn" onclick="searchCrossref()">Search Crossref</button>
 <div id="crossrefStatus" class="status"></div>
 <div id="crossrefResults" class="results"></div>
 </div>
@@ -151,94 +148,40 @@ header{padding:14px}
 
 <section id="literature" class="page">
 <h2>Literature Review</h2>
-<p class="subtitle">Record scientific findings and research gaps.</p>
 <div class="panel">
 <form id="literatureForm">
-<div class="field"><label>Select Project *</label><select name="project" class="project-select" required></select></div>
+<div class="field"><label>Project *</label><select name="project" class="project-select" required></select></div>
 <div class="field"><label>Research Topic *</label><input name="topic" required></div>
-<div class="field"><label>Database</label><select name="database"><option>PubMed</option><option>PubChem</option><option>Crossref</option><option>Google Scholar</option><option>Patent Database</option><option>Other</option></select></div>
+<div class="field"><label>Database</label><select name="database"><option>PubMed</option><option>Crossref</option><option>PubChem</option><option>Google Scholar</option><option>Other</option></select></div>
 <div class="field"><label>Keywords</label><input name="keywords"></div>
-<div class="field full"><label>Findings / Research Gap / References</label><textarea name="findings"></textarea></div>
-<div class="actions"><button class="btn">Save Literature Record</button></div>
+<div class="field full"><label>Findings / Research Gap</label><textarea name="findings"></textarea></div>
+<div class="actions"><button class="btn">Save Literature</button></div>
 </form>
 </div>
 </section>
 
 <section id="assistant" class="page">
-<h2>Intelligent Formulation Assistant</h2>
-<p class="subtitle">Create a preliminary formulation design using drug and dosage-form information.</p>
-
-<div class="notice">The assistant provides educational formulation-planning suggestions only. It does not replace scientific literature review, expert assessment or experimental validation.</div>
-
+<h2>Formulation Assistant</h2>
+<p class="subtitle">Preliminary formulation planning.</p>
 <div class="panel">
-<h3>Step 1 – Drug Profile</h3>
 <form id="assistantForm">
-<div class="field">
-<label>Select Research Project</label>
-<select id="assistantProject" class="project-select">
-<option value="">Select project (optional)</option>
-</select>
-</div>
-<div class="field">
-<label>Drug Name *</label>
-<input id="drugName" required placeholder="e.g. Dolutegravir">
-</div>
-<div class="field">
-<label>Dosage Form *</label>
-<select id="formType" required>
-<option value="">Select dosage form</option>
-<option value="SLN">Solid Lipid Nanoparticles (SLNs)</option>
-<option value="NLC">Nanostructured Lipid Carriers (NLCs)</option>
-<option value="POLYMER">Polymeric Nanoparticles</option>
-<option value="LIPO">Liposomes</option>
-<option value="TABLET">Tablets</option>
-<option value="CAPSULE">Capsules</option>
-<option value="PATCH">Transdermal Patches</option>
-<option value="MICRO">Microspheres</option>
-</select>
-</div>
-<div class="field">
-<label>Drug Solubility (known information)</label>
-<select id="solubility">
-<option value="unknown">Not known</option>
-<option value="poor">Poorly water-soluble</option>
-<option value="moderate">Moderately water-soluble</option>
-<option value="high">Highly water-soluble</option>
-</select>
-</div>
-<div class="field">
-<label>Research Goal</label>
-<select id="goal">
-<option>Improve drug delivery</option>
-<option>Improve dissolution</option>
-<option>Controlled release</option>
-<option>Improve physical stability</option>
-<option>Targeted delivery research</option>
-<option>Improve formulation handling</option>
-</select>
-</div>
-<div class="field full">
-<label>Additional Drug Information</label>
-<textarea id="drugInfo" placeholder="Enter known pKa, logP, melting point, dose, stability information or literature observations."></textarea>
-</div>
-<div class="actions">
-<button class="btn" type="submit">Generate Formulation Plan</button>
-<button class="btn secondary" type="reset" onclick="clearSuggestion()">Clear</button>
-</div>
+<div class="field"><label>Project</label><select id="assistantProject" class="project-select"></select></div>
+<div class="field"><label>Drug Name *</label><input id="drugName" required></div>
+<div class="field"><label>Formulation Type</label><select id="formType"><option>SLNs</option><option>NLCs</option><option>Polymeric Nanoparticles</option><option>Liposomes</option><option>Tablets</option><option>Capsules</option></select></div>
+<div class="field"><label>Research Goal</label><input id="researchGoal" placeholder="e.g. Improve dissolution"></div>
+<div class="actions"><button class="btn">Generate Plan</button></div>
 </form>
 </div>
-
-<div id="suggestionArea"></div>
+<div id="assistantOutput"></div>
 </section>
 
 <section id="formulation" class="page">
-<h2>Formulation Development Records</h2>
-<p class="subtitle">Save and organize your formulation compositions.</p>
+<h2>Formulation Records</h2>
 <div class="panel">
 <form id="formulationForm">
-<div class="field"><label>Select Project *</label><select name="project" class="project-select" required></select></div>
-<div class="field"><label>Formulation Type</label><select name="type"><option>SLNs</option><option>NLCs</option><option>Polymeric Nanoparticles</option><option>Liposomes</option><option>Microspheres</option><option>Tablets</option><option>Capsules</option><option>Transdermal Patches</option><option>Other</option></select></div>
-<div class="field full"><label>Drug and Excipient Composition</label><textarea name="excipients"></textarea></div>
+<div class="field"><label>Project *</label><select name="project" class="project-select" required></select></div>
+<div class="field"><label>Formulation Type</label><input name="type"></div>
+<div class="field full"><label>Composition</label><textarea name="excipients"></textarea></div>
 <div class="field full"><label>Scientific Rationale</label><textarea name="rationale"></textarea></div>
 <div class="field full"><label>Preparation Method</label><textarea name="method"></textarea></div>
 <div class="actions"><button class="btn">Save Formulation</button></div>
@@ -247,455 +190,431 @@ header{padding:14px}
 </section>
 
 <section id="optimization" class="page">
-<h2>Formulation Optimization</h2>
-<p class="subtitle">Plan experimental design and response parameters.</p>
+<h2>Design of Experiments & Optimization</h2>
+<p class="subtitle">Create experimental designs, enter results and explore response relationships.</p>
+
+<div class="notice">Choose factor ranges based on your literature review and preliminary experiments. The built-in design generator is intended for exploratory educational use, not as a validated replacement for Design-Expert or other statistical software.</div>
+
 <div class="panel">
-<form id="optimizationForm">
-<div class="field"><label>Select Project *</label><select name="project" class="project-select" required></select></div>
-<div class="field"><label>Design of Experiments</label><select name="design"><option>3² Full Factorial Design</option><option>2-Level Factorial Design</option><option>Box-Behnken Design</option><option>Central Composite Design</option><option>Mixture Design</option></select></div>
-<div class="field full"><label>Independent Variables</label><textarea name="factors"></textarea></div>
-<div class="field full"><label>Factor Levels / Ranges</label><textarea name="ranges"></textarea></div>
-<div class="field full"><label>Dependent Variables / Responses</label><textarea name="responses"></textarea></div>
-<div class="field full"><label>Optimization Objectives</label><textarea name="objectives"></textarea></div>
-<div class="actions"><button class="btn">Save Optimization Plan</button></div>
+<h3>Step 1 – Experiment Setup</h3>
+<form id="doeForm">
+<div class="field"><label>Research Project *</label><select id="doeProject" class="project-select" required></select></div>
+<div class="field"><label>Design Type</label>
+<select id="designType">
+<option value="factorial2">2-Level Full Factorial</option>
+<option value="factorial3">3² Full Factorial</option>
+<option value="bbd">Box-Behnken (3 factors)</option>
+<option value="ccd">Central Composite (3 factors)</option>
+</select></div>
+<div class="field"><label>Factor A Name</label><input id="factorA" value="Lipid concentration"></div>
+<div class="field"><label>Factor A Low Value</label><input id="aLow" type="number" step="any" value="100"></div>
+<div class="field"><label>Factor A High Value</label><input id="aHigh" type="number" step="any" value="300"></div>
+<div class="field"><label>Factor B Name</label><input id="factorB" value="Surfactant concentration"></div>
+<div class="field"><label>Factor B Low Value</label><input id="bLow" type="number" step="any" value="50"></div>
+<div class="field"><label>Factor B High Value</label><input id="bHigh" type="number" step="any" value="150"></div>
+<div class="field"><label>Factor C Name (for 3-factor designs)</label><input id="factorC" value="Sonication time"></div>
+<div class="field"><label>Factor C Low Value</label><input id="cLow" type="number" step="any" value="2"></div>
+<div class="field"><label>Factor C High Value</label><input id="cHigh" type="number" step="any" value="6"></div>
+<div class="field full"><label>Response 1 Name</label><input id="responseName" value="Particle size"></div>
+<div class="field"><label>Response Unit</label><input id="responseUnit" value="nm"></div>
+<div class="field"><label>Optimization Goal</label><select id="responseGoal"><option value="min">Minimize</option><option value="max">Maximize</option></select></div>
+<div class="actions"><button class="btn" type="submit">Generate Experimental Design</button><button class="btn secondary" type="button" onclick="resetDoe()">Reset</button></div>
 </form>
+</div>
+
+<div id="designSummary"></div>
+
+<div class="panel" id="experimentPanel" style="display:none">
+<h3>Step 2 – Experimental Runs</h3>
+<p class="status">Enter the measured response for each experimental run.</p>
+<div class="table-wrap">
+<table>
+<thead id="runHead"></thead>
+<tbody id="runBody"></tbody>
+</table>
+</div>
+<br>
+<button class="btn" onclick="saveDoe()">Save Experimental Dataset</button>
+<button class="btn secondary" onclick="downloadDoe()">Export CSV</button>
+</div>
+
+<div class="panel" id="analysisPanel" style="display:none">
+<h3>Step 3 – Preliminary Response Analysis</h3>
+<button class="btn" onclick="analyzeDoe()">Analyze Entered Results</button>
+<div id="analysisOutput" class="results"></div>
+</div>
+
+<div class="panel" id="chartPanel" style="display:none">
+<h3>Step 4 – Response Plot</h3>
+<canvas id="responseChart" width="900" height="300"></canvas>
+</div>
+
+<div class="panel">
+<h3>Saved DoE Datasets</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Project</th><th>Design</th><th>Runs</th><th>Date</th></tr></thead>
+<tbody id="doeSavedTable"></tbody>
+</table>
+</div>
 </div>
 </section>
 
 <section id="evaluation" class="page">
 <h2>Formulation Evaluation</h2>
-<p class="subtitle">Record experimental laboratory results.</p>
 <div class="panel">
 <form id="evaluationForm">
-<div class="field"><label>Select Project *</label><select name="project" class="project-select" required></select></div>
-<div class="field"><label>Batch Code</label><input name="batch" placeholder="F1"></div>
-<div class="field"><label>Evaluation Parameter *</label><select name="parameter" required><option>Particle Size</option><option>PDI</option><option>Zeta Potential</option><option>Entrapment Efficiency</option><option>Drug Content</option><option>In-vitro Drug Release</option><option>Assay</option><option>Stability</option><option>Other</option></select></div>
-<div class="field"><label>Experimental Result</label><input name="result" type="number" step="any"></div>
+<div class="field"><label>Project *</label><select name="project" class="project-select" required></select></div>
+<div class="field"><label>Batch Code</label><input name="batch"></div>
+<div class="field"><label>Parameter *</label><select name="parameter" required><option>Particle Size</option><option>PDI</option><option>Zeta Potential</option><option>Entrapment Efficiency</option><option>Drug Content</option><option>In-vitro Release</option><option>Assay</option><option>Stability</option></select></div>
+<div class="field"><label>Result</label><input name="result" type="number" step="any"></div>
 <div class="field"><label>Unit</label><input name="unit"></div>
-<div class="field"><label>Evaluation Date</label><input name="date" type="date"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
 <div class="field full"><label>Method / Observations</label><textarea name="notes"></textarea></div>
-<div class="actions"><button class="btn">Save Evaluation Result</button></div>
+<div class="actions"><button class="btn">Save Evaluation</button></div>
 </form>
 </div>
 </section>
 
 <section id="projects" class="page">
 <h2>My Research Projects</h2>
-<p class="subtitle">Manage and export your research information.</p>
 <div class="panel">
-<button class="btn secondary" onclick="exportData()">Export All Data (JSON)</button>
-<br><br>
+<button class="btn secondary" onclick="exportData()">Export All Data JSON</button><br><br>
 <div class="table-wrap">
-<table>
-<thead><tr><th>Project</th><th>Drug</th><th>Category</th><th>Dosage Form</th><th>Action</th></tr></thead>
-<tbody id="projectTable"></tbody>
-</table>
+<table><thead><tr><th>Project</th><th>Drug</th><th>Category</th><th>Dosage Form</th><th>Action</th></tr></thead><tbody id="projectTable"></tbody></table>
 </div>
 </div>
 </section>
 
-<footer>PharmaForm AI · Phase 3 · Intelligent Formulation Design</footer>
+<footer>PharmaForm AI · Phase 4 · Experimental Design and Optimization</footer>
 </main>
 </div>
 
 <script>
-const KEY="pharmaform_ai_phase3";
-let data=JSON.parse(localStorage.getItem(KEY))||{
-projects:[],literature:[],formulations:[],optimizations:[],evaluations:[]
-};
+const KEY="pharmaform_ai_phase4";
+let data=JSON.parse(localStorage.getItem(KEY))||{projects:[],literature:[],formulations:[],optimizations:[],evaluations:[]};
+let currentDoe=null;
 
 function saveData(){
 localStorage.setItem(KEY,JSON.stringify(data));
-refreshDashboard();refreshDropdowns();renderProjects();
+refreshDashboard();refreshDropdowns();renderProjects();renderSavedDoe();
 }
-
 function showPage(id,button){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 document.getElementById(id).classList.add("active");
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 if(button)button.classList.add("active");
 }
-
-function formObject(form){
-return Object.fromEntries(new FormData(form).entries());
-}
+function formObject(f){return Object.fromEntries(new FormData(f).entries());}
 
 document.getElementById("researchForm").addEventListener("submit",function(e){
-e.preventDefault();
-let p=formObject(this);
-p.id=Date.now().toString();
-p.created=new Date().toISOString();
-data.projects.push(p);
-saveData();
-this.reset();
-alert("Research project saved.");
+e.preventDefault();let p=formObject(this);p.id=Date.now().toString();data.projects.push(p);saveData();this.reset();alert("Project saved.");
 });
-
-function connectForm(id,collection,message){
+function connectForm(id,key,message){
 document.getElementById(id).addEventListener("submit",function(e){
-e.preventDefault();
-let r=formObject(this);
-r.id=Date.now().toString();
-r.created=new Date().toISOString();
-data[collection].push(r);
-saveData();
-this.reset();
-alert(message);
+e.preventDefault();let x=formObject(this);x.id=Date.now().toString();data[key].push(x);saveData();this.reset();alert(message);
 });
 }
-
-connectForm("literatureForm","literature","Literature record saved.");
+connectForm("literatureForm","literature","Literature saved.");
 connectForm("formulationForm","formulations","Formulation saved.");
-connectForm("optimizationForm","optimizations","Optimization plan saved.");
-connectForm("evaluationForm","evaluations","Evaluation record saved.");
+connectForm("evaluationForm","evaluations","Evaluation saved.");
 
 function refreshDashboard(){
 document.getElementById("projectCount").textContent=data.projects.length;
 document.getElementById("literatureCount").textContent=data.literature.length;
 document.getElementById("formulationCount").textContent=data.formulations.length;
 document.getElementById("evaluationCount").textContent=data.evaluations.length;
+document.getElementById("doeCount").textContent=data.optimizations.length;
 }
-
 function refreshDropdowns(){
 document.querySelectorAll(".project-select").forEach(s=>{
-let old=s.value;
-s.innerHTML='<option value="">Select a research project</option>';
-data.projects.forEach(p=>{
-let o=document.createElement("option");
-o.value=p.id;
-o.textContent=p.title+" — "+p.drug;
-s.appendChild(o);
-});
+let old=s.value;s.innerHTML='<option value="">Select project</option>';
+data.projects.forEach(p=>{let o=document.createElement("option");o.value=p.id;o.textContent=p.title+" — "+p.drug;s.appendChild(o);});
 if(data.projects.some(p=>p.id===old))s.value=old;
 });
 }
-
 function renderProjects(){
-let tbody=document.getElementById("projectTable");
-tbody.innerHTML="";
-if(!data.projects.length){
-tbody.innerHTML='<tr><td colspan="5" class="empty">No projects created yet.</td></tr>';
-return;
-}
+let tb=document.getElementById("projectTable");tb.innerHTML="";
+if(!data.projects.length){tb.innerHTML='<tr><td colspan="5" class="empty">No projects yet.</td></tr>';return;}
 data.projects.forEach(p=>{
 let tr=document.createElement("tr");
-[p.title,p.drug,p.category,p.dosage].forEach(v=>{
-let td=document.createElement("td");
-td.textContent=v||"—";
-tr.appendChild(td);
-});
-let td=document.createElement("td");
-let b=document.createElement("button");
-b.className="btn danger";
-b.textContent="Delete";
-b.onclick=()=>deleteProject(p.id);
-td.appendChild(b);
-tr.appendChild(td);
-tbody.appendChild(tr);
+[p.title,p.drug,p.category,p.dosage].forEach(v=>{let td=document.createElement("td");td.textContent=v||"—";tr.appendChild(td);});
+let td=document.createElement("td"),b=document.createElement("button");b.className="btn danger";b.textContent="Delete";b.onclick=()=>deleteProject(p.id);td.appendChild(b);tr.appendChild(td);tb.appendChild(tr);
 });
 }
-
 function deleteProject(id){
-if(!confirm("Delete this project and associated records?"))return;
+if(!confirm("Delete project and all associated records?"))return;
 data.projects=data.projects.filter(p=>p.id!==id);
-["literature","formulations","optimizations","evaluations"].forEach(k=>{
-data[k]=data[k].filter(x=>x.project!==id);
-});
+["literature","formulations","optimizations","evaluations"].forEach(k=>data[k]=data[k].filter(x=>x.project!==id));
 saveData();
 }
-
 function exportData(){
-let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a");
-a.href=url;
-a.download="PharmaFormAI_Phase3_Data.json";
-a.click();
-URL.revokeObjectURL(url);
+let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=u;a.download="PharmaFormAI_Phase4_Data.json";a.click();URL.revokeObjectURL(u);
+}
+function escapeHTML(s){
+return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-/* FORMULATION DESIGN ASSISTANT */
-
-const formulationGuides={
-SLN:{
-name:"Solid Lipid Nanoparticles",
-components:[
-["Solid lipid","Potential lipid matrix; select based on drug solubility and compatibility."],
-["Surfactant","May support particle formation and dispersion stability."],
-["Co-surfactant","May assist interfacial stabilization where appropriate."],
-["Purified water","Possible aqueous phase for suitable preparation methods."]
-],
-methods:["Hot homogenization","Cold homogenization","Ultrasonication","High-pressure homogenization"]
-},
-NLC:{
-name:"Nanostructured Lipid Carriers",
-components:[
-["Solid lipid","Forms the solid lipid matrix."],
-["Liquid lipid","Used with solid lipid to create a less ordered lipid matrix."],
-["Surfactant","Supports dispersion formation and stabilization."],
-["Aqueous phase","Used in suitable emulsion-based preparation approaches."]
-],
-methods:["Hot homogenization","Cold homogenization","High-pressure homogenization","Ultrasonication"]
-},
-POLYMER:{
-name:"Polymeric Nanoparticles",
-components:[
-["Polymer","Potential matrix-forming material; selection depends on drug and route."],
-["Stabilizer","May reduce aggregation during preparation."],
-["Solvent system","Must be selected based on polymer and drug solubility."],
-["Aqueous phase","Used in selected nanoparticle preparation methods."]
-],
-methods:["Nanoprecipitation","Emulsion-solvent evaporation","Ionic gelation","Solvent displacement"]
-},
-LIPO:{
-name:"Liposomes",
-components:[
-["Phospholipid","Forms the lipid bilayer."],
-["Cholesterol","May modify membrane packing and rigidity."],
-["Hydration medium","Selected based on drug and intended application."],
-["Stabilizer","Consider where formulation design requires it."]
-],
-methods:["Thin-film hydration","Ethanol injection","Reverse-phase evaporation","Extrusion"]
-},
-TABLET:{
-name:"Tablets",
-components:[
-["Diluent","Provides suitable tablet bulk."],
-["Binder","Supports granule or tablet cohesion."],
-["Disintegrant","Supports tablet breakup after administration."],
-["Lubricant","May reduce friction during compression."]
-],
-methods:["Direct compression","Wet granulation","Dry granulation"]
-},
-CAPSULE:{
-name:"Capsules",
-components:[
-["Drug","Active pharmaceutical ingredient."],
-["Diluent or carrier","May provide suitable fill volume."],
-["Flow aid","May improve powder flow."],
-["Lubricant","Consider based on filling process and compatibility."]
-],
-methods:["Powder blending and filling","Granule filling","Suitable liquid-fill process"]
-},
-PATCH:{
-name:"Transdermal Patches",
-components:[
-["Drug","Active pharmaceutical ingredient."],
-["Polymer matrix","Forms the drug-containing matrix or adhesive system."],
-["Permeation enhancer","Requires careful safety and compatibility assessment."],
-["Backing layer","Provides structural support."],
-["Release liner","Protects the patch before use."]
-],
-methods:["Solvent casting","Matrix preparation","Lamination"]
-},
-MICRO:{
-name:"Microspheres",
-components:[
-["Polymer or matrix material","Forms the microsphere structure."],
-["Stabilizer","May assist dispersion during preparation."],
-["Solvent system","Must be compatible with the selected materials."],
-["Continuous phase","Used in suitable emulsion-based approaches."]
-],
-methods:["Emulsion-solvent evaporation","Spray drying","Coacervation","Ionic gelation"]
-}
-};
-
-function generateSuggestion(e){
+/* FORMULATION ASSISTANT */
+document.getElementById("assistantForm").addEventListener("submit",function(e){
 e.preventDefault();
-const drug=document.getElementById("drugName").value.trim();
-const type=document.getElementById("formType").value;
-const sol=document.getElementById("solubility").value;
-const goal=document.getElementById("goal").value;
-const info=document.getElementById("drugInfo").value.trim();
-const project=document.getElementById("assistantProject").value;
-const guide=formulationGuides[type];
+let drug=document.getElementById("drugName").value;
+let type=document.getElementById("formType").value;
+let goal=document.getElementById("researchGoal").value;
+let project=document.getElementById("assistantProject").value;
+document.getElementById("assistantOutput").innerHTML=`<div class="panel"><h3>Preliminary Formulation Plan</h3><p><b>Drug:</b> ${escapeHTML(drug)}</p><p><b>Formulation:</b> ${escapeHTML(type)}</p><p><b>Research goal:</b> ${escapeHTML(goal)}</p><p>Review relevant literature and evaluate excipient compatibility before preparing experimental batches.</p></div>`;
+});
 
-if(!drug||!guide)return;
-
-const components=guide.components.map(c=>
-`<div class="result"><h4>${escapeHTML(c[0])}</h4><p>${escapeHTML(c[1])}</p></div>`
-).join("");
-
-let solubilityNote={
-poor:"Poor aqueous solubility is reported by the user. Review drug solubility in candidate lipids, polymers and solvents using experimental and published evidence.",
-moderate:"Moderate aqueous solubility is reported. Evaluate partitioning, dissolution and release behavior before selecting the carrier.",
-high:"High aqueous solubility is reported. Assess drug retention, loading and release characteristics carefully for the proposed carrier.",
-unknown:"Solubility information has not been supplied. Determine aqueous and relevant excipient solubility before selecting the formulation composition."
-}[sol];
-
-const rationale=`The proposed ${guide.name} platform is being explored for ${drug}. The research objective is: ${goal}. ${solubilityNote}`;
-
-const html=`
-<div class="panel">
-<h3>Preliminary Formulation Design</h3>
-<p><b>Drug:</b> ${escapeHTML(drug)}</p>
-<p><b>Dosage form:</b> ${escapeHTML(guide.name)}</p>
-<p><b>Research goal:</b> ${escapeHTML(goal)}</p>
-<span class="tag">Preliminary research hypothesis</span>
-</div>
-<div class="panel">
-<h3>Step 2 – Potential Formulation Components</h3>
-<div class="results">${components}</div>
-</div>
-<div class="panel">
-<h3>Step 3 – Potential Preparation Methods</h3>
-<ul>${guide.methods.map(m=>`<li>${escapeHTML(m)}</li>`).join("")}</ul>
-<p class="status">The methods listed are possible approaches, not a recommendation that any one method is suitable for this drug.</p>
-</div>
-<div class="panel">
-<h3>Step 4 – Scientific Considerations</h3>
-<p>${escapeHTML(rationale)}</p>
-${info?`<p><b>Additional drug information supplied:</b> ${escapeHTML(info)}</p>`:""}
-<ul>
-<li>Review drug-excipient compatibility.</li>
-<li>Evaluate drug solubility in candidate formulation materials.</li>
-<li>Review the relevant preparation method and processing conditions.</li>
-<li>Assess drug loading, content, release and stability experimentally.</li>
-<li>Review route-specific quality and safety requirements.</li>
-</ul>
-</div>
-<div class="panel">
-<h3>Step 5 – Save Formulation Plan</h3>
-<p class="status">Save this preliminary design in your formulation records for the selected project.</p>
-<button class="btn" onclick="saveAssistantPlan()">Save This Formulation Plan</button>
-</div>
-<div class="notice">This is a component-selection framework, not a validated quantitative formula. No ingredient quantities or processing parameters have been inferred. Confirm all choices through literature review, compatibility testing and laboratory optimization.</div>
-`;
-
-document.getElementById("suggestionArea").innerHTML=html;
-
-window.currentSuggestion={
-drug,type:guide.name,goal,solubility:sol,
-components:guide.components,methods:guide.methods,
-rationale,info,project
-};
+/* DOE GENERATOR */
+function linspace(low,high,n){
+return Array.from({length:n},(_,i)=>low+(high-low)*i/(n-1));
 }
-
-document.getElementById("assistantForm").addEventListener("submit",generateSuggestion);
-
-function clearSuggestion(){
-document.getElementById("suggestionArea").innerHTML="";
-window.currentSuggestion=null;
+function getFactors(){
+const names=["A","B","C"];
+return names.map((n,i)=>{
+let name=document.getElementById("factor"+n).value.trim()||"Factor "+n;
+let low=Number(document.getElementById(n.toLowerCase()+"Low").value);
+let high=Number(document.getElementById(n.toLowerCase()+"High").value);
+return {name,low,high};
+});
 }
-
-function saveAssistantPlan(){
-const s=window.currentSuggestion;
-if(!s)return;
-if(!s.project){
-alert("Please select a research project before saving.");
-return;
+function factorialRuns(levels){
+let out=[];
+function build(i,row){
+if(i===levels.length){out.push([...row]);return;}
+levels[i].forEach(v=>build(i+1,[...row,v]));
 }
-const projectExists=data.projects.some(p=>p.id===s.project);
-if(!projectExists){
-alert("Please select a valid research project.");
-return;
+build(0,[]);
+return out;
 }
-const record={
+function generateDesign(type,factors){
+const levels=type==="factorial3"?[-1,0,1]:[-1,1];
+let runs=[];
+if(type==="factorial2"||type==="factorial3"){
+let count=type==="factorial2"?2:3;
+runs=factorialRuns(factors.slice(0,count).map(()=>levels));
+}else if(type==="bbd"){
+for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)for(let a of [-1,1])for(let b of [-1,1]){
+let row=[0,0,0];row[i]=a;row[j]=b;runs.push(row);
+}
+runs.push([0,0,0],[0,0,0],[0,0,0]);
+}else if(type==="ccd"){
+runs=factorialRuns([[-1,1],[-1,1],[-1,1]]);
+for(let i=0;i<3;i++)for(let a of [-1,1]){
+let row=[0,0,0];row[i]=a;runs.push(row);
+}
+runs.push([0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]);
+}
+return runs;
+}
+function actualValue(factor,code){
+return code===0?(factor.low+factor.high)/2:
+factor.low+(code+1)*(factor.high-factor.low)/2;
+}
+function resetDoe(){
+document.getElementById("doeForm").reset();
+document.getElementById("designSummary").innerHTML="";
+document.getElementById("experimentPanel").style.display="none";
+document.getElementById("analysisPanel").style.display="none";
+document.getElementById("chartPanel").style.display="none";
+currentDoe=null;
+}
+document.getElementById("doeForm").addEventListener("submit",function(e){
+e.preventDefault();
+const project=document.getElementById("doeProject").value;
+if(!project){alert("Select a research project.");return;}
+const type=document.getElementById("designType").value;
+const factors=getFactors();
+const count=type==="factorial2"?2:3;
+for(let i=0;i<count;i++){
+if(!Number.isFinite(factors[i].low)||!Number.isFinite(factors[i].high)||factors[i].low>=factors[i].high){
+alert("Each selected factor must have a valid low value smaller than its high value.");return;
+}
+}
+const codes=generateDesign(type,factors);
+currentDoe={
 id:Date.now().toString(),
-project:s.project,
-type:s.type,
-excipients:s.components.map(c=>c[0]+" – "+c[1]).join("\n"),
-rationale:s.rationale+"\nAdditional information: "+s.info,
-method:"Potential methods: "+s.methods.join(", "),
-drug:s.drug,
-goal:s.goal,
-created:new Date().toISOString(),
-source:"Phase 3 Formulation Assistant – preliminary hypothesis"
+project,type,factors:factors.slice(0,count),
+responseName:document.getElementById("responseName").value||"Response",
+responseUnit:document.getElementById("responseUnit").value,
+goal:document.getElementById("responseGoal").value,
+runs:codes.map((row,i)=>({
+run:i+1,codes:row,
+values:row.map((v,j)=>actualValue(factors[j],v)),
+result:""
+})),
+created:new Date().toISOString()
 };
-data.formulations.push(record);
+renderRuns();
+document.getElementById("designSummary").innerHTML=`<div class="panel"><h3>Design Generated</h3><p><b>Design:</b> ${escapeHTML(type)}</p><p><b>Number of runs:</b> ${codes.length}</p><p><b>Factors:</b> ${factors.slice(0,count).map(f=>escapeHTML(f.name)).join(", ")}</p><p><b>Response:</b> ${escapeHTML(currentDoe.responseName)}</p></div>`;
+document.getElementById("experimentPanel").style.display="block";
+document.getElementById("analysisPanel").style.display="block";
+document.getElementById("chartPanel").style.display="none";
+document.getElementById("analysisOutput").innerHTML="";
+});
+function renderRuns(){
+let head=document.getElementById("runHead"),body=document.getElementById("runBody");
+head.innerHTML="<tr><th>Run</th>"+currentDoe.factors.map(f=>`<th>${escapeHTML(f.name)}</th>`).join("")+`<th>${escapeHTML(currentDoe.responseName)} (${escapeHTML(currentDoe.responseUnit)})</th></tr>`;
+body.innerHTML="";
+currentDoe.runs.forEach((r,i)=>{
+let tr=document.createElement("tr");
+tr.innerHTML=`<td>${r.run}</td>`+r.values.map(v=>`<td>${Number(v.toFixed(4))}</td>`).join("")+`<td><input type="number" step="any" value="${escapeHTML(r.result)}" data-run="${i}" aria-label="Response for run ${r.run}"></td>`;
+body.appendChild(tr);
+});
+body.querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{
+currentDoe.runs[Number(input.dataset.run)].result=input.value;
+}));
+}
+function saveDoe(){
+if(!currentDoe)return;
+currentDoe.runs.forEach((r,i)=>{
+let input=document.querySelector(`[data-run="${i}"]`);
+if(input)r.result=input.value;
+});
+let index=data.optimizations.findIndex(x=>x.id===currentDoe.id);
+if(index>=0)data.optimizations[index]=JSON.parse(JSON.stringify(currentDoe));
+else data.optimizations.push(JSON.parse(JSON.stringify(currentDoe)));
 saveData();
-alert("Preliminary formulation plan saved successfully.");
+alert("Experimental dataset saved.");
+}
+function analyzeDoe(){
+if(!currentDoe)return;
+currentDoe.runs.forEach((r,i)=>{
+let input=document.querySelector(`[data-run="${i}"]`);
+if(input)r.result=input.value;
+});
+const valid=currentDoe.runs.filter(r=>r.result!==""&&Number.isFinite(Number(r.result)));
+if(valid.length<2){alert("Enter at least two experimental response values.");return;}
+const ys=valid.map(r=>Number(r.result));
+const mean=ys.reduce((a,b)=>a+b,0)/ys.length;
+const variance=ys.reduce((a,b)=>a+(b-mean)**2,0)/(ys.length-1);
+const sd=Math.sqrt(variance);
+const best=valid.reduce((a,b)=>currentDoe.goal==="min"?(Number(a.result)<Number(b.result)?a:b):(Number(a.result)>Number(b.result)?a:b));
+const xNames=currentDoe.factors.map(f=>f.name);
+const mainEffects=currentDoe.factors.map((f,j)=>{
+let plus=valid.filter(r=>r.codes[j]===1).map(r=>Number(r.result));
+let minus=valid.filter(r=>r.codes[j]===-1).map(r=>Number(r.result));
+if(!plus.length||!minus.length)return {name:f.name,effect:null};
+return {name:f.name,effect:plus.reduce((a,b)=>a+b,0)/plus.length-minus.reduce((a,b)=>a+b,0)/minus.length};
+});
+let output=`
+<div class="result"><h4>Descriptive Statistics</h4>
+<p>Valid experimental runs: ${valid.length}</p>
+<p>Mean response: ${mean.toFixed(4)} ${escapeHTML(currentDoe.responseUnit)}</p>
+<p>Standard deviation: ${sd.toFixed(4)}</p>
+<p>Observed range: ${Math.min(...ys).toFixed(4)} to ${Math.max(...ys).toFixed(4)}</p>
+</div>
+<div class="result"><h4>Best Observed Experimental Run</h4>
+<p>Run number: ${best.run}</p>
+<p>Observed response: ${Number(best.result).toFixed(4)} ${escapeHTML(currentDoe.responseUnit)}</p>
+<p>Selection objective: ${currentDoe.goal==="min"?"Minimize":"Maximize"}</p>
+</div>
+<div class="result"><h4>Preliminary Factor Effects</h4>
+${mainEffects.map(x=>`<p>${escapeHTML(x.name)}: ${x.effect===null?"Not estimable":x.effect.toFixed(4)}</p>`).join("")}
+</div>
+<div class="notice">These are descriptive statistics and simple coded-factor contrasts, not a full ANOVA or validated response-surface model. The best run is only the best among the entered experimental observations. It does not establish a global optimum.</div>`;
+document.getElementById("analysisOutput").innerHTML=output;
+drawChart(valid);
+}
+function drawChart(runs){
+const canvas=document.getElementById("responseChart");
+const ctx=canvas.getContext("2d");
+const w=canvas.width,h=canvas.height;
+ctx.clearRect(0,0,w,h);
+const values=runs.map(r=>Number(r.result));
+const min=Math.min(...values),max=Math.max(...values);
+const span=max-min||1;
+const left=65,right=25,top=25,bottom=45;
+ctx.strokeStyle="#aab7c4";ctx.lineWidth=1;
+ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,h-bottom);ctx.lineTo(w-right,h-bottom);ctx.stroke();
+ctx.fillStyle="#263849";ctx.font="13px Arial";
+ctx.fillText("Response",10,15);
+ctx.fillText("Experimental run",w/2-55,h-10);
+ctx.strokeStyle="#078b8c";ctx.lineWidth=2;ctx.beginPath();
+runs.forEach((r,i)=>{
+const x=left+(runs.length===1?0:i*(w-left-right)/(runs.length-1));
+const y=h-bottom-((Number(r.result)-min)/span)*(h-top-bottom);
+if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+});
+ctx.stroke();
+runs.forEach((r,i)=>{
+const x=left+(runs.length===1?0:i*(w-left-right)/(runs.length-1));
+const y=h-bottom-((Number(r.result)-min)/span)*(h-top-bottom);
+ctx.fillStyle="#078b8c";ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#263849";ctx.fillText("R"+r.run,x-9,h-bottom+18);
+});
+ctx.fillStyle="#263849";ctx.fillText(max.toFixed(2),5,top+5);ctx.fillText(min.toFixed(2),5,h-bottom);
+document.getElementById("chartPanel").style.display="block";
+}
+function renderSavedDoe(){
+const tb=document.getElementById("doeSavedTable");if(!tb)return;
+tb.innerHTML="";
+if(!data.optimizations.length){tb.innerHTML='<tr><td colspan="4" class="empty">No saved DoE datasets.</td></tr>';return;}
+data.optimizations.forEach(d=>{
+const p=data.projects.find(x=>x.id===d.project);
+let tr=document.createElement("tr");
+[p?.title||"Unknown project",d.type,d.runs?.length||0,new Date(d.created).toLocaleDateString()].forEach(v=>{
+let td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+});
+tb.appendChild(tr);
+});
+}
+function downloadDoe(){
+if(!currentDoe)return;
+const headers=["Run",...currentDoe.factors.map(f=>f.name),currentDoe.responseName];
+const rows=currentDoe.runs.map(r=>[r.run,...r.values,r.result]);
+const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+const a=document.createElement("a");a.href=url;a.download="PharmaFormAI_DoE_Results.csv";a.click();URL.revokeObjectURL(url);
 }
 
 /* PUBMED */
-
 async function searchPubMed(){
 const q=document.getElementById("pubmedQuery").value.trim();
-const status=document.getElementById("pubmedStatus");
-const output=document.getElementById("pubmedResults");
-if(!q){status.textContent="Enter a search topic.";return;}
-status.textContent="Searching PubMed...";
-output.innerHTML="";
+const s=document.getElementById("pubmedStatus"),o=document.getElementById("pubmedResults");
+if(!q){s.textContent="Enter a topic.";return;}s.textContent="Searching...";o.innerHTML="";
 try{
-const url="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=10&term="+encodeURIComponent(q);
-const r=await fetch(url);
-if(!r.ok)throw Error("PubMed service unavailable");
-const d=await r.json();
-const ids=d.esearchresult.idlist||[];
-if(!ids.length){status.textContent="No results found.";return;}
-const sr=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="+ids.join(","));
-if(!sr.ok)throw Error("Could not retrieve article details");
-const sd=await sr.json();
-output.innerHTML=ids.map(id=>{
-const x=sd.result[id];if(!x)return "";
-return `<div class="result"><h4>${escapeHTML(x.title)}</h4><p><b>Journal:</b> ${escapeHTML(x.fulljournalname)}</p><p><b>Date:</b> ${escapeHTML(x.pubdate)}</p><p><b>PMID:</b> ${escapeHTML(id)}</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id)}/">View PubMed Article</a></div>`;
-}).join("");
-status.textContent="Found "+ids.length+" records.";
-}catch(e){status.textContent="Error: "+e.message;}
+let r=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=10&term="+encodeURIComponent(q));
+if(!r.ok)throw Error("PubMed unavailable");
+let d=await r.json(),ids=d.esearchresult.idlist||[];
+if(!ids.length){s.textContent="No results.";return;}
+r=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="+ids.join(","));
+let z=await r.json();
+o.innerHTML=ids.map(id=>{let x=z.result[id];return `<div class="result"><h4>${escapeHTML(x.title)}</h4><p>${escapeHTML(x.fulljournalname)} | ${escapeHTML(x.pubdate)}</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/${id}/">View PubMed</a></div>`;}).join("");
+s.textContent=ids.length+" records found.";
+}catch(e){s.textContent="Error: "+e.message;}
 }
-
 /* PUBCHEM */
-
 async function searchPubChem(){
 const q=document.getElementById("pubchemQuery").value.trim();
-const status=document.getElementById("pubchemStatus");
-const output=document.getElementById("pubchemResults");
-if(!q){status.textContent="Enter a compound name.";return;}
-status.textContent="Searching PubChem...";
-output.innerHTML="";
+const s=document.getElementById("pubchemStatus"),o=document.getElementById("pubchemResults");
+if(!q){s.textContent="Enter a compound.";return;}s.textContent="Searching...";o.innerHTML="";
 try{
-const url="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"+encodeURIComponent(q)+"/property/MolecularFormula,MolecularWeight,IUPACName,CanonicalSMILES/JSON";
-const r=await fetch(url);
-if(!r.ok)throw Error("Compound not found or service unavailable");
-const d=await r.json();
-const p=d.PropertyTable.Properties[0];
-output.innerHTML=`<div class="result"><h4>${escapeHTML(q)}</h4>
-<p><b>CID:</b> ${escapeHTML(p.CID)}</p>
-<p><b>Formula:</b> ${escapeHTML(p.MolecularFormula)}</p>
-<p><b>Molecular weight:</b> ${escapeHTML(p.MolecularWeight)}</p>
-<p><b>IUPAC name:</b> ${escapeHTML(p.IUPACName)}</p>
-<p><b>Canonical SMILES:</b> ${escapeHTML(p.CanonicalSMILES)}</p>
-<a target="_blank" rel="noopener" href="https://pubchem.ncbi.nlm.nih.gov/compound/${encodeURIComponent(p.CID)}">View PubChem Compound</a></div>`;
-status.textContent="Compound information retrieved.";
-}catch(e){status.textContent="Error: "+e.message;}
+let r=await fetch("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"+encodeURIComponent(q)+"/property/MolecularFormula,MolecularWeight,IUPACName/JSON");
+if(!r.ok)throw Error("Compound not found");
+let d=await r.json(),p=d.PropertyTable.Properties[0];
+o.innerHTML=`<div class="result"><h4>${escapeHTML(q)}</h4><p>CID: ${escapeHTML(p.CID)}</p><p>Formula: ${escapeHTML(p.MolecularFormula)}</p><p>Molecular weight: ${escapeHTML(p.MolecularWeight)}</p><p>IUPAC name: ${escapeHTML(p.IUPACName)}</p><a target="_blank" rel="noopener" href="https://pubchem.ncbi.nlm.nih.gov/compound/${p.CID}">View PubChem</a></div>`;
+s.textContent="Compound information retrieved.";
+}catch(e){s.textContent="Error: "+e.message;}
 }
-
 /* CROSSREF */
-
 async function searchCrossref(){
 const q=document.getElementById("crossrefQuery").value.trim();
-const status=document.getElementById("crossrefStatus");
-const output=document.getElementById("crossrefResults");
-if(!q){status.textContent="Enter publication keywords.";return;}
-status.textContent="Searching Crossref...";
-output.innerHTML="";
+const s=document.getElementById("crossrefStatus"),o=document.getElementById("crossrefResults");
+if(!q){s.textContent="Enter keywords.";return;}s.textContent="Searching...";o.innerHTML="";
 try{
-const url="https://api.crossref.org/works?query="+encodeURIComponent(q)+"&rows=10";
-const r=await fetch(url);
-if(!r.ok)throw Error("Crossref service unavailable");
-const d=await r.json();
-const items=d.message.items||[];
-if(!items.length){status.textContent="No records found.";return;}
-output.innerHTML=items.map(x=>{
-const title=(x.title||["Untitled"])[0];
-const authors=(x.author||[]).slice(0,4).map(a=>(a.given||"")+" "+(a.family||"")).join(", ");
-const journal=(x["container-title"]||["Not available"])[0];
-const doi=x.DOI||"";
-return `<div class="result"><h4>${escapeHTML(title)}</h4><p><b>Authors:</b> ${escapeHTML(authors)}</p><p><b>Journal:</b> ${escapeHTML(journal)}</p><p><b>DOI:</b> ${escapeHTML(doi)}</p>${doi?`<a target="_blank" rel="noopener" href="https://doi.org/${encodeURIComponent(doi)}">Open Publication</a>`:""}</div>`;
+let r=await fetch("https://api.crossref.org/works?query="+encodeURIComponent(q)+"&rows=10");
+if(!r.ok)throw Error("Crossref unavailable");
+let d=await r.json();
+o.innerHTML=d.message.items.map(x=>{
+let doi=x.DOI||"",title=(x.title||["Untitled"])[0];
+return `<div class="result"><h4>${escapeHTML(title)}</h4><p>${escapeHTML((x["container-title"]||[""])[0])}</p><p>DOI: ${escapeHTML(doi)}</p>${doi?`<a target="_blank" rel="noopener" href="https://doi.org/${encodeURIComponent(doi)}">Open publication</a>`:""}</div>`;
 }).join("");
-status.textContent="Found "+items.length+" records.";
-}catch(e){status.textContent="Error: "+e.message;}
+s.textContent=d.message.items.length+" records found.";
+}catch(e){s.textContent="Error: "+e.message;}
 }
 
-refreshDashboard();
-refreshDropdowns();
-renderProjects();
+refreshDashboard();refreshDropdowns();renderProjects();renderSavedDoe();
 </script>
 </body>
 </html>
