@@ -3,51 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PharmaForm AI - Phase 6</title>
+<title>PharmaForm AI - Phase 7</title>
 <style>
 :root{--bg:#f3f6fb;--panel:#fff;--ink:#17233b;--muted:#718096;--blue:#2457d6;--line:#e3e9f2;--green:#13865b;--red:#c43d4b;--nav:#14213d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(110deg,#14213d,#2457d6);color:white;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#14213d,#2457d6);color:white;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 header h1{margin:0;font-size:23px}header p{margin:5px 0 0;color:#d9e4ff;font-size:13px}
-.layout{display:flex;min-height:calc(100vh - 80px)}
-aside{width:235px;background:var(--nav);padding:18px 12px;flex-shrink:0}
+.layout{display:flex;min-height:calc(100vh - 80px)}aside{width:235px;background:var(--nav);padding:18px 12px;flex-shrink:0}
 nav button{width:100%;text-align:left;border:0;background:transparent;color:#dce5f7;padding:11px;border-radius:8px;margin:3px 0;cursor:pointer;font-size:13px}
 nav button:hover,nav button.active{background:#2b4c85;color:white}
-main{padding:25px;width:100%;max-width:1500px;margin:auto}
-.page{display:none}.page.active{display:block}
+main{padding:25px;width:100%;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}
 h2{margin:0 0 18px;font-size:22px}h3{font-size:16px;margin:0 0 13px}
-p{line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-bottom:20px}
+p{line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:17px;box-shadow:0 2px 8px #1c31500a}
-.stat{font-size:28px;font-weight:bold;color:var(--blue);margin-top:8px}
-.muted{color:var(--muted);font-size:13px}
+.stat{font-size:28px;font-weight:bold;color:var(--blue);margin-top:8px}.muted{color:var(--muted);font-size:13px}
 label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}
 input,select,textarea{width:100%;padding:10px;border:1px solid #d4dce8;border-radius:7px;background:white;color:var(--ink);font:14px Arial}
-textarea{min-height:75px;resize:vertical}
+textarea{min-height:75px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 button.action{background:var(--blue);color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer;margin:8px 5px 0 0;font-weight:bold}
 button.secondary{background:#e9eef8;color:#23416f}button.danger{background:#b93445}button.success{background:#13865b}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
-th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
-th{background:#f0f4fa}.tablewrap{overflow-x:auto}
-.tag{display:inline-block;background:#e9efff;color:#2457d6;border-radius:20px;padding:4px 8px;font-size:11px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#f0f4fa}
+.tablewrap{overflow-x:auto}.tag{display:inline-block;background:#e9efff;color:#2457d6;border-radius:20px;padding:4px 8px;font-size:11px}
 .notice{padding:12px;border-radius:8px;background:#fff7e5;border:1px solid #f1dfb5;color:#76571b;font-size:13px;margin:12px 0}
 .result{white-space:pre-wrap;background:#f5f7fb;padding:13px;border-radius:8px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 canvas{width:100%;height:260px;border:1px solid var(--line);border-radius:8px;background:white}
-.small{font-size:12px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.small{font-size:12px}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:760px){.layout{display:block}aside{width:100%;padding:8px}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;width:auto}main{padding:14px}header{padding:16px}}
 @media print{header,aside,.no-print,footer{display:none!important}.layout{display:block}main{padding:0;max-width:none}.page{display:none!important}#report.page.active{display:block!important}body{background:white}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
-<div><h1>PharmaForm AI</h1><p>Pharmaceutical Formulation Research & Development Platform</p></div>
-<div><span class="tag">PHASE 6</span> <span class="small">Statistical Modelling & Optimization</span></div>
+<div><h1>PharmaForm AI</h1><p>Integrated Pharmaceutical Formulation Research & Development Platform</p></div>
+<div><span class="tag">PHASE 7</span> <span class="small">Quality by Design & Risk Assessment</span></div>
 </header>
 <div class="layout">
-<aside class="no-print"><nav id="nav">
+<aside class="no-print"><nav>
 <button class="active" data-page="dashboard">Dashboard</button>
 <button data-page="projects">Drug Research</button>
 <button data-page="literature">Literature Review</button>
@@ -56,7 +48,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <button data-page="batches">Batch Management</button>
 <button data-page="stability">Stability Studies</button>
 <button data-page="evaluation">Evaluation</button>
-<button data-page="statistics">Advanced Statistics</button>
+<button data-page="statistics">Statistical Analysis</button>
+<button data-page="qbd">QbD Workspace</button>
 <button data-page="report">Research Reports</button>
 <button data-page="data">Data Management</button>
 </nav></aside>
@@ -65,15 +58,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section class="page active" id="dashboard">
 <h2>Research Dashboard</h2>
 <div class="grid">
-<div class="card"><div class="muted">Projects</div><div class="stat" id="countProjects">0</div></div>
-<div class="card"><div class="muted">Literature</div><div class="stat" id="countLiterature">0</div></div>
-<div class="card"><div class="muted">Formulations</div><div class="stat" id="countFormulations">0</div></div>
-<div class="card"><div class="muted">DoE Runs</div><div class="stat" id="countRuns">0</div></div>
-<div class="card"><div class="muted">Batches</div><div class="stat" id="countBatches">0</div></div>
-<div class="card"><div class="muted">Stability Entries</div><div class="stat" id="countStability">0</div></div>
+<div class="card"><div class="muted">Projects</div><div class="stat" id="nProjects">0</div></div>
+<div class="card"><div class="muted">Literature Records</div><div class="stat" id="nLiterature">0</div></div>
+<div class="card"><div class="muted">Formulations</div><div class="stat" id="nFormulations">0</div></div>
+<div class="card"><div class="muted">DoE Runs</div><div class="stat" id="nRuns">0</div></div>
+<div class="card"><div class="muted">Batches</div><div class="stat" id="nBatches">0</div></div>
+<div class="card"><div class="muted">QbD Records</div><div class="stat" id="nQbd">0</div></div>
 </div>
-<div class="card"><h3>Research Workflow</h3><p>Drug Research → Literature → Formulation → DoE → Batch Manufacturing → Stability → Evaluation → Statistical Analysis → Research Report.</p><div class="notice">Statistical outputs are exploratory. Confirm model assumptions, design validity and results using appropriate validated statistical software before publication or regulatory use.</div></div>
-<div class="card"><h3>Quick Access</h3><button class="action" onclick="showPage('projects')">Create Project</button><button class="action secondary" onclick="showPage('doe')">Design Experiments</button><button class="action secondary" onclick="showPage('statistics')">Statistical Analysis</button></div>
+<div class="card"><h3>Integrated Research Workflow</h3>
+<p>Drug Research → Literature Review → Formulation Development → DoE → QbD → Batch Manufacturing → Stability → Evaluation → Statistical Analysis → Research Report.</p>
+<div class="notice">This is a research-support prototype. Formulation suggestions, risk scores, statistical models and design-space outputs require scientific review and experimental verification.</div>
+<button class="action" onclick="showPage('projects')">Create Project</button>
+<button class="action secondary" onclick="showPage('qbd')">Open QbD Workspace</button>
+</div>
 </section>
 
 <section class="page" id="projects">
@@ -94,14 +91,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section class="page" id="literature">
 <h2>Global Literature Research</h2>
 <div class="card">
-<label>Search term</label><input id="litQuery" placeholder="Drug, formulation or research topic">
-<button class="action" onclick="searchPubMed()">Search PubMed</button><button class="action secondary" onclick="searchCrossref()">Search Crossref</button><button class="action secondary" onclick="searchPubChem()">Search PubChem</button>
+<label>Search term</label><input id="litQuery" placeholder="Drug, excipient or formulation topic">
+<button class="action" onclick="searchPubMed()">Search PubMed</button>
+<button class="action secondary" onclick="searchCrossref()">Search Crossref</button>
+<button class="action secondary" onclick="searchPubChem()">Search PubChem</button>
 <div id="litResults" class="result">Search results appear here.</div>
 </div>
 <div class="card">
 <h3>Save Literature Record</h3>
-<div class="row"><div><label>Article Title</label><input id="litTitle"></div><div><label>Authors</label><input id="litAuthors"></div><div><label>Year</label><input id="litYear"></div></div>
-<label>DOI / PMID / URL</label><input id="litDoi"><label>Key Findings</label><textarea id="litNotes"></textarea>
+<div class="row">
+<div><label>Article Title</label><input id="litTitle"></div>
+<div><label>Authors</label><input id="litAuthors"></div>
+<div><label>Year</label><input id="litYear"></div>
+</div>
+<label>DOI / PMID / URL</label><input id="litDoi">
+<label>Key Findings</label><textarea id="litNotes"></textarea>
 <button class="action" onclick="addLiterature()">Save Literature</button>
 <div class="tablewrap"><table><thead><tr><th>Title</th><th>Authors</th><th>Year</th><th>Reference</th><th>Action</th></tr></thead><tbody id="literatureTable"></tbody></table></div>
 </div>
@@ -110,14 +114,23 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section class="page" id="formulations">
 <h2>Formulation Development</h2>
 <div class="card">
-<div class="row"><div><label>Project</label><select id="fProject"></select></div><div><label>Formulation Code</label><input id="fCode"></div><div><label>Dosage Form</label><input id="fDosage"></div></div>
-<label>Composition</label><textarea id="fComposition"></textarea><label>Preparation Method</label><textarea id="fMethod"></textarea>
+<div class="row">
+<div><label>Project</label><select id="fProject"></select></div>
+<div><label>Formulation Code</label><input id="fCode"></div>
+<div><label>Dosage Form</label><input id="fDosage"></div>
+</div>
+<label>Composition</label><textarea id="fComposition"></textarea>
+<label>Preparation Method</label><textarea id="fMethod"></textarea>
 <button class="action" onclick="addFormulation()">Save Formulation</button>
 <div class="tablewrap"><table><thead><tr><th>Code</th><th>Project</th><th>Dosage Form</th><th>Composition</th><th>Action</th></tr></thead><tbody id="formulationTable"></tbody></table></div>
 </div>
 <div class="card"><h3>Formulation Research Checklist</h3>
-<label>Drug</label><input id="aiDrug"><label>Delivery System</label><input id="aiSystem"><label>Research Challenge</label><textarea id="aiChallenge"></textarea>
-<button class="action" onclick="formulationIdeas()">Generate Checklist</button><div id="aiOutput" class="result"></div></div>
+<label>Drug</label><input id="ideaDrug">
+<label>Delivery System</label><input id="ideaSystem">
+<label>Research Challenge</label><textarea id="ideaChallenge"></textarea>
+<button class="action" onclick="formulationIdeas()">Generate Checklist</button>
+<div id="ideaOutput" class="result"></div>
+</div>
 </section>
 
 <section class="page" id="doe">
@@ -131,80 +144,241 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div>
 <label>Response Name</label><input id="responseName" value="Entrapment Efficiency (%)">
 <label>Optimization Goal</label><select id="goal"><option value="max">Maximize</option><option value="min">Minimize</option></select>
-<button class="action" onclick="generateDOE()">Generate Design</button><button class="action secondary" onclick="exportRuns()">Export CSV</button>
+<button class="action" onclick="generateDOE()">Generate Design</button>
+<button class="action secondary" onclick="exportRuns()">Export CSV</button>
 <div class="tablewrap"><table><thead id="doeHead"></thead><tbody id="doeTable"></tbody></table></div>
 </div>
-<div class="card"><h3>Enter Experimental Results</h3><label>Run Number</label><select id="runSelect"></select><label>Observed Response</label><input id="runValue" type="number" step="any"><button class="action" onclick="saveRunResult()">Save Result</button><button class="action secondary" onclick="analyzeDOE()">Summary</button><div id="doeAnalysis" class="result"></div></div>
+<div class="card"><h3>Enter Experimental Results</h3>
+<label>Run Number</label><select id="runSelect"></select>
+<label>Observed Response</label><input id="runValue" type="number" step="any">
+<button class="action" onclick="saveRunResult()">Save Result</button>
+<button class="action secondary" onclick="analyzeDOE()">Descriptive Summary</button>
+<div id="doeAnalysis" class="result"></div>
+</div>
 </section>
 
 <section class="page" id="batches">
 <h2>Batch Manufacturing</h2>
-<div class="card"><div class="row"><div><label>Project</label><select id="bProject"></select></div><div><label>Formulation</label><select id="bFormulation"></select></div><div><label>Batch Number</label><input id="bNumber"></div><div><label>Manufacturing Date</label><input id="bDate" type="date"></div><div><label>Batch Size</label><input id="bSize"></div><div><label>Operator</label><input id="bOperator"></div></div>
-<label>Manufacturing Process</label><textarea id="bProcess"></textarea><label>Remarks</label><textarea id="bRemarks"></textarea><button class="action" onclick="addBatch()">Save Batch</button>
-<div class="tablewrap"><table><thead><tr><th>Batch</th><th>Project</th><th>Formulation</th><th>Date</th><th>Size</th><th>Action</th></tr></thead><tbody id="batchTable"></tbody></table></div></div>
+<div class="card">
+<div class="row">
+<div><label>Project</label><select id="bProject"></select></div>
+<div><label>Formulation</label><select id="bFormulation"></select></div>
+<div><label>Batch Number</label><input id="bNumber"></div>
+<div><label>Manufacturing Date</label><input id="bDate" type="date"></div>
+<div><label>Batch Size</label><input id="bSize"></div>
+<div><label>Operator</label><input id="bOperator"></div>
+</div>
+<label>Manufacturing Process</label><textarea id="bProcess"></textarea>
+<label>Remarks</label><textarea id="bRemarks"></textarea>
+<button class="action" onclick="addBatch()">Save Batch</button>
+<div class="tablewrap"><table><thead><tr><th>Batch</th><th>Project</th><th>Formulation</th><th>Date</th><th>Size</th><th>Action</th></tr></thead><tbody id="batchTable"></tbody></table></div>
+</div>
 </section>
 
 <section class="page" id="stability">
 <h2>Stability Studies</h2>
-<div class="notice">Use an approved stability protocol and applicable guidelines. This module records and plots actual data; it does not certify compliance or predict shelf life.</div>
+<div class="notice">Record actual experimental observations under an approved stability protocol. This module does not predict shelf life or certify regulatory compliance.</div>
 <div class="card">
-<h3>Create Study</h3><div class="row"><div><label>Project</label><select id="sProject"></select></div><div><label>Batch</label><select id="sBatch"></select></div><div><label>Study Code</label><input id="sCode"></div><div><label>Condition</label><select id="sCondition"><option>Long-term</option><option>Intermediate</option><option>Accelerated</option><option>Photostability</option><option>In-use</option><option>Custom</option></select></div><div><label>Temperature °C</label><input id="sTemp" type="number"></div><div><label>RH %</label><input id="sRH" type="number"></div></div>
-<label>Protocol Notes</label><textarea id="sProtocol"></textarea><button class="action" onclick="addStudy()">Create Study</button>
+<h3>Create Stability Study</h3>
+<div class="row">
+<div><label>Project</label><select id="sProject"></select></div>
+<div><label>Batch</label><select id="sBatch"></select></div>
+<div><label>Study Code</label><input id="sCode"></div>
+<div><label>Condition</label><select id="sCondition"><option>Long-term</option><option>Intermediate</option><option>Accelerated</option><option>Photostability</option><option>In-use</option><option>Custom</option></select></div>
+<div><label>Temperature °C</label><input id="sTemp" type="number"></div>
+<div><label>RH %</label><input id="sRH" type="number"></div>
+</div>
+<label>Protocol Notes</label><textarea id="sProtocol"></textarea>
+<button class="action" onclick="addStudy()">Create Study</button>
 <div class="tablewrap"><table><thead><tr><th>Study</th><th>Batch</th><th>Condition</th><th>Temperature</th><th>RH</th><th>Action</th></tr></thead><tbody id="studyTable"></tbody></table></div>
 </div>
-<div class="card"><h3>Record Observation</h3><div class="row"><div><label>Study</label><select id="obsStudy"></select></div><div><label>Time Point (months)</label><select id="obsTime"><option>0</option><option>0.5</option><option>1</option><option>2</option><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option><option>36</option></select></div><div><label>Parameter</label><select id="obsParameter"><option>Assay (%)</option><option>Degradation (%)</option><option>Particle Size (nm)</option><option>PDI</option><option>Zeta Potential (mV)</option><option>Drug Release (%)</option><option>Moisture Content (%)</option><option>Appearance</option><option>pH</option><option>Viscosity</option><option>Other</option></select></div><div><label>Value</label><input id="obsValue"></div><div><label>Unit</label><input id="obsUnit"></div><div><label>Date</label><input id="obsDate" type="date"></div></div>
-<label>Remarks</label><textarea id="obsRemarks"></textarea><button class="action" onclick="addObservation()">Save Observation</button></div>
-<div class="card"><h3>Stability Data</h3><div class="tablewrap"><table><thead><tr><th>Study</th><th>Time</th><th>Parameter</th><th>Value</th><th>Date</th><th>Action</th></tr></thead><tbody id="observationTable"></tbody></table></div></div>
-<div class="card"><h3>Trend Chart</h3><div class="row"><div><label>Study</label><select id="chartStudy"></select></div><div><label>Parameter</label><select id="chartParameter"><option>Assay (%)</option><option>Degradation (%)</option><option>Particle Size (nm)</option><option>PDI</option><option>Zeta Potential (mV)</option><option>Drug Release (%)</option><option>Moisture Content (%)</option><option>pH</option><option>Viscosity</option></select></div></div><button class="action" onclick="drawStabilityChart()">Draw Trend</button><canvas id="stabilityCanvas" width="900" height="280"></canvas><p id="chartNote" class="muted"></p></div>
+<div class="card">
+<h3>Record Observation</h3>
+<div class="row">
+<div><label>Study</label><select id="obsStudy"></select></div>
+<div><label>Time Point (months)</label><select id="obsTime"><option>0</option><option>0.5</option><option>1</option><option>2</option><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option><option>36</option></select></div>
+<div><label>Parameter</label><select id="obsParameter"><option>Assay (%)</option><option>Degradation (%)</option><option>Particle Size (nm)</option><option>PDI</option><option>Zeta Potential (mV)</option><option>Drug Release (%)</option><option>Moisture Content (%)</option><option>Appearance</option><option>pH</option><option>Viscosity</option><option>Other</option></select></div>
+<div><label>Value</label><input id="obsValue"></div>
+<div><label>Unit</label><input id="obsUnit"></div>
+<div><label>Date</label><input id="obsDate" type="date"></div>
+</div>
+<label>Remarks</label><textarea id="obsRemarks"></textarea>
+<button class="action" onclick="addObservation()">Save Observation</button>
+</div>
+<div class="card"><h3>Stability Records</h3><div class="tablewrap"><table><thead><tr><th>Study</th><th>Time</th><th>Parameter</th><th>Value</th><th>Date</th><th>Action</th></tr></thead><tbody id="observationTable"></tbody></table></div></div>
+<div class="card"><h3>Stability Trend Chart</h3>
+<div class="row"><div><label>Study</label><select id="chartStudy"></select></div><div><label>Parameter</label><select id="chartParameter"><option>Assay (%)</option><option>Degradation (%)</option><option>Particle Size (nm)</option><option>PDI</option><option>Zeta Potential (mV)</option><option>Drug Release (%)</option><option>Moisture Content (%)</option><option>pH</option><option>Viscosity</option></select></div></div>
+<button class="action" onclick="drawStabilityChart()">Draw Trend</button><canvas id="stabilityCanvas" width="900" height="280"></canvas>
+</div>
 </section>
 
 <section class="page" id="evaluation">
 <h2>Evaluation & Characterization</h2>
-<div class="card"><div class="row"><div><label>Project</label><select id="eProject"></select></div><div><label>Batch</label><select id="eBatch"></select></div><div><label>Test Parameter</label><input id="eTest"></div><div><label>Result</label><input id="eResult"></div></div><label>Method / Instrument</label><input id="eMethod"><label>Remarks</label><textarea id="eRemarks"></textarea><button class="action" onclick="addEvaluation()">Save Evaluation</button>
-<div class="tablewrap"><table><thead><tr><th>Project</th><th>Batch</th><th>Test</th><th>Result</th><th>Method</th><th>Action</th></tr></thead><tbody id="evaluationTable"></tbody></table></div></div>
+<div class="card">
+<div class="row">
+<div><label>Project</label><select id="eProject"></select></div>
+<div><label>Batch</label><select id="eBatch"></select></div>
+<div><label>Test Parameter</label><input id="eTest"></div>
+<div><label>Result</label><input id="eResult"></div>
+</div>
+<label>Method / Instrument</label><input id="eMethod">
+<label>Remarks</label><textarea id="eRemarks"></textarea>
+<button class="action" onclick="addEvaluation()">Save Evaluation</button>
+<div class="tablewrap"><table><thead><tr><th>Project</th><th>Batch</th><th>Test</th><th>Result</th><th>Method</th><th>Action</th></tr></thead><tbody id="evaluationTable"></tbody></table></div>
+</div>
 </section>
 
 <section class="page" id="statistics">
-<h2>Advanced Statistical Analysis</h2>
-<div class="notice">This built-in calculation module fits ordinary least-squares polynomial models using the available experimental runs. It provides exploratory model statistics, not a validated substitute for Design-Expert, JMP, R or other statistical packages. Adequate independent runs, residual diagnostics and model assumptions are essential.</div>
+<h2>Statistical Analysis</h2>
+<div class="notice">Exploratory ordinary least-squares modelling only. Validate model assumptions and confirm calculations using appropriate statistical software before publication.</div>
 <div class="card">
-<h3>1. Select Response and Model</h3>
 <div class="row">
-<div><label>Response Variable</label><input id="statResponse" value="Response"></div>
-<div><label>Regression Model</label><select id="modelType"><option value="linear">Linear</option><option value="interaction">Linear + Two-factor interactions</option><option value="quadratic">Quadratic (linear + interactions + squares)</option></select></div>
-<div><label>Data Source</label><select id="statSource"><option value="doe">Current DoE runs</option></select></div>
+<div><label>Regression Model</label><select id="modelType"><option value="linear">Linear</option><option value="interaction">Linear + Interactions</option><option value="quadratic">Quadratic</option></select></div>
+<div><label>Response Name</label><input id="statResponse" value="Response"></div>
 </div>
-<button class="action" onclick="runStatistics()">Fit Regression Model & ANOVA</button>
-<div id="statStatus" class="result">Generate a DoE design and enter experimental responses before analysis.</div>
+<button class="action" onclick="runStatistics()">Fit Model & ANOVA Summary</button>
+<div id="statStatus" class="result">Generate a DoE and enter responses first.</div>
 </div>
-<div class="card">
-<h3>2. Regression Coefficients</h3>
-<div class="tablewrap"><table><thead><tr><th>Term</th><th>Coefficient</th></tr></thead><tbody id="coefTable"></tbody></table></div>
-</div>
-<div class="card">
-<h3>3. Model Fit Statistics</h3>
-<div class="grid">
+<div class="card"><h3>Regression Coefficients</h3><div class="tablewrap"><table><thead><tr><th>Term</th><th>Coefficient</th></tr></thead><tbody id="coefTable"></tbody></table></div></div>
+<div class="card"><h3>Model Fit Statistics</h3><div class="grid">
 <div class="card"><div class="muted">R-squared</div><div class="stat" id="r2">—</div></div>
 <div class="card"><div class="muted">Adjusted R-squared</div><div class="stat" id="adjr2">—</div></div>
 <div class="card"><div class="muted">RMSE</div><div class="stat" id="rmse">—</div></div>
-<div class="card"><div class="muted">Residual SD</div><div class="stat" id="residSD">—</div></div>
-</div>
-</div>
+</div></div>
+<div class="card"><h3>ANOVA Summary</h3><div class="tablewrap"><table><thead><tr><th>Source</th><th>DF</th><th>SS</th><th>MS</th><th>F Ratio</th></tr></thead><tbody id="anovaTable"></tbody></table></div><p class="muted">P-values and lack-of-fit testing are not implemented in this prototype.</p></div>
+<div class="card"><h3>Predicted vs Observed</h3><canvas id="fitCanvas" width="900" height="280"></canvas></div>
+<div class="card"><h3>Numerical Optimization</h3><label>Goal</label><select id="optGoal"><option value="max">Maximize</option><option value="min">Minimize</option></select><button class="action" onclick="optimizeModel()">Find Predicted Candidate</button><div id="optOutput" class="result"></div></div>
+</section>
+
+<section class="page" id="qbd">
+<h2>Quality by Design (QbD) Workspace</h2>
+<div class="notice"><b>Important:</b> QbD risk scores are preliminary prioritization aids. Establish scientific justification, evaluate actual process knowledge and document expert review. A calculated design space is not automatically a validated regulatory design space.</div>
+
 <div class="card">
-<h3>4. ANOVA Summary</h3>
-<div class="tablewrap"><table><thead><tr><th>Source</th><th>DF</th><th>Sum of Squares</th><th>Mean Square</th><th>F Ratio</th></tr></thead><tbody id="anovaTable"></tbody></table></div>
-<p class="muted">F ratios are descriptive. This prototype does not calculate p-values or a lack-of-fit test.</p>
+<h3>1. Quality Target Product Profile (QTPP)</h3>
+<div class="row">
+<div><label>Project</label><select id="qProject"></select></div>
+<div><label>Product Name</label><input id="qProduct"></div>
+<div><label>Dosage Form</label><input id="qDosage"></div>
+<div><label>Route of Administration</label><input id="qRoute" placeholder="Oral, parenteral, topical..."></div>
+<div><label>Target Strength</label><input id="qStrength"></div>
+<div><label>Release Profile</label><input id="qRelease" placeholder="Immediate / sustained / controlled"></div>
+<div><label>Target Shelf Life</label><input id="qShelf"></div>
+<div><label>Packaging</label><input id="qPackaging"></div>
 </div>
-<div class="card">
-<h3>5. Predicted vs Observed</h3>
-<canvas id="fitCanvas" width="900" height="280"></canvas>
-<div class="tablewrap"><table><thead><tr><th>Run</th><th>Observed</th><th>Predicted</th><th>Residual</th></tr></thead><tbody id="predictionTable"></tbody></table></div>
+<label>Additional Quality Requirements</label><textarea id="qRequirements"></textarea>
+<button class="action" onclick="saveQTPP()">Save QTPP</button>
+<div class="tablewrap"><table><thead><tr><th>Project</th><th>Product</th><th>Dosage Form</th><th>Route</th><th>Strength</th><th>Action</th></tr></thead><tbody id="qtppTable"></tbody></table></div>
 </div>
+
 <div class="card">
-<h3>6. Numerical Optimization</h3>
-<p class="muted">Searches the factor ranges for the model-predicted response. This is a mathematical candidate, not an experimentally confirmed optimum.</p>
-<div class="row"><div><label>Goal</label><select id="optGoal"><option value="max">Maximize response</option><option value="min">Minimize response</option></select></div><div><label>Search Grid Resolution</label><select id="optResolution"><option value="10">10 levels per factor</option><option value="20" selected>20 levels per factor</option><option value="30">30 levels per factor</option></select></div></div>
-<button class="action" onclick="optimizeModel()">Find Predicted Optimum</button><div id="optOutput" class="result"></div>
+<h3>2. Critical Quality Attributes (CQAs)</h3>
+<p class="muted">Define measurable product characteristics that may affect quality, safety or efficacy.</p>
+<div class="row">
+<div><label>Project</label><select id="cProject"></select></div>
+<div><label>CQA Name</label><input id="cName" placeholder="e.g. Particle size"></div>
+<div><label>Target / Acceptance Criteria</label><input id="cTarget" placeholder="e.g. Target range supported by data"></div>
+<div><label>Unit</label><input id="cUnit"></div>
+<div><label>Severity (1–5)</label><select id="cSeverity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+</div>
+<label>Scientific Justification</label><textarea id="cJustification"></textarea>
+<button class="action" onclick="addCQA()">Add CQA</button>
+<div class="tablewrap"><table><thead><tr><th>CQA</th><th>Target</th><th>Unit</th><th>Severity</th><th>Project</th><th>Action</th></tr></thead><tbody id="cqaTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>3. Critical Material Attributes (CMAs)</h3>
+<div class="row">
+<div><label>Project</label><select id="mProject"></select></div>
+<div><label>Material / Excipient</label><input id="mName" placeholder="e.g. Polymer"></div>
+<div><label>Attribute</label><input id="mAttribute" placeholder="e.g. Molecular weight"></div>
+<div><label>Target / Range</label><input id="mRange"></div>
+<div><label>Potential Impact (1–5)</label><select id="mImpact"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+</div>
+<label>Rationale / Evidence</label><textarea id="mRationale"></textarea>
+<button class="action" onclick="addCMA()">Add CMA</button>
+<div class="tablewrap"><table><thead><tr><th>Material</th><th>Attribute</th><th>Range</th><th>Impact</th><th>Project</th><th>Action</th></tr></thead><tbody id="cmaTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>4. Critical Process Parameters (CPPs)</h3>
+<div class="row">
+<div><label>Project</label><select id="vProject"></select></div>
+<div><label>Process Step</label><input id="vStep" placeholder="e.g. Homogenization"></div>
+<div><label>Parameter</label><input id="vName" placeholder="e.g. Homogenization speed"></div>
+<div><label>Operating Range</label><input id="vRange"></div>
+<div><label>Potential Impact (1–5)</label><select id="vImpact"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+</div>
+<label>Rationale / Evidence</label><textarea id="vRationale"></textarea>
+<button class="action" onclick="addCPP()">Add CPP</button>
+<div class="tablewrap"><table><thead><tr><th>Process Step</th><th>Parameter</th><th>Range</th><th>Impact</th><th>Project</th><th>Action</th></tr></thead><tbody id="cppTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>5. Preliminary Risk Assessment (FMEA)</h3>
+<p class="muted">Risk Priority Number (RPN) = Severity × Occurrence × Detectability. Each score is entered by the researcher; the app does not infer risk from literature.</p>
+<div class="row">
+<div><label>Project</label><select id="rProject"></select></div>
+<div><label>Risk / Failure Mode</label><input id="rRisk"></div>
+<div><label>Potential Effect</label><input id="rEffect"></div>
+<div><label>Potential Cause</label><input id="rCause"></div>
+<div><label>Severity (1–10)</label><input id="rS" type="number" min="1" max="10" value="5"></div>
+<div><label>Occurrence (1–10)</label><input id="rO" type="number" min="1" max="10" value="5"></div>
+<div><label>Detectability (1–10)</label><input id="rD" type="number" min="1" max="10" value="5"></div>
+</div>
+<label>Proposed Mitigation / Control</label><textarea id="rControl"></textarea>
+<button class="action" onclick="addRisk()">Calculate & Save Risk</button>
+<div class="tablewrap"><table><thead><tr><th>Failure Mode</th><th>Effect</th><th>Cause</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Priority</th><th>Control</th><th>Action</th></tr></thead><tbody id="riskTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>6. CQA–CMA–CPP Risk Linkage Matrix</h3>
+<p class="muted">Select a CQA and a material or process parameter. Enter a scientifically justified relationship score: 1 = low, 3 = medium, 9 = high. These values are qualitative prioritization scores, not measured causal effects.</p>
+<div class="row">
+<div><label>Project</label><select id="linkProject"></select></div>
+<div><label>CQA</label><select id="linkCQA"></select></div>
+<div><label>Parameter Type</label><select id="linkType"><option value="cma">CMA</option><option value="cpp">CPP</option></select></div>
+<div><label>Parameter</label><select id="linkParameter"></select></div>
+<div><label>Relationship Score</label><select id="linkScore"><option value="1">1 - Low</option><option value="3">3 - Medium</option><option value="9">9 - High</option></select></div>
+</div>
+<label>Scientific Rationale</label><textarea id="linkRationale"></textarea>
+<button class="action" onclick="addLink()">Add Relationship</button>
+<div class="tablewrap"><table><thead><tr><th>CQA</th><th>Type</th><th>Parameter</th><th>Score</th><th>Rationale</th><th>Action</th></tr></thead><tbody id="linkTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>7. Control Strategy</h3>
+<div class="row">
+<div><label>Project</label><select id="controlProject"></select></div>
+<div><label>Material / Process / CQA</label><input id="controlItem"></div>
+<div><label>Control Type</label><select id="controlType"><option>Raw material specification</option><option>In-process control</option><option>Process parameter control</option><option>Finished product testing</option><option>Stability monitoring</option><option>Equipment / calibration</option><option>Other</option></select></div>
+</div>
+<label>Control Method / Acceptance Criteria</label><textarea id="controlMethod"></textarea>
+<label>Monitoring Frequency / Responsibility</label><input id="controlFrequency">
+<button class="action" onclick="addControl()">Save Control Strategy</button>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Type</th><th>Method</th><th>Monitoring</th><th>Action</th></tr></thead><tbody id="controlTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>8. Design Space Documentation</h3>
+<p class="muted">Document experimentally supported ranges and the evidence used to justify them. This section does not calculate or validate a regulatory design space automatically.</p>
+<div class="row">
+<div><label>Project</label><select id="dsProject"></select></div>
+<div><label>Factor / Parameter</label><input id="dsFactor"></div>
+<div><label>Lower Bound</label><input id="dsLow" type="number" step="any"></div>
+<div><label>Upper Bound</label><input id="dsHigh" type="number" step="any"></div>
+<div><label>Unit</label><input id="dsUnit"></div>
+</div>
+<label>Supporting Experimental Evidence / Reference</label><textarea id="dsEvidence"></textarea>
+<button class="action" onclick="addDesignSpace()">Save Design Space Record</button>
+<div class="tablewrap"><table><thead><tr><th>Parameter</th><th>Lower</th><th>Upper</th><th>Unit</th><th>Evidence</th><th>Action</th></tr></thead><tbody id="designSpaceTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>9. QbD Project Summary</h3>
+<label>Project</label><select id="qSummaryProject"></select>
+<button class="action" onclick="qbdSummary()">Generate QbD Summary</button>
+<div id="qbdSummaryOutput" class="result"></div>
 </div>
 </section>
 
@@ -216,49 +390,147 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <label>Prepared By</label><input id="reportAuthor">
 <label>Institution</label><input id="reportInstitution">
 <label>Discussion / Conclusion</label><textarea id="reportConclusion"></textarea>
-<button class="action" onclick="generateReport()">Generate Report</button><button class="action success" onclick="window.print()">Print / Save as PDF</button><button class="action secondary" onclick="downloadReport()">Download HTML</button>
+<button class="action" onclick="generateReport()">Generate Report</button>
+<button class="action success" onclick="window.print()">Print / Save as PDF</button>
+<button class="action secondary" onclick="downloadReport()">Download HTML</button>
 </div>
 <div id="reportOutput" class="card"><h3>Research Report Preview</h3><p class="muted">Select a project and generate the report.</p></div>
 </section>
 
 <section class="page" id="data">
 <h2>Data Management</h2>
-<div class="card"><h3>Backup and Restore</h3><button class="action" onclick="exportJSON()">Export Complete Database</button><label>Restore JSON Backup</label><input type="file" id="importFile" accept=".json,application/json"><button class="action secondary" onclick="importJSON()">Import Backup</button><button class="action danger" onclick="clearData()">Delete All Local Data</button><div class="notice">Data is stored locally in this browser. Export regular backups.</div></div>
+<div class="card">
+<h3>Backup and Restore</h3>
+<button class="action" onclick="exportJSON()">Export Complete Database</button>
+<label>Restore JSON Backup</label><input type="file" id="importFile" accept=".json,application/json">
+<button class="action secondary" onclick="importJSON()">Import Backup</button>
+<button class="action danger" onclick="clearData()">Delete All Local Data</button>
+<div class="notice">Data is stored in this browser's local storage. Export backups regularly. Clearing browser data may remove your records.</div>
+</div>
 </section>
+
 </main>
 </div>
-<footer>PharmaForm AI | Phase 6 | Research-support prototype</footer>
+<footer>PharmaForm AI | Phase 7 | QbD Research Support Prototype</footer>
 
 <script>
 const KEY="pharmaform_ai_phase4";
-const EMPTY={projects:[],literature:[],formulations:[],runs:[],batches:[],studies:[],observations:[],evaluations:[]};
+const EMPTY={projects:[],literature:[],formulations:[],runs:[],batches:[],studies:[],observations:[],evaluations:[],qtpp:[],cqa:[],cma:[],cpp:[],risks:[],links:[],controls:[],designSpace:[]};
 let db={};try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 db={...EMPTY,...db};Object.keys(EMPTY).forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
-let doeFactors=[],doeRows=[],statModel=null;
+let doeFactors=[],statModel=null;
+
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function uid(){return "ID-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
 function val(id){return document.getElementById(id).value.trim()}
 function set(id,v){document.getElementById(id).value=v??""}
+function uid(){return "ID-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function projectName(id){return db.projects.find(x=>x.id===id)?.title||"Not specified"}
 function batchName(id){return db.batches.find(x=>x.id===id)?.number||"Not specified"}
 function formulationName(id){return db.formulations.find(x=>x.id===id)?.code||"Not specified"}
 function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));if(id==="stability")drawStabilityChart();if(id==="statistics")drawFitChart()}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function options(id,items,placeholder,labelFn){let el=document.getElementById(id),old=el.value;el.innerHTML='<option value="">'+esc(placeholder||"Select")+'</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(labelFn(x))+'</option>').join("");if(items.some(x=>x.id===old))el.value=old}
-function addProject(){let title=val("pTitle");if(!title)return alert("Enter project title");db.projects.push({id:uid(),title,drug:val("pDrug"),form:val("pForm"),objective:val("pObjective")});["pTitle","pDrug","pForm","pObjective"].forEach(x=>set(x,""));save()}
-function addLiterature(){let title=val("litTitle");if(!title)return alert("Enter article title");db.literature.push({id:uid(),title,authors:val("litAuthors"),year:val("litYear"),doi:val("litDoi"),notes:val("litNotes")});["litTitle","litAuthors","litYear","litDoi","litNotes"].forEach(x=>set(x,""));save()}
-function addFormulation(){let code=val("fCode");if(!code)return alert("Enter formulation code");db.formulations.push({id:uid(),project:val("fProject"),code,dosage:val("fDosage"),composition:val("fComposition"),method:val("fMethod")});["fCode","fDosage","fComposition","fMethod"].forEach(x=>set(x,""));save()}
-function formulationIdeas(){let d=val("aiDrug"),s=val("aiSystem"),c=val("aiChallenge");if(!d||!s)return alert("Enter drug and delivery system");document.getElementById("aiOutput").textContent="RESEARCH CHECKLIST\nDrug: "+d+"\nDelivery system: "+s+"\nChallenge: "+c+"\n\n1. Review physicochemical properties.\n2. Assess excipient compatibility.\n3. Identify critical material attributes and process parameters.\n4. Select a justified preparation method.\n5. Design suitable characterization methods.\n6. Plan an experimental design.\n7. Perform laboratory evaluation and stability studies.\n\nThis is a planning checklist, not a validated formulation."}
-function addBatch(){let n=val("bNumber");if(!n)return alert("Enter batch number");db.batches.push({id:uid(),project:val("bProject"),formulation:val("bFormulation"),number:n,date:val("bDate"),size:val("bSize"),operator:val("bOperator"),process:val("bProcess"),remarks:val("bRemarks")});["bNumber","bDate","bSize","bOperator","bProcess","bRemarks"].forEach(x=>set(x,""));save()}
-function addStudy(){let code=val("sCode");if(!code)return alert("Enter study code");db.studies.push({id:uid(),project:val("sProject"),batch:val("sBatch"),code,condition:val("sCondition"),temp:val("sTemp"),rh:val("sRH"),protocol:val("sProtocol")});["sCode","sTemp","sRH","sProtocol"].forEach(x=>set(x,""));save()}
-function addObservation(){let study=val("obsStudy"),v=val("obsValue");if(!study||v==="")return alert("Select a study and enter a value");db.observations.push({id:uid(),study,time:Number(val("obsTime")),parameter:val("obsParameter"),value:v,unit:val("obsUnit"),date:val("obsDate"),remarks:val("obsRemarks")});["obsValue","obsUnit","obsDate","obsRemarks"].forEach(x=>set(x,""));save()}
-function addEvaluation(){let test=val("eTest");if(!test)return alert("Enter test parameter");db.evaluations.push({id:uid(),project:val("eProject"),batch:val("eBatch"),test,result:val("eResult"),method:val("eMethod"),remarks:val("eRemarks")});["eTest","eResult","eMethod","eRemarks"].forEach(x=>set(x,""));save()}
+function addProject(){if(!val("pTitle"))return alert("Enter project title");db.projects.push({id:uid(),title:val("pTitle"),drug:val("pDrug"),form:val("pForm"),objective:val("pObjective")});["pTitle","pDrug","pForm","pObjective"].forEach(x=>set(x,""));save()}
+function addLiterature(){if(!val("litTitle"))return alert("Enter article title");db.literature.push({id:uid(),title:val("litTitle"),authors:val("litAuthors"),year:val("litYear"),doi:val("litDoi"),notes:val("litNotes")});["litTitle","litAuthors","litYear","litDoi","litNotes"].forEach(x=>set(x,""));save()}
+function addFormulation(){if(!val("fCode"))return alert("Enter formulation code");db.formulations.push({id:uid(),project:val("fProject"),code:val("fCode"),dosage:val("fDosage"),composition:val("fComposition"),method:val("fMethod")});["fCode","fDosage","fComposition","fMethod"].forEach(x=>set(x,""));save()}
+function formulationIdeas(){let d=val("ideaDrug"),s=val("ideaSystem");if(!d||!s)return alert("Enter drug and delivery system");document.getElementById("ideaOutput").textContent="FORMULATION RESEARCH CHECKLIST\nDrug: "+d+"\nSystem: "+s+"\nChallenge: "+val("ideaChallenge")+"\n\n1. Review physicochemical properties.\n2. Assess excipient compatibility.\n3. Identify CQAs, CMAs and CPPs.\n4. Select a justified preparation method.\n5. Plan DoE and characterization.\n6. Evaluate stability and reproducibility.\n7. Verify results experimentally.\n\nThis is a planning checklist, not a validated formulation."}
+function addBatch(){if(!val("bNumber"))return alert("Enter batch number");db.batches.push({id:uid(),project:val("bProject"),formulation:val("bFormulation"),number:val("bNumber"),date:val("bDate"),size:val("bSize"),operator:val("bOperator"),process:val("bProcess"),remarks:val("bRemarks")});["bNumber","bDate","bSize","bOperator","bProcess","bRemarks"].forEach(x=>set(x,""));save()}
+function addStudy(){if(!val("sCode"))return alert("Enter study code");db.studies.push({id:uid(),project:val("sProject"),batch:val("sBatch"),code:val("sCode"),condition:val("sCondition"),temp:val("sTemp"),rh:val("sRH"),protocol:val("sProtocol")});["sCode","sTemp","sRH","sProtocol"].forEach(x=>set(x,""));save()}
+function addObservation(){if(!val("obsStudy")||val("obsValue")==="")return alert("Select a study and enter a value");db.observations.push({id:uid(),study:val("obsStudy"),time:Number(val("obsTime")),parameter:val("obsParameter"),value:val("obsValue"),unit:val("obsUnit"),date:val("obsDate"),remarks:val("obsRemarks")});["obsValue","obsUnit","obsDate","obsRemarks"].forEach(x=>set(x,""));save()}
+function addEvaluation(){if(!val("eTest"))return alert("Enter test parameter");db.evaluations.push({id:uid(),project:val("eProject"),batch:val("eBatch"),test:val("eTest"),result:val("eResult"),method:val("eMethod"),remarks:val("eRemarks")});["eTest","eResult","eMethod","eRemarks"].forEach(x=>set(x,""));save()}
 function removeItem(group,id){if(!confirm("Delete this record?"))return;db[group]=db[group].filter(x=>x.id!==id);save()}
+
+async function searchPubMed(){let q=val("litQuery");if(!q)return alert("Enter search term");let o=document.getElementById("litResults");o.textContent="Searching PubMed...";try{let r=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=8&term="+encodeURIComponent(q)),j=await r.json(),ids=j.esearchresult.idlist;if(!ids.length){o.textContent="No results found.";return}let d=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="+ids.join(",")),z=await d.json();o.textContent=ids.map(id=>"PMID: "+id+"\n"+z.result[id].title+"\n"+(z.result[id].pubdate||"")+"\nhttps://pubmed.ncbi.nlm.nih.gov/"+id+"/").join("\n\n")}catch(e){o.textContent="PubMed search failed."}}
+async function searchCrossref(){let q=val("litQuery");if(!q)return alert("Enter search term");let o=document.getElementById("litResults");o.textContent="Searching Crossref...";try{let r=await fetch("https://api.crossref.org/works?rows=8&query="+encodeURIComponent(q)),j=await r.json();o.textContent=j.message.items.map(x=>(x.title?.[0]||"Untitled")+"\n"+(x.author||[]).map(a=>(a.given||"")+" "+(a.family||"")).join(", ")+"\nDOI: "+(x.DOI||"")).join("\n\n")}catch(e){o.textContent="Crossref search failed."}}
+async function searchPubChem(){let q=val("litQuery");if(!q)return alert("Enter drug name");let o=document.getElementById("litResults");o.textContent="Searching PubChem...";try{let r=await fetch("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"+encodeURIComponent(q)+"/property/MolecularFormula,MolecularWeight,IUPACName/JSON"),j=await r.json(),p=j.PropertyTable.Properties[0];o.textContent="CID: "+p.CID+"\nFormula: "+p.MolecularFormula+"\nMolecular weight: "+p.MolecularWeight+"\nIUPAC: "+p.IUPACName}catch(e){o.textContent="No compound information found."}}
+
+function generateDOE(){
+let type=val("doeType"),names=[val("x1"),val("x2"),val("x3")],mins=[Number(val("x1min")),Number(val("x2min")),Number(val("x3min"))],maxs=[Number(val("x1max")),Number(val("x2max")),Number(val("x3max"))],n=type==="factorial"||type==="three"?2:3;
+if(mins.slice(0,n).some((x,i)=>!Number.isFinite(x)||!Number.isFinite(maxs[i])||maxs[i]<=x))return alert("Check factor ranges");
+doeFactors=names.slice(0,n).map((name,i)=>({name,min:mins[i],max:maxs[i]}));let coded=[];
+if(type==="factorial"){for(let a of [-1,1])for(let b of [-1,1])coded.push([a,b])}
+else if(type==="three"){for(let a of [-1,0,1])for(let b of [-1,0,1])coded.push([a,b])}
+else if(type==="bb"){coded=[[1,1,0],[1,-1,0],[-1,1,0],[-1,-1,0],[1,0,1],[1,0,-1],[-1,0,1],[-1,0,-1],[0,1,1],[0,1,-1],[0,-1,1],[0,-1,-1],[0,0,0],[0,0,0],[0,0,0]]}
+else{for(let a of [-1,1])for(let b of [-1,1])for(let c of [-1,1])coded.push([a,b,c]);for(let i=0;i<3;i++)for(let s of [-1,1]){let r=[0,0,0];r[i]=s*Math.sqrt(2);coded.push(r)}coded.push([0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0])}
+db.runs=coded.map((r,i)=>({id:uid(),run:i+1,coded:r,actual:r.map((v,j)=>mins[j]+(v+1)*(maxs[j]-mins[j])/2),response:""}));statModel=null;save();renderDOE()
+}
+function renderDOE(){let rows=db.runs;document.getElementById("doeHead").innerHTML="<tr><th>Run</th>"+doeFactors.map(f=>"<th>"+esc(f.name)+"</th>").join("")+"<th>Response</th></tr>";document.getElementById("doeTable").innerHTML=rows.map(r=>"<tr><td>"+r.run+"</td>"+r.actual.map(v=>"<td>"+Number(v.toFixed(4))+"</td>").join("")+"<td>"+esc(r.response)+"</td></tr>").join("")}
+function saveRunResult(){let r=db.runs.find(x=>x.id===val("runSelect"));if(!r||val("runValue")==="")return alert("Select a run and enter response");r.response=Number(val("runValue"));statModel=null;save();renderDOE()}
+function analyzeDOE(){let y=db.runs.filter(x=>x.response!=="").map(x=>Number(x.response));if(!y.length)return document.getElementById("doeAnalysis").textContent="No responses entered.";let m=y.reduce((a,b)=>a+b,0)/y.length,sd=Math.sqrt(y.reduce((s,v)=>s+(v-m)**2,0)/Math.max(1,y.length-1));document.getElementById("doeAnalysis").textContent="Runs: "+y.length+"\nMean: "+m.toFixed(4)+"\nStandard deviation: "+sd.toFixed(4)+"\nObserved maximum: "+Math.max(...y)+"\nObserved minimum: "+Math.min(...y)}
+function exportRuns(){if(!db.runs.length)return alert("Generate a design first");let csv=["Run,"+doeFactors.map(x=>x.name).join(",")+",Response",...db.runs.map(x=>[x.run,...x.actual,x.response].join(","))].join("\n");downloadBlob(csv,"pharmaform_doe.csv","text/csv")}
+
+function drawStabilityChart(){let c=document.getElementById("stabilityCanvas"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);let rows=db.observations.filter(x=>x.study===val("chartStudy")&&x.parameter===val("chartParameter")&&x.value!==""&&Number.isFinite(Number(x.value))).sort((a,b)=>a.time-b.time);if(!rows.length){ctx.fillStyle="#718096";ctx.font="17px Arial";ctx.fillText("No numeric observations available.",30,130);return}let ys=rows.map(x=>Number(x.value)),lo=Math.min(...ys),hi=Math.max(...ys);if(lo===hi){lo--;hi++}let L=65,R=850,T=25,B=225;ctx.strokeStyle="#ccd5e2";ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,B);ctx.lineTo(R,B);ctx.stroke();ctx.font="12px Arial";ctx.fillStyle="#53647e";for(let i=0;i<=4;i++){let y=B-i*(B-T)/4;ctx.fillText((lo+i*(hi-lo)/4).toFixed(2),5,y+4)}let mt=Math.max(1,...rows.map(x=>x.time));ctx.strokeStyle="#2457d6";ctx.lineWidth=3;ctx.beginPath();rows.forEach((r,i)=>{let x=L+r.time/mt*(R-L),y=B-(Number(r.value)-lo)/(hi-lo)*(B-T);if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();rows.forEach(r=>{let x=L+r.time/mt*(R-L),y=B-(Number(r.value)-lo)/(hi-lo)*(B-T);ctx.fillStyle="#13865b";ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill()})}
+
+/* Regression and ANOVA summary */
+function transpose(A){return A[0].map((_,i)=>A.map(r=>r[i]))}
+function multiply(A,B){return A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)))}
+function solve(A,b){let n=A.length,M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let max=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[max][i]))max=j;[M[i],M[max]]=[M[max],M[i]];if(Math.abs(M[i][i])<1e-10)throw Error("Singular model matrix. Check the design and available runs.");let p=M[i][i];for(let k=i;k<=n;k++)M[i][k]/=p;for(let j=0;j<n;j++)if(j!==i){let f=M[j][i];for(let k=i;k<=n;k++)M[j][k]-=f*M[i][k]}}return M.map(r=>r[n])}
+function termsFor(n,type){let t=[{name:"Intercept",fn:x=>1}];for(let i=0;i<n;i++)t.push({name:"X"+(i+1),fn:x=>x[i]});if(type!=="linear")for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)t.push({name:"X"+(i+1)+"*X"+(j+1),fn:x=>x[i]*x[j]});if(type==="quadratic")for(let i=0;i<n;i++)t.push({name:"X"+(i+1)+"²",fn:x=>x[i]*x[i]});return t}
+function runStatistics(){
+let rows=db.runs.filter(r=>r.response!==""&&Number.isFinite(Number(r.response))&&r.coded),n=rows[0]?.coded.length;if(!n)return alert("Enter DoE responses first");let type=val("modelType"),terms=termsFor(n,type),X=rows.map(r=>terms.map(t=>t.fn(r.coded))),y=rows.map(r=>Number(r.response));if(rows.length<=terms.length)return alert("Need more experimental runs than model coefficients.");
+try{let Xt=transpose(X),beta=solve(multiply(Xt,X),multiply(Xt,y.map(v=>[v])).map(r=>r[0])),pred=X.map(r=>r.reduce((s,v,i)=>s+v*beta[i],0)),res=y.map((v,i)=>v-pred[i]),mean=y.reduce((a,b)=>a+b,0)/y.length,sse=res.reduce((s,v)=>s+v*v,0),sst=y.reduce((s,v)=>s+(v-mean)**2,0),ssr=sst-sse,dfm=terms.length-1,dfe=y.length-terms.length,mse=sse/dfe,msr=ssr/dfm,r2=1-sse/sst,adj=1-(1-r2)*(y.length-1)/dfe;
+statModel={terms,beta,n,type,rows,pred,res,r2,adj,sse,sst,ssr,dfm,dfe,mse,msr};
+document.getElementById("coefTable").innerHTML=terms.map((t,i)=>"<tr><td>"+esc(t.name)+"</td><td>"+beta[i].toFixed(6)+"</td></tr>").join("");
+document.getElementById("r2").textContent=r2.toFixed(4);document.getElementById("adjr2").textContent=adj.toFixed(4);document.getElementById("rmse").textContent=Math.sqrt(sse/y.length).toFixed(4);
+document.getElementById("anovaTable").innerHTML="<tr><td>Model</td><td>"+dfm+"</td><td>"+ssr.toFixed(5)+"</td><td>"+msr.toFixed(5)+"</td><td>"+(mse===0?"N/A":(msr/mse).toFixed(4))+"</td></tr><tr><td>Residual</td><td>"+dfe+"</td><td>"+sse.toFixed(5)+"</td><td>"+mse.toFixed(5)+"</td><td>—</td></tr><tr><td>Total</td><td>"+(y.length-1)+"</td><td>"+sst.toFixed(5)+"</td><td>—</td><td>—</td></tr>";
+document.getElementById("statStatus").textContent="Model fitted.\nModel: "+type+"\nRuns: "+rows.length+"\nCoefficients: "+terms.length+"\nR²: "+r2.toFixed(5)+"\nAdjusted R²: "+adj.toFixed(5)+"\n\nCheck residual diagnostics, model hierarchy and assumptions in validated statistical software.";drawFitChart()
+}catch(e){alert(e.message)}
+}
+function drawFitChart(){let c=document.getElementById("fitCanvas"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);if(!statModel){ctx.fillStyle="#718096";ctx.font="17px Arial";ctx.fillText("Fit a regression model first.",30,130);return}let y=statModel.rows.map(r=>Number(r.response)),p=statModel.pred,lo=Math.min(...y,...p),hi=Math.max(...y,...p);if(lo===hi){lo--;hi++}let L=60,R=850,T=25,B=225;function px(v){return L+(v-lo)/(hi-lo)*(R-L)}function py(v){return B-(v-lo)/(hi-lo)*(B-T)}ctx.strokeStyle="#cbd5e1";ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,B);ctx.lineTo(R,B);ctx.stroke();ctx.strokeStyle="#8795aa";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(px(lo),py(lo));ctx.lineTo(px(hi),py(hi));ctx.stroke();ctx.setLineDash([]);p.forEach((v,i)=>{ctx.fillStyle="#2457d6";ctx.beginPath();ctx.arc(px(v),py(y[i]),5,0,7);ctx.fill()})}
+function optimizeModel(){if(!statModel)return alert("Fit a model first");let best=null,n=statModel.n,res=20;for(let a=0;a<res;a++)for(let b=0;b<(n>1?res:1);b++)for(let c=0;c<(n>2?res:1);c++){let coded=[a,b,c].slice(0,n).map(v=>-1+2*v/(res-1)),actual=coded.map((v,i)=>doeFactors[i].min+(v+1)*(doeFactors[i].max-doeFactors[i].min)/2),pred=statModel.terms.reduce((s,t,i)=>s+t.fn(coded)*statModel.beta[i],0);if(!best||(val("optGoal")==="max"?pred>best.pred:pred<best.pred))best={coded,actual,pred}}document.getElementById("optOutput").textContent="Predicted candidate:\n"+best.actual.map((v,i)=>doeFactors[i].name+": "+v.toFixed(4)).join("\n")+"\nPredicted response: "+best.pred.toFixed(5)+"\n\nConfirm this candidate experimentally before accepting it."}
+
+/* QbD */
+function saveQTPP(){if(!val("qProject"))return alert("Select project");db.qtpp.push({id:uid(),project:val("qProject"),product:val("qProduct"),dosage:val("qDosage"),route:val("qRoute"),strength:val("qStrength"),release:val("qRelease"),shelf:val("qShelf"),packaging:val("qPackaging"),requirements:val("qRequirements")});save()}
+function addCQA(){if(!val("cProject")||!val("cName"))return alert("Select project and enter CQA");db.cqa.push({id:uid(),project:val("cProject"),name:val("cName"),target:val("cTarget"),unit:val("cUnit"),severity:Number(val("cSeverity")),justification:val("cJustification")});["cName","cTarget","cUnit","cJustification"].forEach(x=>set(x,""));save()}
+function addCMA(){if(!val("mProject")||!val("mName")||!val("mAttribute"))return alert("Complete project, material and attribute");db.cma.push({id:uid(),project:val("mProject"),name:val("mName"),attribute:val("mAttribute"),range:val("mRange"),impact:Number(val("mImpact")),rationale:val("mRationale")});["mName","mAttribute","mRange","mRationale"].forEach(x=>set(x,""));save()}
+function addCPP(){if(!val("vProject")||!val("vStep")||!val("vName"))return alert("Complete project, process step and parameter");db.cpp.push({id:uid(),project:val("vProject"),step:val("vStep"),name:val("vName"),range:val("vRange"),impact:Number(val("vImpact")),rationale:val("vRationale")});["vStep","vName","vRange","vRationale"].forEach(x=>set(x,""));save()}
+function addRisk(){let s=Number(val("rS")),o=Number(val("rO")),d=Number(val("rD"));if(!val("rProject")||!val("rRisk")||![s,o,d].every(x=>Number.isInteger(x)&&x>=1&&x<=10))return alert("Enter a risk and valid scores from 1 to 10");let rpn=s*o*d;db.risks.push({id:uid(),project:val("rProject"),risk:val("rRisk"),effect:val("rEffect"),cause:val("rCause"),s,o,d,rpn,priority:rpn>=200?"High":rpn>=100?"Moderate":"Lower",control:val("rControl")});["rRisk","rEffect","rCause","rControl"].forEach(x=>set(x,""));save()}
+function addLink(){if(!val("linkProject")||!val("linkCQA")||!val("linkParameter"))return alert("Select all linkage fields");db.links.push({id:uid(),project:val("linkProject"),cqa:val("linkCQA"),type:val("linkType"),parameter:val("linkParameter"),score:Number(val("linkScore")),rationale:val("linkRationale")});set("linkRationale","");save()}
+function addControl(){if(!val("controlProject")||!val("controlItem"))return alert("Enter project and control item");db.controls.push({id:uid(),project:val("controlProject"),item:val("controlItem"),type:val("controlType"),method:val("controlMethod"),frequency:val("controlFrequency")});["controlItem","controlMethod","controlFrequency"].forEach(x=>set(x,""));save()}
+function addDesignSpace(){let lo=Number(val("dsLow")),hi=Number(val("dsHigh"));if(!val("dsProject")||!val("dsFactor")||!Number.isFinite(lo)||!Number.isFinite(hi)||lo>=hi)return alert("Enter a project, parameter and valid lower/upper bounds");db.designSpace.push({id:uid(),project:val("dsProject"),factor:val("dsFactor"),low:lo,high:hi,unit:val("dsUnit"),evidence:val("dsEvidence")});["dsFactor","dsLow","dsHigh","dsUnit","dsEvidence"].forEach(x=>set(x,""));save()}
+function updateLinkOptions(){let pid=val("linkProject"),cs=db.cqa.filter(x=>x.project===pid);options("linkCQA",cs,"Select CQA",x=>x.name);let group=val("linkType")==="cma"?db.cma:db.cpp,items=group.filter(x=>x.project===pid);options("linkParameter",items,"Select parameter",x=>x.name+(x.attribute?" - "+x.attribute:""))}
+function qbdSummary(){let id=val("qSummaryProject");if(!id)return alert("Select project");let qt=db.qtpp.filter(x=>x.project===id),c=db.cqa.filter(x=>x.project===id),m=db.cma.filter(x=>x.project===id),v=db.cpp.filter(x=>x.project===id),r=db.risks.filter(x=>x.project===id),l=db.links.filter(x=>x.project===id),ct=db.controls.filter(x=>x.project===id),ds=db.designSpace.filter(x=>x.project===id);let out="QbD SUMMARY\nProject: "+projectName(id)+"\n\nQTPP: "+qt.length+"\nCQAs: "+c.length+"\nCMAs: "+m.length+"\nCPPs: "+v.length+"\nRisk records: "+r.length+"\nCQA-parameter linkages: "+l.length+"\nControl strategy records: "+ct.length+"\nDesign-space records: "+ds.length+"\n\n";
+out+="CQAs:\n"+(c.map(x=>"- "+x.name+" | Target: "+x.target+" "+x.unit+" | Severity: "+x.severity).join("\n")||"None recorded")+"\n\nCMAs:\n"+(m.map(x=>"- "+x.name+" / "+x.attribute+" | "+x.range+" | Impact "+x.impact).join("\n")||"None recorded")+"\n\nCPPs:\n"+(v.map(x=>"- "+x.step+" / "+x.name+" | "+x.range+" | Impact "+x.impact).join("\n")||"None recorded")+"\n\nRisk assessment:\n"+(r.map(x=>"- "+x.risk+" | RPN "+x.rpn+" | "+x.priority).join("\n")||"None recorded")+"\n\nControls:\n"+(ct.map(x=>"- "+x.item+" | "+x.type+" | "+x.method).join("\n")||"None recorded")+"\n\nDesign-space records:\n"+(ds.map(x=>"- "+x.factor+": "+x.low+" to "+x.high+" "+x.unit+" | Evidence: "+x.evidence).join("\n")||"None recorded")+"\n\nThis summary is based only on user-entered information. It does not establish regulatory acceptance or validation.";
+document.getElementById("qbdSummaryOutput").textContent=out}
+
+function generateReport(){
+let id=val("reportProject"),p=db.projects.find(x=>x.id===id);if(!p)return alert("Select project");
+let forms=db.formulations.filter(x=>x.project===id),batches=db.batches.filter(x=>x.project===id),studies=db.studies.filter(x=>x.project===id),obs=db.observations.filter(x=>studies.some(s=>s.id===x.study)),ev=db.evaluations.filter(x=>x.project===id);
+let qt=db.qtpp.filter(x=>x.project===id),c=db.cqa.filter(x=>x.project===id),m=db.cma.filter(x=>x.project===id),v=db.cpp.filter(x=>x.project===id),risk=db.risks.filter(x=>x.project===id),controls=db.controls.filter(x=>x.project===id),ds=db.designSpace.filter(x=>x.project===id);
+let list=(a,fn)=>a.length?"<ul>"+a.map(x=>"<li>"+fn(x)+"</li>").join("")+"</ul>":"<p>No records available.</p>",sec=(t,s)=>"<h2>"+t+"</h2>"+s;
+document.getElementById("reportOutput").innerHTML=`<article style="font-family:Arial;line-height:1.6"><h1>${esc(val("reportTitle"))}</h1><p>Prepared by: ${esc(val("reportAuthor"))}<br>Institution: ${esc(val("reportInstitution"))}<br>Date: ${new Date().toLocaleDateString()}</p><hr>
+${sec("1. Project Details","<p><b>"+esc(p.title)+"</b><br>Drug: "+esc(p.drug)+"<br>Dosage form: "+esc(p.form)+"<br>Objective: "+esc(p.objective)+"</p>")}
+${sec("2. Literature",list(db.literature,x=>"<b>"+esc(x.title)+"</b> — "+esc(x.authors)+" ("+esc(x.year)+") DOI/PMID: "+esc(x.doi)))}
+${sec("3. Formulations",list(forms,x=>"<b>"+esc(x.code)+"</b>: "+esc(x.dosage)+"<br>"+esc(x.composition)+"<br>"+esc(x.method)))}
+${sec("4. DoE Runs",list(db.runs,x=>"Run "+x.run+" | Factors: "+esc((x.actual||[]).join(", "))+" | Response: "+esc(x.response)))}
+${sec("5. Batches",list(batches,x=>esc(x.number)+" | "+esc(x.date)+" | "+esc(x.size)))}
+${sec("6. Stability",list(obs,x=>esc(x.time)+" months | "+esc(x.parameter)+": "+esc(x.value)+" "+esc(x.unit)))}
+${sec("7. Evaluation",list(ev,x=>esc(x.test)+": "+esc(x.result)+" | "+esc(x.method)))}
+${sec("8. QTPP",list(qt,x=>esc(x.product)+" | "+esc(x.dosage)+" | "+esc(x.route)+" | "+esc(x.strength)))}
+${sec("9. CQAs",list(c,x=>esc(x.name)+" | "+esc(x.target)+" "+esc(x.unit)+" | Severity "+x.severity))}
+${sec("10. CMAs",list(m,x=>esc(x.name)+" / "+esc(x.attribute)+" | "+esc(x.range)))}
+${sec("11. CPPs",list(v,x=>esc(x.step)+" / "+esc(x.name)+" | "+esc(x.range)))}
+${sec("12. Risk Assessment",list(risk,x=>esc(x.risk)+" | RPN "+x.rpn+" | "+esc(x.priority)))}
+${sec("13. Control Strategy",list(controls,x=>esc(x.item)+" | "+esc(x.type)+" | "+esc(x.method)))}
+${sec("14. Design Space Records",list(ds,x=>esc(x.factor)+": "+x.low+" to "+x.high+" "+esc(x.unit)+" | "+esc(x.evidence)))}
+${sec("15. Discussion and Conclusion","<p>"+esc(val("reportConclusion"))+"</p>")}
+<p><b>Limitations:</b> This report compiles user-entered research records. Validate data, scientific rationale, experimental findings, statistical analyses and regulatory conclusions independently.</p></article>`;
+showPage("report")}
+function downloadReport(){let c=document.getElementById("reportOutput").innerHTML;if(c.includes("Select a project"))return alert("Generate report first");downloadBlob("<!DOCTYPE html><html><head><meta charset='UTF-8'></head><body>"+c+"</body></html>","PharmaForm_Research_Report.html","text/html")}
+function downloadBlob(c,n,t){let b=new Blob([c],{type:t}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
+function exportJSON(){downloadBlob(JSON.stringify(db,null,2),"PharmaForm_AI_Backup.json","application/json")}
+function importJSON(){let f=document.getElementById("importFile").files[0];if(!f)return alert("Choose a backup file");let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);db={...EMPTY,...d};Object.keys(EMPTY).forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});save();alert("Backup imported.")}catch(e){alert("Invalid backup file.")}};r.readAsText(f)}
+function clearData(){if(!confirm("Delete all PharmaForm AI data from this browser?"))return;db=JSON.parse(JSON.stringify(EMPTY));statModel=null;save()}
+
 function renderAll(){
-["countProjects","countLiterature","countFormulations","countRuns","countBatches","countStability"].forEach((id,i)=>document.getElementById(id).textContent=[db.projects.length,db.literature.length,db.formulations.length,db.runs.length,db.batches.length,db.observations.length][i]);
-options("fProject",db.projects,"Select project",x=>x.title);options("bProject",db.projects,"Select project",x=>x.title);options("sProject",db.projects,"Select project",x=>x.title);options("eProject",db.projects,"Select project",x=>x.title);options("reportProject",db.projects,"Select project",x=>x.title);
-options("bFormulation",db.formulations,"Select formulation",x=>x.code+" - "+x.dosage);options("bBatch",db.batches,"Select batch",x=>x.number);options("sBatch",db.batches,"Select batch",x=>x.number);options("eBatch",db.batches,"Select batch",x=>x.number);options("obsStudy",db.studies,"Select study",x=>x.code);options("chartStudy",db.studies,"Select study",x=>x.code);options("runSelect",db.runs,"Select run",x=>"Run "+x.run);
+let counts=[db.projects.length,db.literature.length,db.formulations.length,db.runs.length,db.batches.length,db.cqa.length+db.cma.length+db.cpp.length+db.risks.length];
+["nProjects","nLiterature","nFormulations","nRuns","nBatches","nQbd"].forEach((id,i)=>document.getElementById(id).textContent=counts[i]);
+["fProject","bProject","sProject","eProject","reportProject","qProject","cProject","mProject","vProject","rProject","linkProject","controlProject","dsProject","qSummaryProject"].forEach(id=>options(id,db.projects,"Select project",x=>x.title));
+options("bFormulation",db.formulations,"Select formulation",x=>x.code+" - "+x.dosage);
+["bBatch","sBatch","eBatch"].forEach(id=>options(id,db.batches,"Select batch",x=>x.number));
+["obsStudy","chartStudy"].forEach(id=>options(id,db.studies,"Select study",x=>x.code));
+options("runSelect",db.runs,"Select run",x=>"Run "+x.run);
 document.getElementById("projectTable").innerHTML=db.projects.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.drug)}</td><td>${esc(x.form)}</td><td>${esc(x.objective)}</td><td><button class="action danger" onclick="removeItem('projects','${x.id}')">Delete</button></td></tr>`).join("");
 document.getElementById("literatureTable").innerHTML=db.literature.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.authors)}</td><td>${esc(x.year)}</td><td>${esc(x.doi)}</td><td><button class="action danger" onclick="removeItem('literature','${x.id}')">Delete</button></td></tr>`).join("");
 document.getElementById("formulationTable").innerHTML=db.formulations.map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(projectName(x.project))}</td><td>${esc(x.dosage)}</td><td>${esc(x.composition)}</td><td><button class="action danger" onclick="removeItem('formulations','${x.id}')">Delete</button></td></tr>`).join("");
@@ -266,126 +538,19 @@ document.getElementById("batchTable").innerHTML=db.batches.map(x=>`<tr><td>${esc
 document.getElementById("studyTable").innerHTML=db.studies.map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(batchName(x.batch))}</td><td>${esc(x.condition)}</td><td>${esc(x.temp)} °C</td><td>${esc(x.rh)}%</td><td><button class="action danger" onclick="removeItem('studies','${x.id}')">Delete</button></td></tr>`).join("");
 document.getElementById("observationTable").innerHTML=db.observations.map(x=>`<tr><td>${esc(db.studies.find(y=>y.id===x.study)?.code||"Deleted study")}</td><td>${esc(x.time)} months</td><td>${esc(x.parameter)}</td><td>${esc(x.value)} ${esc(x.unit)}</td><td>${esc(x.date)}</td><td><button class="action danger" onclick="removeItem('observations','${x.id}')">Delete</button></td></tr>`).join("");
 document.getElementById("evaluationTable").innerHTML=db.evaluations.map(x=>`<tr><td>${esc(projectName(x.project))}</td><td>${esc(batchName(x.batch))}</td><td>${esc(x.test)}</td><td>${esc(x.result)}</td><td>${esc(x.method)}</td><td><button class="action danger" onclick="removeItem('evaluations','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("qtppTable").innerHTML=db.qtpp.map(x=>`<tr><td>${esc(projectName(x.project))}</td><td>${esc(x.product)}</td><td>${esc(x.dosage)}</td><td>${esc(x.route)}</td><td>${esc(x.strength)}</td><td><button class="action danger" onclick="removeItem('qtpp','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("cqaTable").innerHTML=db.cqa.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.target)}</td><td>${esc(x.unit)}</td><td>${x.severity}</td><td>${esc(projectName(x.project))}</td><td><button class="action danger" onclick="removeItem('cqa','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("cmaTable").innerHTML=db.cma.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.attribute)}</td><td>${esc(x.range)}</td><td>${x.impact}</td><td>${esc(projectName(x.project))}</td><td><button class="action danger" onclick="removeItem('cma','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("cppTable").innerHTML=db.cpp.map(x=>`<tr><td>${esc(x.step)}</td><td>${esc(x.name)}</td><td>${esc(x.range)}</td><td>${x.impact}</td><td>${esc(projectName(x.project))}</td><td><button class="action danger" onclick="removeItem('cpp','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("riskTable").innerHTML=db.risks.map(x=>`<tr><td>${esc(x.risk)}</td><td>${esc(x.effect)}</td><td>${esc(x.cause)}</td><td>${x.s}</td><td>${x.o}</td><td>${x.d}</td><td><b>${x.rpn}</b></td><td>${esc(x.priority)}</td><td>${esc(x.control)}</td><td><button class="action danger" onclick="removeItem('risks','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("linkTable").innerHTML=db.links.map(x=>{let cq=db.cqa.find(y=>y.id===x.cqa),g=x.type==="cma"?db.cma:db.cpp,pa=g.find(y=>y.id===x.parameter);return `<tr><td>${esc(cq?.name)}</td><td>${esc(x.type.toUpperCase())}</td><td>${esc(pa?.name)}</td><td>${x.score}</td><td>${esc(x.rationale)}</td><td><button class="action danger" onclick="removeItem('links','${x.id}')">Delete</button></td></tr>`}).join("");
+document.getElementById("controlTable").innerHTML=db.controls.map(x=>`<tr><td>${esc(x.item)}</td><td>${esc(x.type)}</td><td>${esc(x.method)}</td><td>${esc(x.frequency)}</td><td><button class="action danger" onclick="removeItem('controls','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("designSpaceTable").innerHTML=db.designSpace.map(x=>`<tr><td>${esc(x.factor)}</td><td>${x.low}</td><td>${x.high}</td><td>${esc(x.unit)}</td><td>${esc(x.evidence)}</td><td><button class="action danger" onclick="removeItem('designSpace','${x.id}')">Delete</button></td></tr>`).join("");
+updateLinkOptions()
 }
-async function searchPubMed(){let q=val("litQuery");if(!q)return alert("Enter search term");let out=document.getElementById("litResults");out.textContent="Searching PubMed...";try{let r=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=8&term="+encodeURIComponent(q));let j=await r.json(),ids=j.esearchresult.idlist;if(!ids.length){out.textContent="No results found.";return}let d=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="+ids.join(","));let z=await d.json();out.textContent=ids.map(id=>"PMID: "+id+"\n"+z.result[id].title+"\n"+(z.result[id].pubdate||"")+"\nhttps://pubmed.ncbi.nlm.nih.gov/"+id+"/").join("\n\n")}catch(e){out.textContent="PubMed search failed."}}
-async function searchCrossref(){let q=val("litQuery");if(!q)return alert("Enter search term");let o=document.getElementById("litResults");o.textContent="Searching...";try{let r=await fetch("https://api.crossref.org/works?rows=8&query="+encodeURIComponent(q)),j=await r.json();o.textContent=j.message.items.map(x=>(x.title?.[0]||"Untitled")+"\n"+(x.author||[]).map(a=>(a.given||"")+" "+(a.family||"")).join(", ")+"\nDOI: "+(x.DOI||"")).join("\n\n")}catch(e){o.textContent="Crossref search failed."}}
-async function searchPubChem(){let q=val("litQuery");if(!q)return alert("Enter drug name");let o=document.getElementById("litResults");o.textContent="Searching...";try{let r=await fetch("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"+encodeURIComponent(q)+"/property/MolecularFormula,MolecularWeight,IUPACName/JSON"),j=await r.json(),p=j.PropertyTable.Properties[0];o.textContent="CID: "+p.CID+"\nFormula: "+p.MolecularFormula+"\nMolecular weight: "+p.MolecularWeight+"\nIUPAC: "+p.IUPACName}catch(e){o.textContent="No compound information found."}}
-function generateDOE(){
-let type=val("doeType"),names=[val("x1"),val("x2"),val("x3")],mins=[Number(val("x1min")),Number(val("x2min")),Number(val("x3min"))],maxs=[Number(val("x1max")),Number(val("x2max")),Number(val("x3max"))];
-let n=type==="factorial"||type==="three"?2:3;if(mins.slice(0,n).some((x,i)=>!Number.isFinite(x)||!Number.isFinite(maxs[i])||maxs[i]<=x))return alert("Check factor ranges");
-doeFactors=names.slice(0,n).map((name,i)=>({name,min:mins[i],max:maxs[i]}));let coded=[];
-if(type==="factorial"){for(let a of [-1,1])for(let b of [-1,1])coded.push([a,b])}
-else if(type==="three"){for(let a of [-1,0,1])for(let b of [-1,0,1])coded.push([a,b])}
-else if(type==="bb"){coded=[[1,1,0],[1,-1,0],[-1,1,0],[-1,-1,0],[1,0,1],[1,0,-1],[-1,0,1],[-1,0,-1],[0,1,1],[0,1,-1],[0,-1,1],[0,-1,-1],[0,0,0],[0,0,0],[0,0,0]]}
-else{for(let a of [-1,1])for(let b of [-1,1])for(let c of [-1,1])coded.push([a,b,c]);for(let i=0;i<3;i++)for(let s of [-1,1]){let r=[0,0,0];r[i]=s*Math.sqrt(2);coded.push(r)}coded.push([0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0])}
-doeRows=coded.map((r,i)=>({id:uid(),run:i+1,coded:r,actual:r.map((v,j)=>mins[j]+(v+1)*(maxs[j]-mins[j])/2),response:""}));db.runs=doeRows;statModel=null;save();renderDOE()
-}
-function renderDOE(){document.getElementById("doeHead").innerHTML="<tr><th>Run</th>"+doeFactors.map(f=>"<th>"+esc(f.name)+"</th>").join("")+"<th>Response</th></tr>";document.getElementById("doeTable").innerHTML=doeRows.map(r=>"<tr><td>"+r.run+"</td>"+r.actual.map(v=>"<td>"+Number(v.toFixed(4))+"</td>").join("")+"<td>"+esc(r.response)+"</td></tr>").join("")}
-function saveRunResult(){let r=db.runs.find(x=>x.id===val("runSelect"));if(!r||val("runValue")==="")return alert("Select a run and enter response");r.response=Number(val("runValue"));statModel=null;save();renderDOE()}
-function analyzeDOE(){let a=db.runs.filter(x=>x.response!==""&&Number.isFinite(Number(x.response)));if(!a.length)return document.getElementById("doeAnalysis").textContent="No experimental responses entered.";let y=a.map(x=>Number(x.response)),m=y.reduce((s,v)=>s+v,0)/y.length,sd=Math.sqrt(y.reduce((s,v)=>s+(v-m)**2,0)/Math.max(1,y.length-1));document.getElementById("doeAnalysis").textContent="Runs: "+y.length+"\nMean: "+m.toFixed(4)+"\nSD: "+sd.toFixed(4)+"\nObserved best: "+Math.max(...y)+"\nDescriptive statistics only."}
-function exportRuns(){if(!db.runs.length)return alert("Generate a design first");let csv=["Run,"+doeFactors.map(x=>x.name).join(",")+",Response",...db.runs.map(x=>[x.run,...x.actual,x.response].join(","))].join("\n");downloadBlob(csv,"pharmaform_doe.csv","text/csv")}
-function drawStabilityChart(){
-let c=document.getElementById("stabilityCanvas"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);
-let rows=db.observations.filter(x=>x.study===val("chartStudy")&&x.parameter===val("chartParameter")&&x.value!==""&&Number.isFinite(Number(x.value))).sort((a,b)=>a.time-b.time);
-if(!rows.length){ctx.fillStyle="#718096";ctx.font="17px Arial";ctx.fillText("No numeric observations available.",30,130);document.getElementById("chartNote").textContent="Add observations to create a chart.";return}
-let ys=rows.map(x=>Number(x.value)),lo=Math.min(...ys),hi=Math.max(...ys);if(lo===hi){lo--;hi++}let L=65,R=850,T=25,B=225;
-ctx.strokeStyle="#ccd5e2";ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,B);ctx.lineTo(R,B);ctx.stroke();ctx.font="12px Arial";ctx.fillStyle="#53647e";
-for(let i=0;i<=4;i++){let y=B-i*(B-T)/4;ctx.fillText((lo+i*(hi-lo)/4).toFixed(2),5,y+4);ctx.strokeStyle="#edf0f5";ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke()}
-let mt=Math.max(1,...rows.map(x=>x.time));ctx.strokeStyle="#2457d6";ctx.lineWidth=3;ctx.beginPath();rows.forEach((r,i)=>{let x=L+r.time/mt*(R-L),y=B-(Number(r.value)-lo)/(hi-lo)*(B-T);if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();rows.forEach(r=>{let x=L+r.time/mt*(R-L),y=B-(Number(r.value)-lo)/(hi-lo)*(B-T);ctx.fillStyle="#13865b";ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();ctx.fillStyle="#53647e";ctx.fillText(r.time+"m",x-8,B+18)});ctx.fillText("Time (months)",370,260);document.getElementById("chartNote").textContent=rows.length+" observations plotted. Descriptive only."
-}
-
-/* Statistical linear algebra */
-function transpose(A){return A[0].map((_,i)=>A.map(r=>r[i]))}
-function multiply(A,B){return A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)))}
-function solve(A,b){
-let n=A.length,M=A.map((r,i)=>[...r,b[i]]);
-for(let i=0;i<n;i++){let max=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[max][i]))max=j;[M[i],M[max]]=[M[max],M[i]];
-if(Math.abs(M[i][i])<1e-10)throw Error("Singular matrix: insufficient independent experimental runs for this model.");
-let p=M[i][i];for(let k=i;k<=n;k++)M[i][k]/=p;
-for(let j=0;j<n;j++)if(j!==i){let f=M[j][i];for(let k=i;k<=n;k++)M[j][k]-=f*M[i][k]}}
-return M.map(r=>r[n])
-}
-function termsFor(n,type){
-let terms=[{name:"Intercept",fn:x=>1}];
-for(let i=0;i<n;i++)terms.push({name:"X"+(i+1),fn:x=>x[i]});
-if(type!=="linear")for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)terms.push({name:"X"+(i+1)+"*X"+(j+1),fn:x=>x[i]*x[j]});
-if(type==="quadratic")for(let i=0;i<n;i++)terms.push({name:"X"+(i+1)+"²",fn:x=>x[i]*x[i]});
-return terms
-}
-function runStatistics(){
-let rows=db.runs.filter(r=>r.response!==""&&Number.isFinite(Number(r.response))&&Array.isArray(r.coded));
-if(!rows.length)return alert("Generate a DoE and enter experimental responses first.");
-let n=rows[0].coded.length,type=val("modelType"),terms=termsFor(n,type),X=rows.map(r=>terms.map(t=>t.fn(r.coded))),y=rows.map(r=>Number(r.response));
-if(rows.length<=terms.length)return alert("Insufficient runs. Need more runs than model coefficients to estimate residual error.");
-try{
-let Xt=transpose(X),XtX=multiply(Xt,X),Xty=multiply(Xt,y.map(v=>[v])).map(r=>r[0]),beta=solve(XtX,Xty);
-let pred=X.map(r=>r.reduce((s,v,i)=>s+v*beta[i],0)),res=y.map((v,i)=>v-pred[i]),mean=y.reduce((a,b)=>a+b,0)/y.length;
-let sse=res.reduce((s,v)=>s+v*v,0),sst=y.reduce((s,v)=>s+(v-mean)**2,0),ssr=sst-sse,dfModel=terms.length-1,dfError=y.length-terms.length,dfTotal=y.length-1;
-let r2=sst===0?NaN:1-sse/sst,adj=1-(1-r2)*(y.length-1)/dfError,mse=sse/dfError,msr=ssr/dfModel,F=mse===0?NaN:msr/mse,rmse=Math.sqrt(sse/y.length),sd=Math.sqrt(mse);
-statModel={terms,beta,n,type,rows,pred,res,r2,adj,sse,sst,ssr,dfModel,dfError,dfTotal,mse,msr,F,rmse,sd};
-document.getElementById("coefTable").innerHTML=terms.map((t,i)=>`<tr><td>${esc(t.name)}</td><td>${beta[i].toFixed(6)}</td></tr>`).join("");
-document.getElementById("r2").textContent=Number.isFinite(r2)?r2.toFixed(4):"N/A";
-document.getElementById("adjr2").textContent=Number.isFinite(adj)?adj.toFixed(4):"N/A";
-document.getElementById("rmse").textContent=rmse.toFixed(4);
-document.getElementById("residSD").textContent=sd.toFixed(4);
-document.getElementById("anovaTable").innerHTML=
-`<tr><td>Model</td><td>${dfModel}</td><td>${ssr.toFixed(5)}</td><td>${msr.toFixed(5)}</td><td>${Number.isFinite(F)?F.toFixed(4):"N/A"}</td></tr>
-<tr><td>Residual</td><td>${dfError}</td><td>${sse.toFixed(5)}</td><td>${mse.toFixed(5)}</td><td>—</td></tr>
-<tr><td>Total</td><td>${dfTotal}</td><td>${sst.toFixed(5)}</td><td>—</td><td>—</td></tr>`;
-document.getElementById("predictionTable").innerHTML=rows.map((r,i)=>`<tr><td>${r.run}</td><td>${y[i].toFixed(5)}</td><td>${pred[i].toFixed(5)}</td><td>${res[i].toFixed(5)}</td></tr>`).join("");
-document.getElementById("statStatus").textContent="Model fitted successfully.\nModel: "+type+"\nFactors: "+n+"\nRuns: "+rows.length+"\nCoefficients: "+terms.length+"\nR²: "+r2.toFixed(5)+"\nAdjusted R²: "+adj.toFixed(5)+"\n\nInterpret results cautiously. Check residual normality, independence, constant variance, influential observations and model hierarchy using suitable statistical software.";
-drawFitChart();
-}catch(e){alert(e.message);document.getElementById("statStatus").textContent=e.message}
-}
-function drawFitChart(){
-let c=document.getElementById("fitCanvas"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);
-if(!statModel){ctx.fillStyle="#718096";ctx.font="17px Arial";ctx.fillText("Fit a regression model to display predictions.",25,130);return}
-let y=statModel.rows.map(r=>Number(r.response)),p=statModel.pred,lo=Math.min(...y,...p),hi=Math.max(...y,...p);if(lo===hi){lo--;hi++}let L=70,R=850,T=25,B=225;
-ctx.strokeStyle="#cbd5e1";ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,B);ctx.lineTo(R,B);ctx.stroke();ctx.font="12px Arial";ctx.fillStyle="#53647e";ctx.fillText("Observed response",340,260);ctx.fillText("Predicted response",5,15);
-function px(v){return L+(v-lo)/(hi-lo)*(R-L)}function py(v){return B-(v-lo)/(hi-lo)*(B-T)}
-ctx.strokeStyle="#8795aa";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(px(lo),py(lo));ctx.lineTo(px(hi),py(hi));ctx.stroke();ctx.setLineDash([]);
-p.forEach((v,i)=>{ctx.fillStyle="#2457d6";ctx.beginPath();ctx.arc(px(v),py(y[i]),5,0,7);ctx.fill()})
-}
-function optimizeModel(){
-if(!statModel)return alert("Fit a statistical model first.");
-let resolution=Number(val("optResolution")),goal=val("optGoal"),best=null,n=statModel.n;
-if(n>3)return alert("This prototype supports up to three factors.");
-let ranges=doeFactors.slice(0,n);
-if(ranges.length!==n)return alert("Factor ranges are not available. Generate a new DoE.");
-for(let a=0;a<resolution;a++)for(let b=0;b<(n>1?resolution:1);b++)for(let c=0;c<(n>2?resolution:1);c++){
-let idx=[a,b,c],coded=idx.slice(0,n).map((v,i)=>-1+2*v/(resolution-1));
-let actual=coded.map((v,i)=>ranges[i].min+(v+1)*(ranges[i].max-ranges[i].min)/2);
-let prediction=statModel.terms.reduce((s,t,i)=>s+t.fn(coded)*statModel.beta[i],0);
-if(!best||(goal==="max"?prediction>best.prediction:prediction<best.prediction))best={coded,actual,prediction};
-}
-document.getElementById("optOutput").textContent="PREDICTED OPTIMUM CANDIDATE\n\n"+ranges.map((f,i)=>f.name+": "+best.actual[i].toFixed(4)+" (coded "+best.coded[i].toFixed(4)+")").join("\n")+"\n\nPredicted response: "+best.prediction.toFixed(5)+"\n\nThis is a grid-search prediction from the fitted model. Manufacture and test a confirmation batch before accepting an optimum.";
-}
-function generateReport(){
-let id=val("reportProject"),p=db.projects.find(x=>x.id===id);if(!p)return alert("Select a project");
-let forms=db.formulations.filter(x=>x.project===id),batches=db.batches.filter(x=>x.project===id),studies=db.studies.filter(x=>x.project===id),ids=studies.map(x=>x.id),obs=db.observations.filter(x=>ids.includes(x.study)),ev=db.evaluations.filter(x=>x.project===id);
-let list=(a,fn)=>a.length?"<ul>"+a.map(x=>"<li>"+fn(x)+"</li>").join("")+"</ul>":"<p>No records available.</p>";
-let sec=(t,s)=>"<h2>"+t+"</h2>"+s;
-document.getElementById("reportOutput").innerHTML=`<article style="font-family:Arial;line-height:1.6"><h1>${esc(val("reportTitle"))}</h1><p>Prepared by: ${esc(val("reportAuthor"))}<br>Institution: ${esc(val("reportInstitution"))}<br>Date: ${new Date().toLocaleDateString()}</p><hr>
-${sec("1. Project Details","<p><b>"+esc(p.title)+"</b><br>Drug: "+esc(p.drug)+"<br>Dosage form: "+esc(p.form)+"<br>Objective: "+esc(p.objective)+"</p>")}
-${sec("2. Literature",list(db.literature,x=>"<b>"+esc(x.title)+"</b> — "+esc(x.authors)+" ("+esc(x.year)+") DOI/PMID: "+esc(x.doi)))}
-${sec("3. Formulations",list(forms,x=>"<b>"+esc(x.code)+"</b>: "+esc(x.dosage)+"<br>"+esc(x.composition)+"<br>"+esc(x.method)))}
-${sec("4. DoE Runs",list(db.runs,x=>"Run "+x.run+" | Factors: "+esc((x.actual||[]).join(", "))+" | Response: "+esc(x.response)))}
-${sec("5. Batch Register",list(batches,x=>esc(x.number)+" | "+esc(x.date)+" | "+esc(x.size)+" | "+esc(x.process)))}
-${sec("6. Stability Studies",list(studies,x=>esc(x.code)+" | "+esc(x.condition)+" | "+esc(x.temp)+" °C / "+esc(x.rh)+"% RH"))}
-${sec("7. Stability Observations",list(obs,x=>esc(x.time)+" months | "+esc(x.parameter)+": "+esc(x.value)+" "+esc(x.unit)))}
-${sec("8. Evaluation",list(ev,x=>esc(x.test)+": "+esc(x.result)+" | "+esc(x.method)))}
-${sec("9. Statistical Analysis",statModel?"<p>Model: "+esc(statModel.type)+"<br>R²: "+statModel.r2.toFixed(5)+"<br>Adjusted R²: "+statModel.adj.toFixed(5)+"<br>RMSE: "+statModel.rmse.toFixed(5)+"</p>":"<p>No regression model has been fitted in this session.</p>")}
-${sec("10. Discussion and Conclusion","<p>"+esc(val("reportConclusion"))+"</p>")}
-<p><b>Limitations:</b> This report compiles entered records and exploratory calculations. Validate source data, model assumptions, experimental results, analytical methods and conclusions before academic or regulatory use.</p></article>`;
-showPage("report");
-}
-function downloadReport(){let c=document.getElementById("reportOutput").innerHTML;if(c.includes("Select a project"))return alert("Generate report first");downloadBlob("<!DOCTYPE html><html><head><meta charset='UTF-8'></head><body>"+c+"</body></html>","PharmaForm_Research_Report.html","text/html")}
-function downloadBlob(c,n,t){let b=new Blob([c],{type:t}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
-function exportJSON(){downloadBlob(JSON.stringify(db,null,2),"PharmaForm_AI_Backup.json","application/json")}
-function importJSON(){let f=document.getElementById("importFile").files[0];if(!f)return alert("Choose a backup file");let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);db={...EMPTY,...d};Object.keys(EMPTY).forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});save();alert("Backup imported.")}catch(e){alert("Invalid backup file.")}};r.readAsText(f)}
-function clearData(){if(!confirm("Delete all PharmaForm AI data from this browser?"))return;db=JSON.parse(JSON.stringify(EMPTY));statModel=null;save()}
-function renderDOEFromSaved(){doeRows=db.runs||[];if(doeRows.length){let n=Math.max(...doeRows.map(x=>(x.actual||[]).length));doeFactors=Array.from({length:n},(_,i)=>({name:"Factor "+(i+1),min:Math.min(...doeRows.map(x=>x.actual[i])),max:Math.max(...doeRows.map(x=>x.actual[i]))}));renderDOE()}}
-renderAll();renderDOEFromSaved();
+document.getElementById("linkProject").addEventListener("change",updateLinkOptions);
+document.getElementById("linkType").addEventListener("change",updateLinkOptions);
+renderAll();
 </script>
 </body>
 </html>
