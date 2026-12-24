@@ -2,619 +2,582 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PharmaForm AI - Phase 4</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaForm AI - Phase 5</title>
 <style>
-:root{--navy:#102b46;--teal:#078b8c;--bg:#f3f6fa;--white:#fff;--text:#263849;--muted:#718096;--border:#e1e8ef}
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#17233b;--muted:#718096;--blue:#2457d6;--line:#e3e9f2;--green:#13865b;--red:#c43d4b;--nav:#14213d}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:var(--navy);color:white;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
-header h1{margin:0 0 5px;font-size:22px}
-header span{font-size:12px;color:#b8dada}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-aside{width:235px;background:white;border-right:1px solid var(--border);padding:18px 12px}
-nav button{display:block;width:100%;padding:12px;margin-bottom:5px;border:0;background:transparent;text-align:left;border-radius:7px;cursor:pointer;color:var(--text)}
-nav button.active,nav button:hover{background:#e5f5f4;color:var(--teal);font-weight:bold}
-main{flex:1;padding:24px;max-width:1500px;margin:auto;width:100%}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#14213d,#2457d6);color:white;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h1{margin:0;font-size:23px}
+header p{margin:5px 0 0;color:#d9e4ff;font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 80px)}
+aside{width:235px;background:var(--nav);padding:18px 12px;flex-shrink:0}
+nav button{width:100%;text-align:left;border:0;background:transparent;color:#dce5f7;padding:12px;border-radius:8px;margin:3px 0;cursor:pointer;font-size:14px}
+nav button:hover,nav button.active{background:#2b4c85;color:white}
+main{padding:25px;width:100%;max-width:1500px;margin:auto}
 .page{display:none}.page.active{display:block}
-h2{margin:0 0 8px;color:var(--navy)}
-h3{color:var(--navy)}
-.subtitle{color:var(--muted);font-size:14px;margin:0 0 20px}
-.panel,.card{background:white;border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:17px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
-.card small{color:var(--muted)}
-.card strong{display:block;color:var(--teal);font-size:28px;margin-top:8px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full,.actions{grid-column:1/-1}
-label{font-size:13px;font-weight:bold}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ccd6e0;border-radius:6px;font:14px Arial;color:var(--text);background:white}
-textarea{min-height:80px;resize:vertical}
-.btn{border:0;border-radius:6px;padding:11px 16px;background:var(--teal);color:white;cursor:pointer;font-weight:bold}
-.btn.secondary{background:#e7eef4;color:var(--navy)}
-.btn.danger{background:#d9534f}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.notice{background:#fff8e7;border:1px solid #f0dfaa;color:#765c17;padding:13px;border-radius:7px;font-size:13px;line-height:1.5;margin-bottom:17px}
-.status{font-size:13px;color:var(--muted);margin:10px 0}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}
-th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
-th{background:#f5f8fb;color:var(--navy)}
-.empty{text-align:center;color:var(--muted);padding:20px}
-.tag{display:inline-block;background:#e5f5f4;color:#087778;padding:4px 8px;border-radius:20px;font-size:11px}
-.results{display:grid;gap:10px;margin-top:12px}
-.result{background:white;border:1px solid var(--border);padding:13px;border-radius:8px}
-.result h4{margin:0 0 8px;color:var(--navy)}
-.result p{font-size:13px;line-height:1.5}
-canvas{width:100%;max-width:100%;height:300px;border:1px solid var(--border);border-radius:7px;background:white}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-@media(max-width:750px){
-.layout{display:block}aside{width:100%;padding:8px}
-nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;width:auto}
-main{padding:14px}form{grid-template-columns:1fr}
-.field.full,.actions{grid-column:1}
-header{padding:14px}
-}
+h2{margin:0 0 18px;font-size:22px}
+h3{font-size:16px;margin:0 0 13px}
+p{line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:17px;box-shadow:0 2px 8px #1c31500a}
+.stat{font-size:28px;font-weight:bold;color:var(--blue);margin-top:8px}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d4dce8;border-radius:7px;background:white;color:var(--ink);font:14px Arial}
+textarea{min-height:75px;resize:vertical}
+button.action{background:var(--blue);color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer;margin:8px 5px 0 0;font-weight:bold}
+button.secondary{background:#e9eef8;color:#23416f}
+button.danger{background:#b93445}
+button.success{background:#13865b}
+button:hover{filter:brightness(.95)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:#f0f4fa}
+.tablewrap{overflow-x:auto}
+.tag{display:inline-block;background:#e9efff;color:#2457d6;border-radius:20px;padding:4px 8px;font-size:11px}
+.notice{padding:12px;border-radius:8px;background:#fff7e5;border:1px solid #f1dfb5;color:#76571b;font-size:13px;margin:12px 0}
+.result{white-space:pre-wrap;background:#f5f7fb;padding:13px;border-radius:8px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+canvas{width:100%;height:260px;border:1px solid var(--line);border-radius:8px;background:white}
+.small{font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.layout{display:block}aside{width:100%;padding:8px}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;width:auto}main{padding:14px}header{padding:16px}}
+@media print{header,aside,.no-print,footer{display:none!important}.layout{display:block}main{padding:0;max-width:none}.page{display:none!important}#report.page.active{display:block!important}body{background:white}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
-
 <header>
 <div>
 <h1>PharmaForm AI</h1>
-<span>Global Pharmaceutical Formulation Research Platform</span>
+<p>Pharmaceutical Formulation Research & Development Platform</p>
 </div>
-<span>PHASE 4 · DOE OPTIMIZATION</span>
+<div><span class="tag">PHASE 5</span> <span class="small">Stability • Batches • Reports</span></div>
 </header>
 
 <div class="layout">
-<aside>
-<nav>
-<button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
-<button onclick="showPage('research',this)">Drug Research</button>
-<button onclick="showPage('database',this)">Scientific Database</button>
-<button onclick="showPage('literature',this)">Literature Review</button>
-<button onclick="showPage('assistant',this)">Formulation Assistant</button>
-<button onclick="showPage('formulation',this)">Formulation Records</button>
-<button onclick="showPage('optimization',this)">DoE Optimization</button>
-<button onclick="showPage('evaluation',this)">Evaluation</button>
-<button onclick="showPage('projects',this)">My Projects</button>
+<aside class="no-print">
+<nav id="nav">
+<button class="active" data-page="dashboard">Dashboard</button>
+<button data-page="projects">Drug Research</button>
+<button data-page="literature">Literature Review</button>
+<button data-page="formulations">Formulation Development</button>
+<button data-page="doe">DoE Optimization</button>
+<button data-page="batches">Batch Management</button>
+<button data-page="stability">Stability Studies</button>
+<button data-page="evaluation">Evaluation</button>
+<button data-page="report">Research Reports</button>
+<button data-page="data">Data Management</button>
 </nav>
 </aside>
 
 <main>
-
-<section id="dashboard" class="page active">
+<section class="page active" id="dashboard">
 <h2>Research Dashboard</h2>
-<p class="subtitle">Integrated pharmaceutical research and optimization.</p>
-<div class="cards">
-<div class="card"><small>Research Projects</small><strong id="projectCount">0</strong></div>
-<div class="card"><small>Literature Records</small><strong id="literatureCount">0</strong></div>
-<div class="card"><small>Formulations</small><strong id="formulationCount">0</strong></div>
-<div class="card"><small>Evaluation Records</small><strong id="evaluationCount">0</strong></div>
-<div class="card"><small>DoE Experiments</small><strong id="doeCount">0</strong></div>
+<div class="grid">
+<div class="card"><div class="muted">Research Projects</div><div class="stat" id="countProjects">0</div></div>
+<div class="card"><div class="muted">Literature Records</div><div class="stat" id="countLiterature">0</div></div>
+<div class="card"><div class="muted">Formulations</div><div class="stat" id="countFormulations">0</div></div>
+<div class="card"><div class="muted">DoE Runs</div><div class="stat" id="countRuns">0</div></div>
+<div class="card"><div class="muted">Batches</div><div class="stat" id="countBatches">0</div></div>
+<div class="card"><div class="muted">Stability Entries</div><div class="stat" id="countStability">0</div></div>
 </div>
-<div class="panel">
-<h3>Phase 4 Features</h3>
-<p><span class="tag">Experimental design</span> Create structured experimental runs.</p>
-<p><span class="tag">Factor analysis</span> Study independent variables and responses.</p>
-<p><span class="tag">Response analysis</span> Fit preliminary regression models.</p>
-<p><span class="tag">Optimization</span> Compare experimental results against research objectives.</p>
+<div class="card">
+<h3>Research Workflow</h3>
+<p>Drug Research → Literature Review → Formulation Development → Design of Experiments → Batch Manufacturing → Stability Studies → Evaluation → Research Report.</p>
+<div class="notice">This platform is a research-support prototype. It does not replace laboratory testing, validated statistical software, regulatory review, or approved stability protocols.</div>
 </div>
-<div class="notice">Statistical outputs are exploratory. The generated designs and simple regression models are not a substitute for validated statistical software, model diagnostics or experimental confirmation.</div>
-</section>
-
-<section id="research" class="page">
-<h2>Drug Research</h2>
-<p class="subtitle">Create a research project.</p>
-<div class="panel">
-<form id="researchForm">
-<div class="field"><label>Project Title *</label><input name="title" required></div>
-<div class="field"><label>Drug / Drug Combination *</label><input name="drug" required></div>
-<div class="field"><label>Therapeutic Category</label><input name="category"></div>
-<div class="field"><label>Dosage Form</label><select name="dosage"><option>SLNs</option><option>NLCs</option><option>Polymeric Nanoparticles</option><option>Liposomes</option><option>Microspheres</option><option>Tablets</option><option>Capsules</option><option>Transdermal Patches</option><option>Other</option></select></div>
-<div class="field full"><label>Research Objective</label><textarea name="objective"></textarea></div>
-<div class="field full"><label>Research Notes</label><textarea name="notes"></textarea></div>
-<div class="actions"><button class="btn">Save Project</button></div>
-</form>
+<div class="card">
+<h3>Quick Start</h3>
+<button class="action" onclick="showPage('projects')">Create Research Project</button>
+<button class="action secondary" onclick="showPage('batches')">Register Batch</button>
+<button class="action secondary" onclick="showPage('stability')">Add Stability Data</button>
+<button class="action secondary" onclick="showPage('report')">Generate Report</button>
 </div>
 </section>
 
-<section id="database" class="page">
-<h2>Scientific Database</h2>
-<p class="subtitle">Search scientific databases.</p>
-<div class="panel">
-<h3>PubMed</h3>
-<input id="pubmedQuery" placeholder="Enter drug or research topic">
-<br><br><button class="btn" onclick="searchPubMed()">Search PubMed</button>
-<div id="pubmedStatus" class="status"></div>
-<div id="pubmedResults" class="results"></div>
+<section class="page" id="projects">
+<h2>Drug Research Projects</h2>
+<div class="card">
+<h3>Create New Project</h3>
+<div class="row">
+<div><label>Project Title</label><input id="pTitle" placeholder="e.g. Development of lipid nanoparticles"></div>
+<div><label>Drug / Drug Combination</label><input id="pDrug" placeholder="Drug name"></div>
+<div><label>Dosage Form / Delivery System</label><input id="pForm" placeholder="Tablet, SLN, NLC, liposome..."></div>
 </div>
-<div class="panel">
-<h3>PubChem</h3>
-<input id="pubchemQuery" placeholder="Enter compound name">
-<br><br><button class="btn" onclick="searchPubChem()">Search PubChem</button>
-<div id="pubchemStatus" class="status"></div>
-<div id="pubchemResults" class="results"></div>
+<label>Research Objective</label><textarea id="pObjective" placeholder="Describe the research objective"></textarea>
+<button class="action" onclick="addProject()">Save Project</button>
 </div>
-<div class="panel">
-<h3>Crossref</h3>
-<input id="crossrefQuery" placeholder="Enter publication keywords">
-<br><br><button class="btn" onclick="searchCrossref()">Search Crossref</button>
-<div id="crossrefStatus" class="status"></div>
-<div id="crossrefResults" class="results"></div>
+<div class="card"><h3>Project Register</h3><div class="tablewrap"><table><thead><tr><th>Project</th><th>Drug</th><th>Dosage Form</th><th>Objective</th><th>Action</th></tr></thead><tbody id="projectTable"></tbody></table></div></div>
+</section>
+
+<section class="page" id="literature">
+<h2>Global Literature Research</h2>
+<div class="card">
+<h3>Search Scientific Databases</h3>
+<label>Search term</label><input id="litQuery" placeholder="Enter drug, formulation, or research topic">
+<button class="action" onclick="searchPubMed()">Search PubMed</button>
+<button class="action secondary" onclick="searchCrossref()">Search Crossref</button>
+<button class="action secondary" onclick="searchPubChem()">Search PubChem</button>
+<div id="litResults" class="result" style="margin-top:12px">Search results will appear here.</div>
+</div>
+<div class="card">
+<h3>Save Literature Record</h3>
+<div class="row">
+<div><label>Article Title</label><input id="litTitle"></div>
+<div><label>Authors</label><input id="litAuthors"></div>
+<div><label>Year</label><input id="litYear"></div>
+</div>
+<label>DOI / PMID / URL</label><input id="litDoi">
+<label>Key Findings / Notes</label><textarea id="litNotes"></textarea>
+<button class="action" onclick="addLiterature()">Save Literature</button>
+<div class="tablewrap"><table><thead><tr><th>Title</th><th>Authors</th><th>Year</th><th>Reference</th><th>Action</th></tr></thead><tbody id="literatureTable"></tbody></table></div>
 </div>
 </section>
 
-<section id="literature" class="page">
-<h2>Literature Review</h2>
-<div class="panel">
-<form id="literatureForm">
-<div class="field"><label>Project *</label><select name="project" class="project-select" required></select></div>
-<div class="field"><label>Research Topic *</label><input name="topic" required></div>
-<div class="field"><label>Database</label><select name="database"><option>PubMed</option><option>Crossref</option><option>PubChem</option><option>Google Scholar</option><option>Other</option></select></div>
-<div class="field"><label>Keywords</label><input name="keywords"></div>
-<div class="field full"><label>Findings / Research Gap</label><textarea name="findings"></textarea></div>
-<div class="actions"><button class="btn">Save Literature</button></div>
-</form>
+<section class="page" id="formulations">
+<h2>Formulation Development</h2>
+<div class="card">
+<h3>Formulation Record</h3>
+<div class="row">
+<div><label>Project</label><select id="fProject"></select></div>
+<div><label>Formulation Code</label><input id="fCode" placeholder="F1, F2, F3..."></div>
+<div><label>Dosage Form</label><input id="fDosage" placeholder="SLN, tablet, capsule..."></div>
+</div>
+<label>Composition (ingredient and quantity)</label><textarea id="fComposition" placeholder="Drug: 50 mg&#10;Lipid: 400 mg&#10;Surfactant: 200 mg"></textarea>
+<label>Preparation Method</label><textarea id="fMethod"></textarea>
+<button class="action" onclick="addFormulation()">Save Formulation</button>
+<div class="tablewrap"><table><thead><tr><th>Code</th><th>Project</th><th>Dosage Form</th><th>Composition</th><th>Action</th></tr></thead><tbody id="formulationTable"></tbody></table></div>
+</div>
+<div class="card">
+<h3>Formulation Assistant – Research Template</h3>
+<label>Drug / Drug combination</label><input id="aiDrug" placeholder="Enter drug">
+<label>Desired delivery system</label><input id="aiSystem" placeholder="e.g. SLN, NLC, tablet">
+<label>Research challenge</label><textarea id="aiChallenge" placeholder="e.g. Poor aqueous solubility"></textarea>
+<button class="action" onclick="formulationIdeas()">Prepare Research Checklist</button>
+<div id="aiOutput" class="result"></div>
 </div>
 </section>
 
-<section id="assistant" class="page">
-<h2>Formulation Assistant</h2>
-<p class="subtitle">Preliminary formulation planning.</p>
-<div class="panel">
-<form id="assistantForm">
-<div class="field"><label>Project</label><select id="assistantProject" class="project-select"></select></div>
-<div class="field"><label>Drug Name *</label><input id="drugName" required></div>
-<div class="field"><label>Formulation Type</label><select id="formType"><option>SLNs</option><option>NLCs</option><option>Polymeric Nanoparticles</option><option>Liposomes</option><option>Tablets</option><option>Capsules</option></select></div>
-<div class="field"><label>Research Goal</label><input id="researchGoal" placeholder="e.g. Improve dissolution"></div>
-<div class="actions"><button class="btn">Generate Plan</button></div>
-</form>
-</div>
-<div id="assistantOutput"></div>
-</section>
-
-<section id="formulation" class="page">
-<h2>Formulation Records</h2>
-<div class="panel">
-<form id="formulationForm">
-<div class="field"><label>Project *</label><select name="project" class="project-select" required></select></div>
-<div class="field"><label>Formulation Type</label><input name="type"></div>
-<div class="field full"><label>Composition</label><textarea name="excipients"></textarea></div>
-<div class="field full"><label>Scientific Rationale</label><textarea name="rationale"></textarea></div>
-<div class="field full"><label>Preparation Method</label><textarea name="method"></textarea></div>
-<div class="actions"><button class="btn">Save Formulation</button></div>
-</form>
-</div>
-</section>
-
-<section id="optimization" class="page">
+<section class="page" id="doe">
 <h2>Design of Experiments & Optimization</h2>
-<p class="subtitle">Create experimental designs, enter results and explore response relationships.</p>
-
-<div class="notice">Choose factor ranges based on your literature review and preliminary experiments. The built-in design generator is intended for exploratory educational use, not as a validated replacement for Design-Expert or other statistical software.</div>
-
-<div class="panel">
-<h3>Step 1 – Experiment Setup</h3>
-<form id="doeForm">
-<div class="field"><label>Research Project *</label><select id="doeProject" class="project-select" required></select></div>
-<div class="field"><label>Design Type</label>
-<select id="designType">
-<option value="factorial2">2-Level Full Factorial</option>
-<option value="factorial3">3² Full Factorial</option>
-<option value="bbd">Box-Behnken (3 factors)</option>
-<option value="ccd">Central Composite (3 factors)</option>
-</select></div>
-<div class="field"><label>Factor A Name</label><input id="factorA" value="Lipid concentration"></div>
-<div class="field"><label>Factor A Low Value</label><input id="aLow" type="number" step="any" value="100"></div>
-<div class="field"><label>Factor A High Value</label><input id="aHigh" type="number" step="any" value="300"></div>
-<div class="field"><label>Factor B Name</label><input id="factorB" value="Surfactant concentration"></div>
-<div class="field"><label>Factor B Low Value</label><input id="bLow" type="number" step="any" value="50"></div>
-<div class="field"><label>Factor B High Value</label><input id="bHigh" type="number" step="any" value="150"></div>
-<div class="field"><label>Factor C Name (for 3-factor designs)</label><input id="factorC" value="Sonication time"></div>
-<div class="field"><label>Factor C Low Value</label><input id="cLow" type="number" step="any" value="2"></div>
-<div class="field"><label>Factor C High Value</label><input id="cHigh" type="number" step="any" value="6"></div>
-<div class="field full"><label>Response 1 Name</label><input id="responseName" value="Particle size"></div>
-<div class="field"><label>Response Unit</label><input id="responseUnit" value="nm"></div>
-<div class="field"><label>Optimization Goal</label><select id="responseGoal"><option value="min">Minimize</option><option value="max">Maximize</option></select></div>
-<div class="actions"><button class="btn" type="submit">Generate Experimental Design</button><button class="btn secondary" type="button" onclick="resetDoe()">Reset</button></div>
-</form>
+<div class="card">
+<h3>Generate Experimental Design</h3>
+<div class="row">
+<div><label>Design Type</label><select id="doeType"><option value="factorial">2-level full factorial</option><option value="three">3² full factorial (2 factors)</option><option value="bb">Box-Behnken (3 factors)</option><option value="ccd">Central Composite (3 factors, simplified)</option></select></div>
+<div><label>Factor 1 Name</label><input id="x1" value="Factor A"></div>
+<div><label>Factor 1 Minimum</label><input id="x1min" type="number" value="100"></div>
+<div><label>Factor 1 Maximum</label><input id="x1max" type="number" value="300"></div>
+<div><label>Factor 2 Name</label><input id="x2" value="Factor B"></div>
+<div><label>Factor 2 Minimum</label><input id="x2min" type="number" value="50"></div>
+<div><label>Factor 2 Maximum</label><input id="x2max" type="number" value="150"></div>
+<div><label>Factor 3 Name (for 3-factor designs)</label><input id="x3" value="Factor C"></div>
+<div><label>Factor 3 Minimum</label><input id="x3min" type="number" value="10"></div>
+<div><label>Factor 3 Maximum</label><input id="x3max" type="number" value="30"></div>
 </div>
-
-<div id="designSummary"></div>
-
-<div class="panel" id="experimentPanel" style="display:none">
-<h3>Step 2 – Experimental Runs</h3>
-<p class="status">Enter the measured response for each experimental run.</p>
-<div class="table-wrap">
-<table>
-<thead id="runHead"></thead>
-<tbody id="runBody"></tbody>
-</table>
+<label>Response Name</label><input id="responseName" value="Entrapment Efficiency (%)">
+<label>Optimization Goal</label><select id="goal"><option value="max">Maximize</option><option value="min">Minimize</option></select>
+<button class="action" onclick="generateDOE()">Generate Design</button>
+<button class="action secondary" onclick="exportRuns()">Export CSV</button>
+<div class="tablewrap"><table><thead id="doeHead"></thead><tbody id="doeTable"></tbody></table></div>
 </div>
-<br>
-<button class="btn" onclick="saveDoe()">Save Experimental Dataset</button>
-<button class="btn secondary" onclick="downloadDoe()">Export CSV</button>
-</div>
-
-<div class="panel" id="analysisPanel" style="display:none">
-<h3>Step 3 – Preliminary Response Analysis</h3>
-<button class="btn" onclick="analyzeDoe()">Analyze Entered Results</button>
-<div id="analysisOutput" class="results"></div>
-</div>
-
-<div class="panel" id="chartPanel" style="display:none">
-<h3>Step 4 – Response Plot</h3>
-<canvas id="responseChart" width="900" height="300"></canvas>
-</div>
-
-<div class="panel">
-<h3>Saved DoE Datasets</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Project</th><th>Design</th><th>Runs</th><th>Date</th></tr></thead>
-<tbody id="doeSavedTable"></tbody>
-</table>
-</div>
+<div class="card">
+<h3>Enter Experimental Results</h3>
+<label>Run Number</label><select id="runSelect"></select>
+<label>Observed Response</label><input type="number" id="runValue" step="any">
+<button class="action" onclick="saveRunResult()">Save Result</button>
+<button class="action secondary" onclick="analyzeDOE()">Analyze Results</button>
+<div id="doeAnalysis" class="result"></div>
 </div>
 </section>
 
-<section id="evaluation" class="page">
-<h2>Formulation Evaluation</h2>
-<div class="panel">
-<form id="evaluationForm">
-<div class="field"><label>Project *</label><select name="project" class="project-select" required></select></div>
-<div class="field"><label>Batch Code</label><input name="batch"></div>
-<div class="field"><label>Parameter *</label><select name="parameter" required><option>Particle Size</option><option>PDI</option><option>Zeta Potential</option><option>Entrapment Efficiency</option><option>Drug Content</option><option>In-vitro Release</option><option>Assay</option><option>Stability</option></select></div>
-<div class="field"><label>Result</label><input name="result" type="number" step="any"></div>
-<div class="field"><label>Unit</label><input name="unit"></div>
-<div class="field"><label>Date</label><input name="date" type="date"></div>
-<div class="field full"><label>Method / Observations</label><textarea name="notes"></textarea></div>
-<div class="actions"><button class="btn">Save Evaluation</button></div>
-</form>
+<section class="page" id="batches">
+<h2>Batch Manufacturing & Tracking</h2>
+<div class="card">
+<h3>Register New Batch</h3>
+<div class="row">
+<div><label>Project</label><select id="bProject"></select></div>
+<div><label>Formulation</label><select id="bFormulation"></select></div>
+<div><label>Batch Number</label><input id="bNumber" placeholder="B001"></div>
+<div><label>Manufacturing Date</label><input id="bDate" type="date"></div>
+</div>
+<div class="row">
+<div><label>Batch Size</label><input id="bSize" placeholder="e.g. 100 g or 500 tablets"></div>
+<div><label>Manufacturing Operator</label><input id="bOperator"></div>
+</div>
+<label>Manufacturing Process / Equipment</label><textarea id="bProcess" placeholder="Record process parameters, equipment, and manufacturing observations"></textarea>
+<label>Batch Remarks</label><textarea id="bRemarks"></textarea>
+<button class="action" onclick="addBatch()">Save Batch</button>
+</div>
+<div class="card">
+<h3>Batch Register</h3>
+<div class="tablewrap"><table><thead><tr><th>Batch</th><th>Project</th><th>Formulation</th><th>Date</th><th>Batch Size</th><th>Process</th><th>Action</th></tr></thead><tbody id="batchTable"></tbody></table></div>
 </div>
 </section>
 
-<section id="projects" class="page">
-<h2>My Research Projects</h2>
-<div class="panel">
-<button class="btn secondary" onclick="exportData()">Export All Data JSON</button><br><br>
-<div class="table-wrap">
-<table><thead><tr><th>Project</th><th>Drug</th><th>Category</th><th>Dosage Form</th><th>Action</th></tr></thead><tbody id="projectTable"></tbody></table>
+<section class="page" id="stability">
+<h2>Stability Study Management</h2>
+<div class="notice">Enter actual laboratory observations. The system stores and plots the data but does not predict shelf life or certify ICH compliance. Select conditions and time points according to your approved study protocol and applicable guidelines.</div>
+<div class="card">
+<h3>Create Stability Study</h3>
+<div class="row">
+<div><label>Project</label><select id="sProject"></select></div>
+<div><label>Batch</label><select id="sBatch"></select></div>
+<div><label>Study Code</label><input id="sCode" placeholder="STAB-001"></div>
+<div><label>Storage Condition</label><select id="sCondition"><option>Long-term</option><option>Intermediate</option><option>Accelerated</option><option>Photostability</option><option>In-use</option><option>Custom</option></select></div>
+<div><label>Temperature (°C)</label><input id="sTemp" type="number" placeholder="25"></div>
+<div><label>Relative Humidity (%)</label><input id="sRH" type="number" placeholder="60"></div>
 </div>
+<label>Protocol / Packaging / Study Notes</label><textarea id="sProtocol"></textarea>
+<button class="action" onclick="addStudy()">Create Study</button>
+<div class="tablewrap"><table><thead><tr><th>Study</th><th>Batch</th><th>Condition</th><th>Temperature</th><th>RH</th><th>Action</th></tr></thead><tbody id="studyTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>Record Stability Observation</h3>
+<div class="row">
+<div><label>Stability Study</label><select id="obsStudy"></select></div>
+<div><label>Time Point (months)</label><select id="obsTime"><option value="0">0</option><option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="6">6</option><option value="9">9</option><option value="12">12</option><option value="18">18</option><option value="24">24</option><option value="36">36</option></select></div>
+<div><label>Test Parameter</label><select id="obsParameter"><option>Assay (%)</option><option>Degradation (%)</option><option>Particle Size (nm)</option><option>PDI</option><option>Zeta Potential (mV)</option><option>Drug Release (%)</option><option>Moisture Content (%)</option><option>Appearance</option><option>pH</option><option>Viscosity</option><option>Other</option></select></div>
+<div><label>Observed Value</label><input id="obsValue" placeholder="Numeric value"></div>
+<div><label>Unit (if other)</label><input id="obsUnit" placeholder="Unit"></div>
+<div><label>Observation Date</label><input id="obsDate" type="date"></div>
+</div>
+<label>Observation / Remarks</label><textarea id="obsRemarks"></textarea>
+<button class="action" onclick="addObservation()">Save Observation</button>
+</div>
+
+<div class="card">
+<h3>Stability Data Register</h3>
+<div class="tablewrap"><table><thead><tr><th>Study</th><th>Time</th><th>Parameter</th><th>Value</th><th>Date</th><th>Remarks</th><th>Action</th></tr></thead><tbody id="observationTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>Stability Trend Visualization</h3>
+<div class="row">
+<div><label>Select Study</label><select id="chartStudy"></select></div>
+<div><label>Select Parameter</label><select id="chartParameter"><option>Assay (%)</option><option>Degradation (%)</option><option>Particle Size (nm)</option><option>PDI</option><option>Zeta Potential (mV)</option><option>Drug Release (%)</option><option>Moisture Content (%)</option><option>pH</option><option>Viscosity</option></select></div>
+</div>
+<button class="action" onclick="drawStabilityChart()">Draw Trend</button>
+<canvas id="stabilityCanvas" width="900" height="280"></canvas>
+<p id="chartNote" class="muted">Select a study and parameter to display recorded observations.</p>
 </div>
 </section>
 
-<footer>PharmaForm AI · Phase 4 · Experimental Design and Optimization</footer>
+<section class="page" id="evaluation">
+<h2>Evaluation & Characterization</h2>
+<div class="card">
+<h3>Record Evaluation Results</h3>
+<div class="row">
+<div><label>Project</label><select id="eProject"></select></div>
+<div><label>Batch</label><select id="eBatch"></select></div>
+<div><label>Test Parameter</label><input id="eTest" placeholder="Particle size, PDI, assay..."></div>
+<div><label>Result</label><input id="eResult"></div>
+</div>
+<label>Method / Instrument</label><input id="eMethod">
+<label>Remarks</label><textarea id="eRemarks"></textarea>
+<button class="action" onclick="addEvaluation()">Save Evaluation</button>
+<div class="tablewrap"><table><thead><tr><th>Project</th><th>Batch</th><th>Test</th><th>Result</th><th>Method</th><th>Action</th></tr></thead><tbody id="evaluationTable"></tbody></table></div>
+</div>
+</section>
+
+<section class="page" id="report">
+<h2>Research Report Generator</h2>
+<div class="card no-print">
+<h3>Generate Project Report</h3>
+<label>Select Project</label><select id="reportProject"></select>
+<label>Report Title</label><input id="reportTitle" value="Pharmaceutical Formulation Research Report">
+<label>Prepared By</label><input id="reportAuthor" placeholder="Researcher name">
+<label>Institution / Department</label><input id="reportInstitution" placeholder="Institution name">
+<label>Additional Discussion / Conclusion</label><textarea id="reportConclusion" placeholder="Add your interpretation, limitations and conclusions"></textarea>
+<button class="action" onclick="generateReport()">Generate Report</button>
+<button class="action success" onclick="window.print()">Print / Save as PDF</button>
+<button class="action secondary" onclick="downloadReport()">Download HTML Report</button>
+</div>
+<div id="reportOutput" class="card">
+<h3>Research Report Preview</h3>
+<p class="muted">Select a project and generate the report. The report includes the project's literature, formulation, DoE, batches, stability and evaluation records.</p>
+</div>
+</section>
+
+<section class="page" id="data">
+<h2>Data Management</h2>
+<div class="card">
+<h3>Backup and Restore</h3>
+<p>Export all research records as a JSON backup file. Store backups securely.</p>
+<button class="action" onclick="exportJSON()">Export Complete Database</button>
+<label>Restore JSON Backup</label><input type="file" id="importFile" accept=".json,application/json">
+<button class="action secondary" onclick="importJSON()">Import Backup</button>
+<button class="action danger" onclick="clearData()">Delete All Local Data</button>
+<div class="notice">Data is stored in this browser using local storage. Clearing browser data or changing devices may remove access. Export backups regularly.</div>
+</div>
+</section>
 </main>
 </div>
+<footer>PharmaForm AI | Phase 5 | Research-support prototype</footer>
 
 <script>
 const KEY="pharmaform_ai_phase4";
-let data=JSON.parse(localStorage.getItem(KEY))||{projects:[],literature:[],formulations:[],optimizations:[],evaluations:[]};
-let currentDoe=null;
-
-function saveData(){
-localStorage.setItem(KEY,JSON.stringify(data));
-refreshDashboard();refreshDropdowns();renderProjects();renderSavedDoe();
-}
-function showPage(id,button){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+const EMPTY={projects:[],literature:[],formulations:[],runs:[],batches:[],studies:[],observations:[],evaluations:[]};
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){db={};}
+db={...EMPTY,...db};
+Object.keys(EMPTY).forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function uid(){return "ID-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
+function val(id){return document.getElementById(id).value.trim()}
+function set(id,v){document.getElementById(id).value=v??""}
+function projectName(id){return db.projects.find(x=>x.id===id)?.title||"Not specified"}
+function batchName(id){return db.batches.find(x=>x.id===id)?.number||"Not specified"}
+function formulationName(id){return db.formulations.find(x=>x.id===id)?.code||"Not specified"}
+function showPage(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
 document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-if(button)button.classList.add("active");
+document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+if(id==="stability")drawStabilityChart();
 }
-function formObject(f){return Object.fromEntries(new FormData(f).entries());}
-
-document.getElementById("researchForm").addEventListener("submit",function(e){
-e.preventDefault();let p=formObject(this);p.id=Date.now().toString();data.projects.push(p);saveData();this.reset();alert("Project saved.");
-});
-function connectForm(id,key,message){
-document.getElementById(id).addEventListener("submit",function(e){
-e.preventDefault();let x=formObject(this);x.id=Date.now().toString();data[key].push(x);saveData();this.reset();alert(message);
-});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function options(id,items,placeholder,labelFn){
+let el=document.getElementById(id),old=el.value;
+el.innerHTML='<option value="">'+esc(placeholder||"Select")+'</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(labelFn(x))+'</option>').join("");
+if(items.some(x=>x.id===old))el.value=old;
 }
-connectForm("literatureForm","literature","Literature saved.");
-connectForm("formulationForm","formulations","Formulation saved.");
-connectForm("evaluationForm","evaluations","Evaluation saved.");
-
-function refreshDashboard(){
-document.getElementById("projectCount").textContent=data.projects.length;
-document.getElementById("literatureCount").textContent=data.literature.length;
-document.getElementById("formulationCount").textContent=data.formulations.length;
-document.getElementById("evaluationCount").textContent=data.evaluations.length;
-document.getElementById("doeCount").textContent=data.optimizations.length;
+function addProject(){
+let title=val("pTitle");if(!title)return alert("Enter project title");
+db.projects.push({id:uid(),title,drug:val("pDrug"),form:val("pForm"),objective:val("pObjective")});
+["pTitle","pDrug","pForm","pObjective"].forEach(x=>set(x,""));save();
 }
-function refreshDropdowns(){
-document.querySelectorAll(".project-select").forEach(s=>{
-let old=s.value;s.innerHTML='<option value="">Select project</option>';
-data.projects.forEach(p=>{let o=document.createElement("option");o.value=p.id;o.textContent=p.title+" — "+p.drug;s.appendChild(o);});
-if(data.projects.some(p=>p.id===old))s.value=old;
-});
+function addLiterature(){
+let title=val("litTitle");if(!title)return alert("Enter article title");
+db.literature.push({id:uid(),title,authors:val("litAuthors"),year:val("litYear"),doi:val("litDoi"),notes:val("litNotes")});
+["litTitle","litAuthors","litYear","litDoi","litNotes"].forEach(x=>set(x,""));save();
 }
-function renderProjects(){
-let tb=document.getElementById("projectTable");tb.innerHTML="";
-if(!data.projects.length){tb.innerHTML='<tr><td colspan="5" class="empty">No projects yet.</td></tr>';return;}
-data.projects.forEach(p=>{
-let tr=document.createElement("tr");
-[p.title,p.drug,p.category,p.dosage].forEach(v=>{let td=document.createElement("td");td.textContent=v||"—";tr.appendChild(td);});
-let td=document.createElement("td"),b=document.createElement("button");b.className="btn danger";b.textContent="Delete";b.onclick=()=>deleteProject(p.id);td.appendChild(b);tr.appendChild(td);tb.appendChild(tr);
-});
+function addFormulation(){
+let code=val("fCode");if(!code)return alert("Enter formulation code");
+db.formulations.push({id:uid(),project:val("fProject"),code,dosage:val("fDosage"),composition:val("fComposition"),method:val("fMethod")});
+["fCode","fDosage","fComposition","fMethod"].forEach(x=>set(x,""));save();
 }
-function deleteProject(id){
-if(!confirm("Delete project and all associated records?"))return;
-data.projects=data.projects.filter(p=>p.id!==id);
-["literature","formulations","optimizations","evaluations"].forEach(k=>data[k]=data[k].filter(x=>x.project!==id));
-saveData();
+function formulationIdeas(){
+let d=val("aiDrug"),s=val("aiSystem"),c=val("aiChallenge");
+if(!d||!s)return alert("Enter drug and delivery system");
+document.getElementById("aiOutput").textContent=
+"RESEARCH PLANNING CHECKLIST\n\nDrug: "+d+"\nDelivery system: "+s+"\nResearch challenge: "+c+
+"\n\n1. Review physicochemical properties and available literature.\n2. Assess excipient compatibility using suitable experimental methods.\n3. Identify critical material attributes and critical process parameters.\n4. Develop a preliminary formulation based on scientific literature.\n5. Select suitable preparation and characterization methods.\n6. Plan a justified experimental design.\n7. Evaluate drug content, particle size or other dosage-form-specific properties.\n8. Conduct stability studies under an approved protocol.\n\nThis is a planning checklist, not an AI-generated validated formulation. Confirm all choices experimentally.";
 }
-function exportData(){
-let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=u;a.download="PharmaFormAI_Phase4_Data.json";a.click();URL.revokeObjectURL(u);
+function addBatch(){
+let n=val("bNumber");if(!n)return alert("Enter batch number");
+db.batches.push({id:uid(),project:val("bProject"),formulation:val("bFormulation"),number:n,date:val("bDate"),size:val("bSize"),operator:val("bOperator"),process:val("bProcess"),remarks:val("bRemarks")});
+["bNumber","bDate","bSize","bOperator","bProcess","bRemarks"].forEach(x=>set(x,""));save();
 }
-function escapeHTML(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function addStudy(){
+let code=val("sCode");if(!code)return alert("Enter study code");
+db.studies.push({id:uid(),project:val("sProject"),batch:val("sBatch"),code,condition:val("sCondition"),temp:val("sTemp"),rh:val("sRH"),protocol:val("sProtocol")});
+["sCode","sTemp","sRH","sProtocol"].forEach(x=>set(x,""));save();
 }
-
-/* FORMULATION ASSISTANT */
-document.getElementById("assistantForm").addEventListener("submit",function(e){
-e.preventDefault();
-let drug=document.getElementById("drugName").value;
-let type=document.getElementById("formType").value;
-let goal=document.getElementById("researchGoal").value;
-let project=document.getElementById("assistantProject").value;
-document.getElementById("assistantOutput").innerHTML=`<div class="panel"><h3>Preliminary Formulation Plan</h3><p><b>Drug:</b> ${escapeHTML(drug)}</p><p><b>Formulation:</b> ${escapeHTML(type)}</p><p><b>Research goal:</b> ${escapeHTML(goal)}</p><p>Review relevant literature and evaluate excipient compatibility before preparing experimental batches.</p></div>`;
-});
-
-/* DOE GENERATOR */
-function linspace(low,high,n){
-return Array.from({length:n},(_,i)=>low+(high-low)*i/(n-1));
+function addObservation(){
+let study=val("obsStudy"),v=val("obsValue");if(!study||v==="")return alert("Select a study and enter a result");
+db.observations.push({id:uid(),study,time:Number(val("obsTime")),parameter:val("obsParameter"),value:v,unit:val("obsUnit"),date:val("obsDate"),remarks:val("obsRemarks")});
+["obsValue","obsUnit","obsDate","obsRemarks"].forEach(x=>set(x,""));save();
 }
-function getFactors(){
-const names=["A","B","C"];
-return names.map((n,i)=>{
-let name=document.getElementById("factor"+n).value.trim()||"Factor "+n;
-let low=Number(document.getElementById(n.toLowerCase()+"Low").value);
-let high=Number(document.getElementById(n.toLowerCase()+"High").value);
-return {name,low,high};
-});
+function addEvaluation(){
+let test=val("eTest");if(!test)return alert("Enter test parameter");
+db.evaluations.push({id:uid(),project:val("eProject"),batch:val("eBatch"),test,result:val("eResult"),method:val("eMethod"),remarks:val("eRemarks")});
+["eTest","eResult","eMethod","eRemarks"].forEach(x=>set(x,""));save();
 }
-function factorialRuns(levels){
-let out=[];
-function build(i,row){
-if(i===levels.length){out.push([...row]);return;}
-levels[i].forEach(v=>build(i+1,[...row,v]));
+function removeItem(group,id){
+if(!confirm("Delete this record?"))return;
+db[group]=db[group].filter(x=>x.id!==id);
+save();
 }
-build(0,[]);
-return out;
+function renderAll(){
+document.getElementById("countProjects").textContent=db.projects.length;
+document.getElementById("countLiterature").textContent=db.literature.length;
+document.getElementById("countFormulations").textContent=db.formulations.length;
+document.getElementById("countRuns").textContent=db.runs.length;
+document.getElementById("countBatches").textContent=db.batches.length;
+document.getElementById("countStability").textContent=db.observations.length;
+options("fProject",db.projects,"Select project",x=>x.title);
+options("bProject",db.projects,"Select project",x=>x.title);
+options("sProject",db.projects,"Select project",x=>x.title);
+options("eProject",db.projects,"Select project",x=>x.title);
+options("reportProject",db.projects,"Select project",x=>x.title);
+options("bFormulation",db.formulations,"Select formulation",x=>x.code+" - "+x.dosage);
+options("bBatch",db.batches,"Select batch",x=>x.number);
+options("sBatch",db.batches,"Select batch",x=>x.number);
+options("eBatch",db.batches,"Select batch",x=>x.number);
+options("obsStudy",db.studies,"Select study",x=>x.code+" - "+x.condition);
+options("chartStudy",db.studies,"Select study",x=>x.code+" - "+x.condition);
+options("runSelect",db.runs,"Select run",x=>"Run "+x.run);
+document.getElementById("projectTable").innerHTML=db.projects.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.drug)}</td><td>${esc(x.form)}</td><td>${esc(x.objective)}</td><td><button class="action danger" onclick="removeItem('projects','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("literatureTable").innerHTML=db.literature.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.authors)}</td><td>${esc(x.year)}</td><td>${esc(x.doi)}</td><td><button class="action danger" onclick="removeItem('literature','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("formulationTable").innerHTML=db.formulations.map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(projectName(x.project))}</td><td>${esc(x.dosage)}</td><td>${esc(x.composition)}</td><td><button class="action danger" onclick="removeItem('formulations','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("batchTable").innerHTML=db.batches.map(x=>`<tr><td>${esc(x.number)}</td><td>${esc(projectName(x.project))}</td><td>${esc(formulationName(x.formulation))}</td><td>${esc(x.date)}</td><td>${esc(x.size)}</td><td>${esc(x.process)}</td><td><button class="action danger" onclick="removeItem('batches','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("studyTable").innerHTML=db.studies.map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(batchName(x.batch))}</td><td>${esc(x.condition)}</td><td>${esc(x.temp)} °C</td><td>${esc(x.rh)}%</td><td><button class="action danger" onclick="removeItem('studies','${x.id}')">Delete</button></td></tr>`).join("");
+document.getElementById("observationTable").innerHTML=db.observations.map(x=>{let s=db.studies.find(y=>y.id===x.study);return `<tr><td>${esc(s?.code||"Deleted study")}</td><td>${esc(x.time)} months</td><td>${esc(x.parameter)}</td><td>${esc(x.value)} ${esc(x.unit)}</td><td>${esc(x.date)}</td><td>${esc(x.remarks)}</td><td><button class="action danger" onclick="removeItem('observations','${x.id}')">Delete</button></td></tr>`}).join("");
+document.getElementById("evaluationTable").innerHTML=db.evaluations.map(x=>`<tr><td>${esc(projectName(x.project))}</td><td>${esc(batchName(x.batch))}</td><td>${esc(x.test)}</td><td>${esc(x.result)}</td><td>${esc(x.method)}</td><td><button class="action danger" onclick="removeItem('evaluations','${x.id}')">Delete</button></td></tr>`).join("");
 }
-function generateDesign(type,factors){
-const levels=type==="factorial3"?[-1,0,1]:[-1,1];
-let runs=[];
-if(type==="factorial2"||type==="factorial3"){
-let count=type==="factorial2"?2:3;
-runs=factorialRuns(factors.slice(0,count).map(()=>levels));
-}else if(type==="bbd"){
-for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)for(let a of [-1,1])for(let b of [-1,1]){
-let row=[0,0,0];row[i]=a;row[j]=b;runs.push(row);
-}
-runs.push([0,0,0],[0,0,0],[0,0,0]);
-}else if(type==="ccd"){
-runs=factorialRuns([[-1,1],[-1,1],[-1,1]]);
-for(let i=0;i<3;i++)for(let a of [-1,1]){
-let row=[0,0,0];row[i]=a;runs.push(row);
-}
-runs.push([0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]);
-}
-return runs;
-}
-function actualValue(factor,code){
-return code===0?(factor.low+factor.high)/2:
-factor.low+(code+1)*(factor.high-factor.low)/2;
-}
-function resetDoe(){
-document.getElementById("doeForm").reset();
-document.getElementById("designSummary").innerHTML="";
-document.getElementById("experimentPanel").style.display="none";
-document.getElementById("analysisPanel").style.display="none";
-document.getElementById("chartPanel").style.display="none";
-currentDoe=null;
-}
-document.getElementById("doeForm").addEventListener("submit",function(e){
-e.preventDefault();
-const project=document.getElementById("doeProject").value;
-if(!project){alert("Select a research project.");return;}
-const type=document.getElementById("designType").value;
-const factors=getFactors();
-const count=type==="factorial2"?2:3;
-for(let i=0;i<count;i++){
-if(!Number.isFinite(factors[i].low)||!Number.isFinite(factors[i].high)||factors[i].low>=factors[i].high){
-alert("Each selected factor must have a valid low value smaller than its high value.");return;
-}
-}
-const codes=generateDesign(type,factors);
-currentDoe={
-id:Date.now().toString(),
-project,type,factors:factors.slice(0,count),
-responseName:document.getElementById("responseName").value||"Response",
-responseUnit:document.getElementById("responseUnit").value,
-goal:document.getElementById("responseGoal").value,
-runs:codes.map((row,i)=>({
-run:i+1,codes:row,
-values:row.map((v,j)=>actualValue(factors[j],v)),
-result:""
-})),
-created:new Date().toISOString()
-};
-renderRuns();
-document.getElementById("designSummary").innerHTML=`<div class="panel"><h3>Design Generated</h3><p><b>Design:</b> ${escapeHTML(type)}</p><p><b>Number of runs:</b> ${codes.length}</p><p><b>Factors:</b> ${factors.slice(0,count).map(f=>escapeHTML(f.name)).join(", ")}</p><p><b>Response:</b> ${escapeHTML(currentDoe.responseName)}</p></div>`;
-document.getElementById("experimentPanel").style.display="block";
-document.getElementById("analysisPanel").style.display="block";
-document.getElementById("chartPanel").style.display="none";
-document.getElementById("analysisOutput").innerHTML="";
-});
-function renderRuns(){
-let head=document.getElementById("runHead"),body=document.getElementById("runBody");
-head.innerHTML="<tr><th>Run</th>"+currentDoe.factors.map(f=>`<th>${escapeHTML(f.name)}</th>`).join("")+`<th>${escapeHTML(currentDoe.responseName)} (${escapeHTML(currentDoe.responseUnit)})</th></tr>`;
-body.innerHTML="";
-currentDoe.runs.forEach((r,i)=>{
-let tr=document.createElement("tr");
-tr.innerHTML=`<td>${r.run}</td>`+r.values.map(v=>`<td>${Number(v.toFixed(4))}</td>`).join("")+`<td><input type="number" step="any" value="${escapeHTML(r.result)}" data-run="${i}" aria-label="Response for run ${r.run}"></td>`;
-body.appendChild(tr);
-});
-body.querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{
-currentDoe.runs[Number(input.dataset.run)].result=input.value;
-}));
-}
-function saveDoe(){
-if(!currentDoe)return;
-currentDoe.runs.forEach((r,i)=>{
-let input=document.querySelector(`[data-run="${i}"]`);
-if(input)r.result=input.value;
-});
-let index=data.optimizations.findIndex(x=>x.id===currentDoe.id);
-if(index>=0)data.optimizations[index]=JSON.parse(JSON.stringify(currentDoe));
-else data.optimizations.push(JSON.parse(JSON.stringify(currentDoe)));
-saveData();
-alert("Experimental dataset saved.");
-}
-function analyzeDoe(){
-if(!currentDoe)return;
-currentDoe.runs.forEach((r,i)=>{
-let input=document.querySelector(`[data-run="${i}"]`);
-if(input)r.result=input.value;
-});
-const valid=currentDoe.runs.filter(r=>r.result!==""&&Number.isFinite(Number(r.result)));
-if(valid.length<2){alert("Enter at least two experimental response values.");return;}
-const ys=valid.map(r=>Number(r.result));
-const mean=ys.reduce((a,b)=>a+b,0)/ys.length;
-const variance=ys.reduce((a,b)=>a+(b-mean)**2,0)/(ys.length-1);
-const sd=Math.sqrt(variance);
-const best=valid.reduce((a,b)=>currentDoe.goal==="min"?(Number(a.result)<Number(b.result)?a:b):(Number(a.result)>Number(b.result)?a:b));
-const xNames=currentDoe.factors.map(f=>f.name);
-const mainEffects=currentDoe.factors.map((f,j)=>{
-let plus=valid.filter(r=>r.codes[j]===1).map(r=>Number(r.result));
-let minus=valid.filter(r=>r.codes[j]===-1).map(r=>Number(r.result));
-if(!plus.length||!minus.length)return {name:f.name,effect:null};
-return {name:f.name,effect:plus.reduce((a,b)=>a+b,0)/plus.length-minus.reduce((a,b)=>a+b,0)/minus.length};
-});
-let output=`
-<div class="result"><h4>Descriptive Statistics</h4>
-<p>Valid experimental runs: ${valid.length}</p>
-<p>Mean response: ${mean.toFixed(4)} ${escapeHTML(currentDoe.responseUnit)}</p>
-<p>Standard deviation: ${sd.toFixed(4)}</p>
-<p>Observed range: ${Math.min(...ys).toFixed(4)} to ${Math.max(...ys).toFixed(4)}</p>
-</div>
-<div class="result"><h4>Best Observed Experimental Run</h4>
-<p>Run number: ${best.run}</p>
-<p>Observed response: ${Number(best.result).toFixed(4)} ${escapeHTML(currentDoe.responseUnit)}</p>
-<p>Selection objective: ${currentDoe.goal==="min"?"Minimize":"Maximize"}</p>
-</div>
-<div class="result"><h4>Preliminary Factor Effects</h4>
-${mainEffects.map(x=>`<p>${escapeHTML(x.name)}: ${x.effect===null?"Not estimable":x.effect.toFixed(4)}</p>`).join("")}
-</div>
-<div class="notice">These are descriptive statistics and simple coded-factor contrasts, not a full ANOVA or validated response-surface model. The best run is only the best among the entered experimental observations. It does not establish a global optimum.</div>`;
-document.getElementById("analysisOutput").innerHTML=output;
-drawChart(valid);
-}
-function drawChart(runs){
-const canvas=document.getElementById("responseChart");
-const ctx=canvas.getContext("2d");
-const w=canvas.width,h=canvas.height;
-ctx.clearRect(0,0,w,h);
-const values=runs.map(r=>Number(r.result));
-const min=Math.min(...values),max=Math.max(...values);
-const span=max-min||1;
-const left=65,right=25,top=25,bottom=45;
-ctx.strokeStyle="#aab7c4";ctx.lineWidth=1;
-ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,h-bottom);ctx.lineTo(w-right,h-bottom);ctx.stroke();
-ctx.fillStyle="#263849";ctx.font="13px Arial";
-ctx.fillText("Response",10,15);
-ctx.fillText("Experimental run",w/2-55,h-10);
-ctx.strokeStyle="#078b8c";ctx.lineWidth=2;ctx.beginPath();
-runs.forEach((r,i)=>{
-const x=left+(runs.length===1?0:i*(w-left-right)/(runs.length-1));
-const y=h-bottom-((Number(r.result)-min)/span)*(h-top-bottom);
-if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-});
-ctx.stroke();
-runs.forEach((r,i)=>{
-const x=left+(runs.length===1?0:i*(w-left-right)/(runs.length-1));
-const y=h-bottom-((Number(r.result)-min)/span)*(h-top-bottom);
-ctx.fillStyle="#078b8c";ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();
-ctx.fillStyle="#263849";ctx.fillText("R"+r.run,x-9,h-bottom+18);
-});
-ctx.fillStyle="#263849";ctx.fillText(max.toFixed(2),5,top+5);ctx.fillText(min.toFixed(2),5,h-bottom);
-document.getElementById("chartPanel").style.display="block";
-}
-function renderSavedDoe(){
-const tb=document.getElementById("doeSavedTable");if(!tb)return;
-tb.innerHTML="";
-if(!data.optimizations.length){tb.innerHTML='<tr><td colspan="4" class="empty">No saved DoE datasets.</td></tr>';return;}
-data.optimizations.forEach(d=>{
-const p=data.projects.find(x=>x.id===d.project);
-let tr=document.createElement("tr");
-[p?.title||"Unknown project",d.type,d.runs?.length||0,new Date(d.created).toLocaleDateString()].forEach(v=>{
-let td=document.createElement("td");td.textContent=v;tr.appendChild(td);
-});
-tb.appendChild(tr);
-});
-}
-function downloadDoe(){
-if(!currentDoe)return;
-const headers=["Run",...currentDoe.factors.map(f=>f.name),currentDoe.responseName];
-const rows=currentDoe.runs.map(r=>[r.run,...r.values,r.result]);
-const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
-const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-const a=document.createElement("a");a.href=url;a.download="PharmaFormAI_DoE_Results.csv";a.click();URL.revokeObjectURL(url);
-}
-
-/* PUBMED */
+document.getElementById("bProject").addEventListener("change",()=>{});
 async function searchPubMed(){
-const q=document.getElementById("pubmedQuery").value.trim();
-const s=document.getElementById("pubmedStatus"),o=document.getElementById("pubmedResults");
-if(!q){s.textContent="Enter a topic.";return;}s.textContent="Searching...";o.innerHTML="";
+let q=val("litQuery");if(!q)return alert("Enter search term");
+let out=document.getElementById("litResults");out.textContent="Searching PubMed...";
 try{
-let r=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=10&term="+encodeURIComponent(q));
-if(!r.ok)throw Error("PubMed unavailable");
-let d=await r.json(),ids=d.esearchresult.idlist||[];
-if(!ids.length){s.textContent="No results.";return;}
-r=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="+ids.join(","));
-let z=await r.json();
-o.innerHTML=ids.map(id=>{let x=z.result[id];return `<div class="result"><h4>${escapeHTML(x.title)}</h4><p>${escapeHTML(x.fulljournalname)} | ${escapeHTML(x.pubdate)}</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/${id}/">View PubMed</a></div>`;}).join("");
-s.textContent=ids.length+" records found.";
-}catch(e){s.textContent="Error: "+e.message;}
+let r=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=8&term="+encodeURIComponent(q));
+let j=await r.json(),ids=j.esearchresult.idlist;
+if(!ids.length){out.textContent="No PubMed results found.";return}
+let d=await fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="+ids.join(","));
+let z=await d.json();
+out.textContent=ids.map(id=>{let x=z.result[id];return "PMID: "+id+"\n"+x.title+"\n"+(x.fulljournalname||"")+" | "+(x.pubdate||"")+"\nhttps://pubmed.ncbi.nlm.nih.gov/"+id+"/"}).join("\n\n");
+}catch(e){out.textContent="PubMed search failed. Check your internet connection or try again later."}
 }
-/* PUBCHEM */
+async function searchCrossref(){
+let q=val("litQuery");if(!q)return alert("Enter search term");
+let out=document.getElementById("litResults");out.textContent="Searching Crossref...";
+try{
+let r=await fetch("https://api.crossref.org/works?rows=8&query="+encodeURIComponent(q));
+let j=await r.json();
+out.textContent=j.message.items.map(x=>(x.title?.[0]||"Untitled")+"\n"+(x.author||[]).map(a=>(a.given||"")+" "+(a.family||"")).join(", ")+"\n"+(x.published?.["date-parts"]?.[0]?.[0]||"")+"\nDOI: "+(x.DOI||"")+"\nhttps://doi.org/"+(x.DOI||"")).join("\n\n");
+}catch(e){out.textContent="Crossref search failed."}
+}
 async function searchPubChem(){
-const q=document.getElementById("pubchemQuery").value.trim();
-const s=document.getElementById("pubchemStatus"),o=document.getElementById("pubchemResults");
-if(!q){s.textContent="Enter a compound.";return;}s.textContent="Searching...";o.innerHTML="";
+let q=val("litQuery");if(!q)return alert("Enter a drug or chemical name");
+let out=document.getElementById("litResults");out.textContent="Searching PubChem...";
 try{
 let r=await fetch("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"+encodeURIComponent(q)+"/property/MolecularFormula,MolecularWeight,IUPACName/JSON");
-if(!r.ok)throw Error("Compound not found");
-let d=await r.json(),p=d.PropertyTable.Properties[0];
-o.innerHTML=`<div class="result"><h4>${escapeHTML(q)}</h4><p>CID: ${escapeHTML(p.CID)}</p><p>Formula: ${escapeHTML(p.MolecularFormula)}</p><p>Molecular weight: ${escapeHTML(p.MolecularWeight)}</p><p>IUPAC name: ${escapeHTML(p.IUPACName)}</p><a target="_blank" rel="noopener" href="https://pubchem.ncbi.nlm.nih.gov/compound/${p.CID}">View PubChem</a></div>`;
-s.textContent="Compound information retrieved.";
-}catch(e){s.textContent="Error: "+e.message;}
+let j=await r.json(),p=j.PropertyTable.Properties[0];
+out.textContent="PubChem Compound ID: "+p.CID+"\nMolecular Formula: "+p.MolecularFormula+"\nMolecular Weight: "+p.MolecularWeight+"\nIUPAC Name: "+p.IUPACName+"\nhttps://pubchem.ncbi.nlm.nih.gov/compound/"+p.CID;
+}catch(e){out.textContent="No compound information returned. Check the chemical name."}
 }
-/* CROSSREF */
-async function searchCrossref(){
-const q=document.getElementById("crossrefQuery").value.trim();
-const s=document.getElementById("crossrefStatus"),o=document.getElementById("crossrefResults");
-if(!q){s.textContent="Enter keywords.";return;}s.textContent="Searching...";o.innerHTML="";
-try{
-let r=await fetch("https://api.crossref.org/works?query="+encodeURIComponent(q)+"&rows=10");
-if(!r.ok)throw Error("Crossref unavailable");
-let d=await r.json();
-o.innerHTML=d.message.items.map(x=>{
-let doi=x.DOI||"",title=(x.title||["Untitled"])[0];
-return `<div class="result"><h4>${escapeHTML(title)}</h4><p>${escapeHTML((x["container-title"]||[""])[0])}</p><p>DOI: ${escapeHTML(doi)}</p>${doi?`<a target="_blank" rel="noopener" href="https://doi.org/${encodeURIComponent(doi)}">Open publication</a>`:""}</div>`;
-}).join("");
-s.textContent=d.message.items.length+" records found.";
-}catch(e){s.textContent="Error: "+e.message;}
+let doeFactors=[],doeRows=[];
+function generateDOE(){
+let type=val("doeType");
+let names=[val("x1"),val("x2"),val("x3")];
+let mins=[Number(val("x1min")),Number(val("x2min")),Number(val("x3min"))];
+let maxs=[Number(val("x1max")),Number(val("x2max")),Number(val("x3max"))];
+if(mins.some((x,i)=>!Number.isFinite(x)||!Number.isFinite(maxs[i])||maxs[i]<=x))return alert("Each factor maximum must be greater than its minimum.");
+let n=type==="three"||type==="factorial"?2:3;
+doeFactors=names.slice(0,n).map((name,i)=>({name,min:mins[i],max:maxs[i]}));
+let coded=[];
+if(type==="factorial"){
+for(let a of [-1,1])for(let b of [-1,1])coded.push([a,b]);
+}else if(type==="three"){
+for(let a of [-1,0,1])for(let b of [-1,0,1])coded.push([a,b]);
+}else if(type==="bb"){
+coded=[[1,1,0],[1,-1,0],[-1,1,0],[-1,-1,0],[1,0,1],[1,0,-1],[-1,0,1],[-1,0,-1],[0,1,1],[0,1,-1],[0,-1,1],[0,-1,-1],[0,0,0],[0,0,0],[0,0,0]];
+}else{
+for(let a of [-1,1])for(let b of [-1,1])for(let c of [-1,1])coded.push([a,b,c]);
+for(let i=0;i<3;i++)for(let sign of [-1,1]){let row=[0,0,0];row[i]=sign*Math.sqrt(2);coded.push(row)}
+coded.push([0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]);
 }
-
-refreshDashboard();refreshDropdowns();renderProjects();renderSavedDoe();
+doeRows=coded.map((r,i)=>({id:uid(),run:i+1,coded:r,actual:r.map((v,j)=>mins[j]+(v+1)*(maxs[j]-mins[j])/2),response:""}));
+db.runs=doeRows;
+save();
+}
+function renderDOE(){
+document.getElementById("doeHead").innerHTML="<tr><th>Run</th>"+doeFactors.map(f=>"<th>"+esc(f.name)+"</th>").join("")+"<th>"+esc(val("responseName")||"Response")+"</th></tr>";
+document.getElementById("doeTable").innerHTML=doeRows.map(r=>"<tr><td>"+r.run+"</td>"+r.actual.map(v=>"<td>"+Number(v.toFixed(4))+"</td>").join("")+"<td>"+esc(r.response)+"</td></tr>").join("");
+}
+function saveRunResult(){
+let run=db.runs.find(x=>x.id===val("runSelect"));
+if(!run||val("runValue")==="")return alert("Select a run and enter a result");
+run.response=Number(val("runValue"));save();renderDOE();
+}
+function analyzeDOE(){
+let rows=db.runs.filter(x=>x.response!==""&&Number.isFinite(Number(x.response)));
+let out=document.getElementById("doeAnalysis");
+if(!rows.length){out.textContent="Enter experimental results first.";return}
+let ys=rows.map(x=>Number(x.response)),mean=ys.reduce((a,b)=>a+b,0)/ys.length;
+let best=rows.reduce((a,b)=>val("goal")==="min"?(Number(a.response)<Number(b.response)?a:b):(Number(a.response)>Number(b.response)?a:b));
+let sd=Math.sqrt(ys.reduce((s,y)=>s+(y-mean)**2,0)/Math.max(1,ys.length-1));
+let lines=["EXPLORATORY RESPONSE SUMMARY","Number of recorded runs: "+rows.length,"Mean response: "+mean.toFixed(4),"Standard deviation: "+sd.toFixed(4),"Observed best run: "+best.run,"Observed best response: "+best.response,"","This is descriptive analysis only. It does not perform validated regression, ANOVA, model diagnostics or confirmatory optimization."];
+out.textContent=lines.join("\n");
+}
+function exportRuns(){
+let rows=db.runs;if(!rows.length)return alert("Generate a design first");
+let header=["Run",...doeFactors.map(x=>x.name),"Response"];
+let csv=[header,...rows.map(r=>[r.run,...r.actual,r.response])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+downloadBlob(csv,"pharmaform_doe.csv","text/csv");
+}
+function drawStabilityChart(){
+let canvas=document.getElementById("stabilityCanvas"),ctx=canvas.getContext("2d");
+ctx.clearRect(0,0,canvas.width,canvas.height);
+let sid=val("chartStudy"),param=val("chartParameter");
+let rows=db.observations.filter(x=>x.study===sid&&x.parameter===param&&x.value!==""&&Number.isFinite(Number(x.value))).sort((a,b)=>a.time-b.time);
+if(!rows.length){ctx.font="18px Arial";ctx.fillStyle="#718096";ctx.fillText("No numeric observations available for this selection.",30,130);document.getElementById("chartNote").textContent="Add observations to create a trend chart.";return}
+let values=rows.map(x=>Number(x.value)),min=Math.min(...values),max=Math.max(...values);
+if(min===max){min-=1;max+=1}
+let left=65,right=850,top=25,bottom=225;
+ctx.strokeStyle="#ccd5e2";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,bottom);ctx.lineTo(right,bottom);ctx.stroke();
+ctx.font="12px Arial";ctx.fillStyle="#53647e";
+for(let i=0;i<=4;i++){let y=bottom-i*(bottom-top)/4;let v=min+i*(max-min)/4;ctx.fillText(v.toFixed(2),8,y+4);ctx.strokeStyle="#edf0f5";ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke()}
+let maxTime=Math.max(1,...rows.map(x=>x.time));
+ctx.fillText("Time (months)",left+330,260);
+ctx.fillText(param,10,15);
+ctx.strokeStyle="#2457d6";ctx.lineWidth=3;ctx.beginPath();
+rows.forEach((r,i)=>{let x=left+(r.time/maxTime)*(right-left),y=bottom-((Number(r.value)-min)/(max-min))*(bottom-top);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+ctx.stroke();
+rows.forEach(r=>{let x=left+(r.time/maxTime)*(right-left),y=bottom-((Number(r.value)-min)/(max-min))*(bottom-top);ctx.fillStyle="#13865b";ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle="#53647e";ctx.fillText(r.time+"m",x-9,bottom+18)});
+document.getElementById("chartNote").textContent=rows.length+" recorded observations plotted. A trend line is descriptive and does not establish shelf life or compliance.";
+}
+function generateReport(){
+let id=val("reportProject"),p=db.projects.find(x=>x.id===id);
+if(!p)return alert("Select a project");
+let forms=db.formulations.filter(x=>x.project===id),lits=db.literature, batches=db.batches.filter(x=>x.project===id),studies=db.studies.filter(x=>x.project===id),studyIds=studies.map(x=>x.id),obs=db.observations.filter(x=>studyIds.includes(x.study)),evals=db.evaluations.filter(x=>x.project===id),runs=db.runs;
+let section=(title,content)=>"<h2>"+esc(title)+"</h2>"+content;
+let list=(arr,fn)=>arr.length?"<ul>"+arr.map(x=>"<li>"+fn(x)+"</li>").join("")+"</ul>":"<p>No records available.</p>";
+let html=`<article style="font-family:Arial;line-height:1.6;color:#17233b">
+<h1>${esc(val("reportTitle")||"Pharmaceutical Formulation Research Report")}</h1>
+<p><b>Prepared by:</b> ${esc(val("reportAuthor"))}<br><b>Institution:</b> ${esc(val("reportInstitution"))}<br><b>Date:</b> ${new Date().toLocaleDateString()}</p>
+<hr>
+${section("1. Project Details","<p><b>Project:</b> "+esc(p.title)+"<br><b>Drug:</b> "+esc(p.drug)+"<br><b>Dosage form:</b> "+esc(p.form)+"</p><p><b>Research objective:</b><br>"+esc(p.objective)+"</p>")}
+${section("2. Literature Review",list(lits,x=>"<b>"+esc(x.title)+"</b> — "+esc(x.authors)+" ("+esc(x.year)+"). "+esc(x.doi)+"<br>"+esc(x.notes)))}
+${section("3. Formulation Development",list(forms,x=>"<b>"+esc(x.code)+"</b> ("+esc(x.dosage)+")<br>Composition: "+esc(x.composition)+"<br>Method: "+esc(x.method)))}
+${section("4. Design of Experiments","<p>Recorded experimental runs: "+runs.length+"</p>"+list(runs,x=>"Run "+x.run+" | Factors: "+esc((x.actual||[]).join(", "))+" | Response: "+esc(x.response)))}
+${section("5. Batch Manufacturing",list(batches,x=>"<b>"+esc(x.number)+"</b> | "+esc(x.date)+" | "+esc(x.size)+"<br>Formulation: "+esc(formulationName(x.formulation))+"<br>Process: "+esc(x.process)+"<br>Remarks: "+esc(x.remarks)))}
+${section("6. Stability Studies",list(studies,x=>"<b>"+esc(x.code)+"</b> | "+esc(x.condition)+" | "+esc(x.temp)+" °C / "+esc(x.rh)+"% RH<br>Protocol: "+esc(x.protocol)))}
+${section("7. Stability Observations",list(obs,x=>{let s=studies.find(y=>y.id===x.study);return esc(s?.code)+" | "+esc(x.time)+" months | "+esc(x.parameter)+": "+esc(x.value)+" "+esc(x.unit)+" | "+esc(x.date)+"<br>"+esc(x.remarks)}))}
+${section("8. Evaluation Results",list(evals,x=>esc(x.test)+": "+esc(x.result)+"<br>Method: "+esc(x.method)+"<br>"+esc(x.remarks)))}
+${section("9. Discussion and Conclusion","<p>"+esc(val("reportConclusion")||"Add your scientific discussion and conclusion here.")+"</p>")}
+<h2>10. Limitations and Research Responsibility</h2>
+<p>This report compiles user-entered records. It does not independently validate experimental results, statistical models, analytical methods, stability protocols, or regulatory compliance. Verify source data, calculations, methods and conclusions before academic or regulatory use.</p>
+</article>`;
+document.getElementById("reportOutput").innerHTML=html;
+showPage("report");
+}
+function downloadReport(){
+let content=document.getElementById("reportOutput").innerHTML;
+if(content.includes("Select a project and generate"))return alert("Generate a report first");
+let full="<!DOCTYPE html><html><head><meta charset='UTF-8'><title>PharmaForm AI Research Report</title></head><body>"+content+"</body></html>";
+downloadBlob(full,"PharmaForm_Research_Report.html","text/html");
+}
+function downloadBlob(content,name,type){
+let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function exportJSON(){
+downloadBlob(JSON.stringify(db,null,2),"PharmaForm_AI_Backup.json","application/json");
+}
+function importJSON(){
+let file=document.getElementById("importFile").files[0];if(!file)return alert("Choose a JSON backup file");
+let reader=new FileReader();
+reader.onload=()=>{try{let data=JSON.parse(reader.result);if(!data||typeof data!=="object")throw Error();db={...EMPTY,...data};Object.keys(EMPTY).forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});save();alert("Backup imported successfully.");}catch(e){alert("Invalid backup file.");}};
+reader.readAsText(file);
+}
+function clearData(){
+if(!confirm("This will permanently delete all PharmaForm AI records stored in this browser. Continue?"))return;
+db=JSON.parse(JSON.stringify(EMPTY));save();
+}
+function renderDOEFromSaved(){
+doeRows=db.runs||[];
+if(doeRows.length){
+let n=Math.max(...doeRows.map(x=>(x.actual||[]).length));
+doeFactors=Array.from({length:n},(_,i)=>({name:"Factor "+(i+1)}));
+renderDOE();
+}
+}
+renderAll();
+renderDOEFromSaved();
 </script>
 </body>
 </html>
